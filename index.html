@@ -926,7 +926,7 @@ body.timer-on{--timer-h:calc(min(100vw - 8px, 560px) * 0.3337 + 86px)}
   .wk-tbtns .wk-btn{font-size:13px}
 }
 /* 訓練分頁內的提示訊息（toast）：同一套木框＋黃銅；其他分頁維持原樣 */
-body.on-workout .toast{background:linear-gradient(#8a5a2b,#6e421c);color:#fff4d8;border:2px solid #e0aa44;box-shadow:0 0 0 2px #160a04,0 4px 0 rgba(0,0,0,.35);text-shadow:1px 1px 0 #160a04}
+
 
 /* =========================================================
    Phase 3：角色分頁、訓練室場景、性別頭像（限定 .ch、.wk-room、body.on-character）
@@ -1145,6 +1145,55 @@ body.on-achievements{background:#271b15 repeating-linear-gradient(90deg,#2d2018 
 .tabbar button .nav-caption{position:absolute;left:50%;top:49px;transform:translate(-50%,-50%);width:83%;max-width:54px;height:13px;object-fit:contain;z-index:1;pointer-events:none}
 .tabbar button:active .face{transform:translate(-50%,-50%)}
 
+
+/* V9.3 — scoped guild settings / quest settlement only */
+.modal:has(.v93-dialog){--ink:#f8e7c4;--muted:#d6ba90;--yellow:#ffda80;--cyan:#c1e6ab;--lime:#b9e19c;--inset:#33221a;--black:#21140c;background:#39271c;border:3px solid #d4a45e;box-shadow:inset 0 0 0 2px #684323,0 0 0 2px #21140d;color:var(--ink);padding:12px 12px calc(16px + var(--safe-b));}
+.modal:has(.v93-dialog) .modal-title{font-family:inherit;font-weight:900;font-size:20px;letter-spacing:1px;min-height:42px;display:flex;align-items:center;margin:0 0 10px;color:#ffdfa0;text-shadow:1px 2px #201209;padding:0 4px}
+.modal:has(.v93-dialog) .close-x{background:linear-gradient(#925c32,#56341d);border:2px solid #c49754;box-shadow:inset 0 1px #e4bb77,0 2px #201209;color:#fff0cf;position:relative;z-index:1}
+.v93-dialog{display:grid;gap:12px;min-width:0;clear:both}
+.v93-section{padding:12px;border:2px solid #b78949;box-shadow:inset 0 0 0 2px #f9e6bd,0 2px #24160e;background:#f2dfb6 url(assets/training/parchment-tile.png) center top/100% auto repeat-y;color:#3c2616;border-radius:4px;min-width:0}
+.v93-section h3{display:flex;align-items:center;gap:7px;font-size:16px;margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid #c5a16a;color:#4b2b17;font-weight:900}
+.v93-section h3::before{content:'';width:8px;height:8px;transform:rotate(45deg);background:#a97839;box-shadow:inset 1px 1px #e8c780;border:1px solid #795127;margin:0 3px;flex:none}
+.v93-section .muted,.v93-section label.f{color:#6d4c2e}.v93-section .yellow{color:#87510d}.v93-section .red{color:#8c2625}.v93-section .lime{color:#285832}.v93-section .cyan{color:#285832}
+.v93-dialog .btn{background:linear-gradient(#8e5b32,#63401f);color:#fff1d0;border:2px solid #42260f;box-shadow:inset 0 2px #c0955e,0 2px #39200e;border-radius:4px;font-size:14px;min-height:46px;padding:9px 10px;text-shadow:1px 1px #38200f;white-space:normal;line-height:1.35}
+.v93-dialog .btn.green{background:linear-gradient(#52784a,#2e5337);box-shadow:inset 0 2px #9db67d,0 2px #24341e;border-color:#30492a}
+.v93-dialog .btn.ghost{background:linear-gradient(#f8e6bf,#dbb77e);color:#4c2f19;text-shadow:none;box-shadow:inset 0 2px #fff3d7,0 2px #98713d;border-color:#a77a43}
+.v93-dialog .btn.red,.v93-dialog .btn.orange{background:linear-gradient(#a64d3d,#742d29);color:#fff1d0;border-color:#56251d;box-shadow:inset 0 2px #d58d6f,0 2px #49231c}
+.v93-dialog .btn:active{transform:translateY(2px);box-shadow:inset 0 1px 3px #26150d}
+.v93-dialog .btn:focus-visible,.v93-dialog input:focus-visible{outline:2px solid #a97430;outline-offset:2px}
+.v93-section input:not([type=checkbox]){background:#fff5df;border:2px solid #b28b51;color:#462c18;box-shadow:inset 0 2px #e4c999;font-family:inherit;font-size:19px}
+.v93-section input[type=checkbox]{width:24px;height:24px;flex:0 0 24px;accent-color:#426743;margin:0}
+.v93-setting-banner{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#352419ee,#35241999),url(assets/phase3/rank-layers/stage-background-wide.png) center/cover;border:1px solid #c49754;padding:13px;color:#ffedcb;min-height:82px;border-radius:3px}
+.v93-setting-banner img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated;flex:none}.v93-kicker{color:#e2bd7c;font-size:10px;font-weight:900;letter-spacing:2px}.v93-setting-banner strong{display:block;font-size:18px;letter-spacing:1px}.v93-setting-banner p{font-size:12px;margin:2px 0;color:#e9ce9f}
+.v93-settings .btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v93-backup .btn-row{grid-template-columns:1fr}.v93-settings .v93-preference{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:14px;margin:0;min-height:46px}.v93-preference+.v93-preference{border-top:1px solid #d1b17b}.v93-danger{border-color:#a75b45}.v93-danger h3{color:#8a3329}.v93-danger h3::before{background:#a05239;border-color:#7f342c}.v93-settings .small,.v93-settings .tiny{line-height:1.65}
+.v93-result-hero{background:linear-gradient(90deg,#2e1c13a8,#302118c9),url(assets/phase3/rank-layers/stage-background-wide.png) center/cover;border:2px solid #c79b55;box-shadow:inset 0 0 0 2px #5e3b23;border-radius:4px;padding:12px;text-align:center;overflow:hidden}
+.v93-result-hero h2{color:#ffe1a0;font-size:20px;letter-spacing:2px;text-shadow:2px 2px #321b0e;margin:4px 0 0}.v93-result-hero .loot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;align-items:end;margin:4px auto 6px;max-width:290px}.v93-result-hero .v93-hero-img{width:100%;height:128px;object-fit:contain;image-rendering:pixelated;display:block;filter:drop-shadow(0 3px 1px #20120899)}.v93-result-hero .chest{display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}.v93-result-hero .chest svg{width:72px;height:auto;max-width:100%}.v93-result-hero .loot-items{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;opacity:1}.v93-result-hero .loot-items b{font-family:inherit;font-size:19px;background:#21150dd9;border:1px solid #ac8346;border-radius:3px;padding:7px 3px;color:#f8d078;white-space:nowrap}.v93-result-hero .loot-items b:first-child{color:#c8eaa4}.v93-result-hero .levelup{font-family:inherit;font-size:17px;color:#ffdf8a;text-shadow:1px 2px #41220c;padding:6px;margin-top:6px;border:1px solid #d5a65a;background:#6d3f20;animation:none}
+.v93-result .v93-exp{padding:10px 12px;border:1px solid #b3864c;background:#281c15;border-radius:3px}.v93-result .v93-exp .px{font-family:inherit;font-weight:800;font-size:12px}.v93-result .bar{height:13px;background:#150f0b;border:1px solid #ad8548;box-shadow:none;border-radius:3px}.v93-result .bar.exp>i{background:linear-gradient(#f4d57d,#b77b29);box-shadow:inset 0 1px #ffe6a4}
+.v93-result .stat-tiles{gap:6px;margin-top:8px}.v93-result .tile{border:1px solid #c29a60;background:#fff0d1;box-shadow:inset 0 1px #fff9eb;padding:8px}.v93-result .tile .k{color:#765335;font-size:12px}.v93-result .tile .v{color:#55351c;font-family:inherit;font-weight:900;font-size:18px;word-break:normal;overflow-wrap:anywhere;margin-top:2px}.v93-result .alert{border:1px solid #9caa6b;background:#e6edca;color:#35512a;font-size:13px;margin:0 0 8px}.v93-result .alert.mid{background:#f4e0ac;border-color:#c49754;color:#775021}.v93-result .info{background:#f8eaca;color:#4e311c;border-left-color:#a97b36;font-size:13px;margin:0}.v93-result .info.alt{border-left-color:#5f8042}.v93-result .info.warn{border-left-color:#b88733}.v93-result .info .lbl{color:#725028;font-size:13px}.v93-result .medal{background:#503726;color:#ffe6b9;border:1px solid #b68d52;cursor:default}.v93-result .medal img{width:54px;height:54px;max-width:100%;object-fit:contain}.v93-result .medal .yellow{color:#ffdb84}.v93-result .medal-grid{gap:5px}.v93-result .medal .nm{font-size:11px;overflow-wrap:anywhere}.v93-result table.t th,.v93-result table.t td{border:1px solid #c5a16a;padding:6px;overflow-wrap:anywhere}.v93-result table.t th{background:#d9b67b;color:#4c311a}.v93-result table.t{color:#54351e;table-layout:fixed;font-size:12px}.v93-result table.t th:first-child{width:40%}.v93-result table.t td{background:#fff0d1}.v93-result .v93-note{color:#e8cfa8;font-size:13px;margin:0 2px}.v93-result .btn.big{min-height:52px;font-size:17px;margin:0}.v93-confirm .btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v93-confirm .btn-row .btn{min-width:0}
+@media(max-width:359px){.v93-section{padding:9px}.v93-settings .btn-row{grid-template-columns:1fr}.v93-result .tile .v{font-size:16px}.v93-result-hero .loot-items b{font-size:16px}.v93-result-hero .v93-hero-img{height:112px}}
+@media(prefers-reduced-motion:reduce){.v93-result .loot .chest,.v93-result .loot.opened .loot-items,.v93-result .loot.opened .chest-open{animation:none}}
+
+ .v93-result-hero .chest svg{width:100px;height:auto}.v93-result-hero .chest .chest-open svg{display:block}.v93-result-hero .loot-items{opacity:0}.v93-result-hero .loot.opened .loot-items{opacity:1}
+
+/* V9.4 — all short notices share the guild palette; fallback for legacy dialogs only. */
+#toastRoot .toast{background:linear-gradient(#715034,#432b1c);color:#fff1d2;border:2px solid #dfb36b;box-shadow:inset 0 0 0 1px #936337,0 0 0 2px #25170e,0 4px 12px #1b100bbb;border-radius:4px;padding:10px 14px;font-size:14px;line-height:1.5;text-shadow:1px 1px #27190f;overflow-wrap:anywhere;text-align:center}
+.modal-back{background:rgba(26,16,10,.78)}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)){--ink:#f8e7c4;--muted:#d6ba90;--dim:#bc9a72;--yellow:#ffda80;--cyan:#c1e6ab;--lime:#b9e19c;--inset:#33221a;--black:#21140c;--sky:#dfb36b;background:#39271c;color:var(--ink);border:3px solid #d4a45e;box-shadow:inset 0 0 0 2px #684323,0 0 0 2px #21140d;padding:12px 12px calc(16px + var(--safe-b))}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .modal-title{font-family:inherit;font-weight:900;font-size:20px;letter-spacing:1px;min-height:42px;display:flex;align-items:center;margin:0 0 10px;color:#ffdfa0;text-shadow:1px 2px #201209;padding:0 4px}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .close-x{background:linear-gradient(#925c32,#56341d);border:2px solid #c49754;box-shadow:inset 0 1px #e4bb77,0 2px #201209;color:#fff0cf;position:relative;z-index:1}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .btn{background:linear-gradient(#8e5b32,#63401f);color:#fff1d0;border:2px solid #42260f;box-shadow:inset 0 2px #c0955e,0 2px #39200e;border-radius:4px;white-space:normal;line-height:1.35}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .btn.green{background:linear-gradient(#52784a,#2e5337);border-color:#30492a}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .btn.red{background:linear-gradient(#a64d3d,#742d29);border-color:#56251d}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .btn.ghost{background:linear-gradient(#f8e6bf,#dbb77e);color:#4c2f19;text-shadow:none;border-color:#a77a43}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) :is(input,select,textarea):not([type=checkbox]):not([type=range]){background:#fff5df;color:#462c18;border:2px solid #b28b51;max-width:100%}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) input[type=checkbox]{accent-color:#638654;flex-shrink:0}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .info:not(.tag),.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tile,.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .item{background:#503724;border-color:#ad8548;color:#f8e7c4}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tile .v{font-family:inherit;font-size:16px;font-weight:900;overflow-wrap:anywhere}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) table.t th,.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) table.t td{border-color:#a17a49;overflow-wrap:anywhere}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) table.t th{background:#6d492a;color:#ffe9bc} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) table.t td{background:#422c20;color:#f6e4c4}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag{background:#785538;color:#fff0d0;border-color:#ba9358} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag.ok{background:#375c3b} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag.warn{background:#8a592b} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag.skip{background:#66584b} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag.info{background:#52623c} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag.pending{background:#665079}
+.modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .alert.stop{background:#632d28;color:#ffdfcf;border-color:#c78570} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .alert.mid{background:#654520;color:#ffebbc;border-color:#cc9c4e}
+@media(prefers-reduced-motion:reduce){#toastRoot .toast{animation:none}}
 </style>
 </head>
 <body>
@@ -2694,9 +2743,10 @@ function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
 function confirmDialog({ title, body, okText = '確定', cancelText = '取消', danger = false, requireText = null }) {
   return new Promise(resolve => {
     const typeBox = requireText ? `<label class="f mt">請輸入「${esc(requireText)}」確認<input type="text" id="cfType" autocomplete="off"></label><p class="small red hidden" id="cfTypeErr">輸入的文字不正確，沒有執行。</p>` : '';
-    openModal(esc(title), `<div>${body}</div>${typeBox}<div class="btn-row mt">
+    const guildConfirm = ['沒有任何紀錄','結束訓練？','重置遊戲角色？','依訓練紀錄重算？','刪除全部訓練紀錄？','最後確認'].includes(title);
+    openModal(esc(title), `${guildConfirm ? '<div class="v93-dialog v93-confirm"><section class="v93-section">' : ''}<div>${body}</div>${typeBox}<div class="btn-row mt">
       <button class="btn ghost" id="cfNo">${esc(cancelText)}</button>
-      <button class="btn ${danger ? 'red' : 'green'}" id="cfYes">${esc(okText)}</button></div>`);
+      <button class="btn ${danger ? 'red' : 'green'}" id="cfYes">${esc(okText)}</button></div>${guildConfirm ? '</section></div>' : ''}`);
     document.getElementById('cfYes').onclick = () => {
       if (requireText) {   // 必須正確輸入指定文字，否則不關閉、不執行
         const v = (document.getElementById('cfType').value || '').trim();
@@ -3711,31 +3761,38 @@ function painAlertHTML() {
 }
 
 /* ---------- 結算 ---------- */
+function resultChestSVG(open) {
+  return `<svg viewBox="0 0 100 84" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">
+    <ellipse cx="50" cy="75" rx="43" ry="5" fill="#21150d" opacity=".6"/>
+    ${open ? `<path d="M10 36V16H16V10H21V6H78V10H85V16H90V36Z" fill="#26180e"/><path d="M15 31V17H21V12H79V17H85V31Z" fill="#82502c"/><path d="M21 14H79V19H21Z" fill="#d59a50"/><path d="M17 28H84V34H17Z" fill="#b5843d"/><path d="M25 12H30V32H25ZM69 12H74V32H69Z" fill="#e5bd65"/><path d="M12 36L25 27H78L90 36V43H12Z" fill="#2b1a0f"/><path d="M23 34L34 29H67L77 34V41H23Z" fill="#ffc35e"/><path d="M39 20H43V12H47V20H55V24H47V32H43V24H35V20ZM71 1H74V5H78V8H74V12H71V8H67V5H71Z" fill="#ffe7a3"/>` : `<path d="M9 39V29H13V22H20V17H80V22H87V29H91V39Z" fill="#26180e"/><path d="M14 37V30H18V24H24V21H76V24H83V30H86V37Z" fill="#a06434"/><path d="M24 21H76V25H24Z" fill="#d49a54"/><path d="M18 29H82V33H18Z" fill="#c78a47"/><path d="M22 22H28V38H22ZM72 22H78V38H72Z" fill="#deb05a"/><path d="M22 22H24V38H22ZM72 22H74V38H72Z" fill="#ffe3a0"/>`}
+    <path d="M9 38H91V68H86V74H14V68H9Z" fill="#2b1a10"/><path d="M14 41H86V68H14Z" fill="#754326"/><path d="M14 41H86V47H14ZM14 63H86V68H14Z" fill="#bd8a43"/><path d="M14 41H86V43H14Z" fill="#f0c575"/><path d="M18 49H82V52H18ZM18 58H82V60H18Z" fill="#4b2a1c"/><path d="M20 45H26V68H20ZM74 45H80V68H74Z" fill="#ce9e4d"/><path d="M20 45H22V68H20ZM74 45H76V68H74Z" fill="#f9d88a"/><path d="M40 37H60V42H64V57H59V62H41V57H36V42H40Z" fill="#392418"/><path d="M41 41H59V45H61V55H57V59H43V55H39V45H41Z" fill="#dfae58"/><path d="M42 42H58V45H42Z" fill="#ffe3a0"/><path d="M47 47H53V51H51V56H49V51H47Z" fill="#59351c"/><path d="M30 44H33V47H30ZM67 44H70V47H67ZM30 64H33V67H30ZM67 64H70V67H67Z" fill="#f2c873"/>
+  </svg>`;
+}
 function resultHTML(s, reward, lvBefore, lvAfter, newAch, newItems, prs) {
   const sm = summarize(s);
   const lv = levelInfo(game.exp);
   const before = levelInfo(Math.max(0, game.exp - (reward ? reward.exp : 0)));
   const fromPct = lvAfter > lvBefore ? 0 : (before.cur / before.need) * 100;
-  return `${lvAfter > lvBefore ? `<div class="levelup">LEVEL UP!<br>LV ${lvBefore} → LV ${lvAfter}</div>` : ''}
-    <div class="loot" id="loot"><div class="center">${heroSVG(5)}</div>
-      <div class="chest"><div class="chest-closed">${chestSVG(false, 5)}</div><div class="chest-open">${chestSVG(true, 5)}</div></div>
-      <div class="loot-items"><b class="cyan">+${reward ? reward.exp : 0} EXP</b><b class="yellow">+${reward ? reward.gold : 0} G</b></div></div>
-    <div class="row between small"><span class="px tiny">LV ${lv.level}　EXP ${lv.cur}/${lv.need}</span></div>
+  return `<div class="v93-dialog v93-result"><section class="v93-result-hero"><div class="v93-kicker">ADVENTURE REPORT</div><h2>${esc(DAY[s.dayId].title)}・${sm.full ? '完整完成' : '訓練結算'}</h2>${lvAfter > lvBefore ? `<div class="levelup">LEVEL UP!<br>LV ${lvBefore} → LV ${lvAfter}</div>` : ''}
+    <div class="loot" id="loot"><img class="v93-hero-img" src="${rankHeroSrc()}" alt="冒險者">
+      <div class="chest"><div class="chest-closed">${resultChestSVG(false)}</div><div class="chest-open">${resultChestSVG(true)}</div></div>
+      <div class="loot-items"><b class="cyan">+${reward ? reward.exp : 0} EXP</b><b class="yellow">+${reward ? reward.gold : 0} G</b></div></div></section>
+    <div class="v93-exp"><div class="row between small"><span class="px tiny">LV ${lv.level}　EXP ${lv.cur}/${lv.need}</span></div>
     <div class="bar exp" style="margin-top:4px"><i id="resExp" data-to="${(lv.cur / lv.need) * 100}" style="width:${fromPct}%"></i></div>
-    ${outcomeTilesHTML(sm)}
+    </div><section class="v93-section"><h3>本次訓練成果</h3>${outcomeTilesHTML(sm)}
     <div class="stat-tiles mt">
       <div class="tile"><div class="k">總訓練量</div><div class="v">${sm.volume ? fmtNum(sm.volume) + ' kg' : '—'}</div></div>
       <div class="tile"><div class="k">完成動作</div><div class="v">${sm.exCount}/${sm.total}</div></div>
       <div class="tile"><div class="k">獲得 EXP</div><div class="v">+${reward ? reward.exp : 0}</div></div>
       <div class="tile"><div class="k">獲得金幣</div><div class="v">+${reward ? reward.gold : 0} G</div></div></div>
-    <p class="tiny muted">訓練量只計算有填重量的組數（${sm.weightedSets} 組）。</p>
+    <p class="tiny muted">訓練量只計算有填重量的組數（${sm.weightedSets} 組）。</p></section>
     ${reward && reward.lines.length ? `<div class="info">${reward.lines.map(esc).join('<br>')}</div>` : ''}
     ${prs.length ? `<div class="info alt"><span class="lbl">📈 和過去紀錄相比進步了</span>${prs.map(p => `${esc(p.name)}：${p.kind} ${fmtNum(p.from)} → ${fmtNum(p.to)}`).join('<br>')}</div>` : ''}
     ${newAch.length ? `<div class="info warn"><span class="lbl">🏆 解鎖成就</span><div class="medal-grid" style="margin-top:6px">${newAch.map(a => `<div class="medal on r-${achRarity(a)}">${medalSVG(a, true, 3)}<span class="nm">${esc(a.name)}</span><span class="tiny yellow">${a.earned === 0 ? '舊版獎勵已領取' : `+${a.earned ?? a.gold} G`}</span></div>`).join('')}</div></div>` : ''}
     ${false && newItems.length ? `<div class="info"><span class="lbl">🎁 新裝備解鎖</span><div class="row wrap">${newItems.map(i => `<span class="row" style="gap:4px"><span class="icon-cell">${itemIconSVG(ITEM[i], 3)}</span>${esc(ITEM[i].name)}</span>`).join('')}</div></div>` : ''}
-    <h3 class="mt">本次紀錄摘要</h3>${sessionTableHTML(s)}
-    <p class="small mt">明天記得做「隔天身體檢查」：肩膀、下背有沒有回到原本狀態。</p>
-    <button class="btn big block green mt" data-act="closeModal">回到冒險</button>`;
+    <section class="v93-section"><h3>本次紀錄摘要</h3>${sessionTableHTML(s)}</section>
+    <p class="v93-note">明天記得做「隔天身體檢查」：肩膀、下背有沒有回到原本狀態。</p>
+    <button class="btn big block green mt" data-act="closeModal">回到冒險</button></div>`;
 }
 /** 結算畫面打開後：寶箱打開、EXP 條增加（只是畫面效果，資料已經先存好） */
 function playResultFx() {
@@ -3767,25 +3824,25 @@ function gearFormHTML(from) {
 /* ---------- 設定與備份 ---------- */
 function settingsHTML() {
   const bytes = ['training', 'game', 'settings'].reduce((a, k) => a + (localStorage.getItem(KEYS[k]) || '').length, 0);
-  return `<h3>器材設定</h3>${gearFormHTML('settings')}
-    <h3 class="mt">備份</h3>
+  return `<div class="v93-dialog v93-settings"><div class="v93-setting-banner"><img src="assets/training/icon-dumbbell.png" alt=""><div><div class="v93-kicker">GUILD SETTINGS</div><strong>公會設定</strong><p>器材・資料・冒險偏好</p></div></div><section class="v93-section"><h3>器材設定</h3>${gearFormHTML('settings')}</section><section class="v93-section v93-backup">
+    <h3>備份與還原</h3>
     <p class="small muted">資料只存在這個瀏覽器裡（LocalStorage）。換手機、清除瀏覽器資料前，請先匯出備份。</p>
     <div class="btn-row"><button class="btn" data-act="exportJSON">⬇ 匯出完整 JSON 備份</button>
       <button class="btn ghost" data-act="importJSON">⬆ 匯入 JSON 備份</button>
       <button class="btn ghost" data-act="exportCSV">⬇ 匯出 CSV 訓練紀錄</button></div>
     <p class="tiny muted">訓練紀錄 ${completedSessions().length} 筆 · 使用空間約 ${(bytes / 1024).toFixed(1)} KB</p>
-    <h3 class="mt">偏好</h3>
-    <label class="row"><input type="checkbox" data-setting="sound" ${settings.sound ? 'checked' : ''}> 計時倒數與結束時播放提示音</label>
-    <label class="row mt"><input type="checkbox" data-setting="vibrate" ${settings.vibrate ? 'checked' : ''}> 計時結束時震動（部分手機支援）</label>
-    <h3 class="mt">遊戲進度</h3>
+    </section><section class="v93-section"><h3>偏好</h3>
+    <label class="v93-preference"><input type="checkbox" data-setting="sound" ${settings.sound ? 'checked' : ''}> 計時倒數與結束時播放提示音</label>
+    <label class="v93-preference"><input type="checkbox" data-setting="vibrate" ${settings.vibrate ? 'checked' : ''}> 計時結束時震動（部分手機支援）</label>
+    </section><section class="v93-section"><h3>遊戲進度</h3>
     <p class="small muted">重置遊戲只會清除等級、金幣、成就、Boss，<b>不會刪除任何真實訓練紀錄</b>。</p>
     <div class="btn-row"><button class="btn orange" data-act="resetGame">重置遊戲角色</button>
       <button class="btn ghost" data-act="rebuildGame">依訓練紀錄重算遊戲進度</button></div>
-    <h3 class="mt red">危險區</h3>
+    </section><section class="v93-section v93-danger"><h3>危險區</h3>
     <p class="small muted">刪除全部訓練紀錄無法復原，建議先匯出備份。</p>
     <button class="btn red" data-act="clearHistory">刪除全部訓練紀錄</button>
-    <h3 class="mt">在 iPhone 上使用</h3>
-    <p class="small">用 Safari 開啟這個頁面 → 分享 → 「加入主畫面」，就能像 App 一樣全螢幕開啟。資料存在 Safari 裡，請定期匯出備份。</p>`;
+    </section><section class="v93-section"><h3>在 iPhone 上使用</h3>
+    <p class="small">用 Safari 開啟這個頁面 → 分享 → 「加入主畫面」，就能像 App 一樣全螢幕開啟。資料存在 Safari 裡，請定期匯出備份。</p></section></div>`;
 }
 
 /* ---------- 編輯歷史紀錄 ---------- */
@@ -4191,7 +4248,7 @@ const ACTIONS = {
     if (num(v) === null) { toast('請先填其中一側'); return; }
     x[kl] = x[kr] = String(v); saveTraining(); render();
   },
-  openGear() { openModal('器材設定', gearFormHTML('modal')); },
+  openGear() { openModal('器材設定', `<div class="v93-dialog v93-settings"><section class="v93-section">${gearFormHTML('modal')}</section></div>`); },
   gearDefault() {
     const b = document.getElementById('gearBand'), w = document.getElementById('gearBottle');
     if (b) b.value = GEAR_DEFAULT.bandLb; if (w) w.value = GEAR_DEFAULT.bottleKg;
