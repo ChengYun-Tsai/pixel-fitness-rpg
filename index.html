@@ -1151,6 +1151,15 @@ body.on-achievements{background:#271b15 repeating-linear-gradient(90deg,#2d2018 
 .modal:has(.v93-dialog) .modal-title{font-family:inherit;font-weight:900;font-size:20px;letter-spacing:1px;min-height:42px;display:flex;align-items:center;margin:0 0 10px;color:#ffdfa0;text-shadow:1px 2px #201209;padding:0 4px}
 .modal:has(.v93-dialog) .close-x{background:linear-gradient(#925c32,#56341d);border:2px solid #c49754;box-shadow:inset 0 1px #e4bb77,0 2px #201209;color:#fff0cf;position:relative;z-index:1}
 .v93-dialog{display:grid;gap:12px;min-width:0;clear:both}
+.v95-cardio{margin-top:10px;padding:10px;border:2px solid #b78949;background:#fff3d6;box-shadow:inset 0 0 0 2px #fffaf0}
+.v95-cardio h4{margin:0 0 6px;font-size:14px;color:#6b3f1d;letter-spacing:1px}
+.v95-check{display:flex;align-items:center;gap:8px;font-weight:700;min-height:40px;cursor:pointer}
+.v95-check input{width:22px;height:22px;flex:0 0 auto;accent-color:#7a3b1d}
+.v95-cardio .f input{width:100%;font-size:16px}
+.v95-xp-row{display:flex;justify-content:space-between;align-items:center;padding:6px 2px;border-bottom:1px dashed #c29a60;font-size:14px}
+.v95-xp-row b{color:#2f6b8f;font-size:15px}
+.v95-xp-row.total{border-bottom:0;border-top:2px solid #b78949;margin-top:2px;font-weight:800}
+.v95-xp-row.total b{color:#7a3b1d;font-size:16px}
 .v93-section{padding:12px;border:2px solid #b78949;box-shadow:inset 0 0 0 2px #f9e6bd,0 2px #24160e;background:#f2dfb6 url(assets/training/parchment-tile.png) center top/100% auto repeat-y;color:#3c2616;border-radius:4px;min-width:0}
 .v93-section h3{display:flex;align-items:center;gap:7px;font-size:16px;margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid #c5a16a;color:#4b2b17;font-weight:900}
 .v93-section h3::before{content:'';width:8px;height:8px;transform:rotate(45deg);background:#a97839;box-shadow:inset 1px 1px #e8c780;border:1px solid #795127;margin:0 3px;flex:none}
@@ -1253,7 +1262,7 @@ const PLAN_META = {
   schedule: '每週 4 練：週一 上肢 A、週二 下肢 A、週四 上肢 B、週六 下肢 B（沒練到就隔天補）',
   split: '上下肢輪流，每個大肌群一週練 2 次 · 增肌減脂',
   equipment: '環狀阻力帶（最輕）、單槓、椅子、桌腳、水瓶',
-  flow: '每次約 60 分鐘：動態熱身 → 肌力訓練 → 居家 HIIT → 收操 5 分鐘'
+  flow: '每次約 60 分鐘：動態熱身 → 肌力訓練 → 收操 5 分鐘（有氧可另外做，結算時記錄分鐘數拿額外獎勵）'
 };
 
 const SAFETY_RULES = [
@@ -1364,11 +1373,7 @@ const DAYS = [
       makeExercise({ id: 'd1_09', order: 9, moveKey: 'bird_dog', name: '鳥狗式', warning: '腰',
         prescription: '3 組 × 8–10 下（每邊）', sets: 3, repMin: 8, repMax: 10, perSide: true, restSeconds: 20,
         muscleGroup: '核心', category: 'core', equipment: '徒手',
-        instructions: '四足跪姿（手可以握拳撐地），對側手腳慢慢伸直，停 2 秒再收回。背保持平，像背上放了一杯水。' }),
-      makeExercise({ id: 'd1_10', order: 10, moveKey: 'hiit_upper', name: '居家 HIIT', type: 'hiit',
-        prescription: '3 輪 × 4 個動作，每個動作做 30 秒、休息 20 秒（原地慢走）', sets: 3, duration: 30, restSeconds: 20,
-        muscleGroup: null, category: 'cardio', equipment: null, hiitMoves: HIIT_MOVES_UPPER,
-        instructions: TXT_HIIT3 })
+        instructions: '四足跪姿（手可以握拳撐地），對側手腳慢慢伸直，停 2 秒再收回。背保持平，像背上放了一杯水。' })
     ]
   },
   {
@@ -1389,17 +1394,10 @@ const DAYS = [
         prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 60,
         muscleGroup: '大腿內側＋臀', category: 'legs', equipment: '徒手（可抱水瓶）',
         instructions: '他原本就在做的動作。雙腳比肩寬、腳尖朝外，膝蓋跟腳尖同方向，背打直往下蹲，蹲到背還能保持直的深度就好，不用手碰地。原本的「寬距深蹲手碰地」跟這個重複，而且彎腰碰地對下背負擔大，先拿掉。輕鬆了就胸前抱一瓶 2 公升水，或用「三下一上」。' }),
-      makeExercise({ id: 'd2_04', order: 4, moveKey: 'band_side_walk', name: '阻力帶側走',
-        prescription: '3 組 × 12–15 下（每邊）', sets: 3, repMin: 12, repMax: 15, perSide: true, restSeconds: 30,
-        muscleGroup: '臀中肌', category: 'legs', equipment: '阻力帶',
-        instructions: '帶子套膝蓋上方或腳踝，微蹲往側邊走，腳尖朝前。幫助膝蓋和骨盆穩定。' }),
       makeExercise({ id: 'd2_05b', order: 5, moveKey: 'band_pallof_press', name: '彈力帶 Pallof Press（抗旋轉推）', warning: '肩',
         prescription: '2 組 × 10–12 下（每側）（組間休息 45–60 秒）', sets: 2, repMin: 10, repMax: 12, perSide: true, restSeconds: 45,
         muscleGroup: '核心＋腹斜肌', category: 'core', equipment: '阻力帶＋側邊固定點（胸口高度）',
-        instructions: '阻力帶固定在身體側邊、胸口高度，身體側對固定點站好，雙手握帶子放在胸前。雙手往正前方推出，抵抗帶子把身體往側邊拉、往側邊轉的力量，再慢慢收回胸前。左右各做完一次算一組。　⚠ 安全提醒：骨盆和軀幹保持穩定，不要跟著轉動身體；阻力從非常輕的開始。肩膀不舒服就改做「簡化版死蟲式」。' }),
-      makeExercise({ id: 'd2_06', order: 6, moveKey: 'hiit_lower', name: '居家 HIIT', type: 'hiit',
-        prescription: '2 輪 × 4 個動作，每個動作做 30 秒、休息 20 秒（原地慢走）', sets: 2, duration: 30, restSeconds: 20,
-        category: 'cardio', hiitMoves: HIIT_MOVES_LOWER, instructions: TXT_HIIT2 })
+        instructions: '阻力帶固定在身體側邊、胸口高度，身體側對固定點站好，雙手握帶子放在胸前。雙手往正前方推出，抵抗帶子把身體往側邊拉、往側邊轉的力量，再慢慢收回胸前。左右各做完一次算一組。　⚠ 安全提醒：骨盆和軀幹保持穩定，不要跟著轉動身體；阻力從非常輕的開始。肩膀不舒服就改做「簡化版死蟲式」。' })
     ]
   },
   {
@@ -1439,10 +1437,7 @@ const DAYS = [
       makeExercise({ id: 'd3_08', order: 8, moveKey: 'dead_bug', name: '死蟲式', warning: '腰',
         prescription: '3 組 × 8–10 下（每邊）', sets: 3, repMin: 8, repMax: 10, perSide: true, restSeconds: 20,
         muscleGroup: '核心', category: 'core', equipment: '徒手',
-        instructions: '躺地手腳朝天，下背壓緊地板，對側手腳慢慢往外伸再收回。下背離地就是伸太遠了。' }),
-      makeExercise({ id: 'd3_09', order: 9, moveKey: 'hiit_upper', name: '居家 HIIT', type: 'hiit',
-        prescription: '3 輪 × 4 個動作，每個動作做 30 秒、休息 20 秒（原地慢走）', sets: 3, duration: 30, restSeconds: 20,
-        category: 'cardio', hiitMoves: HIIT_MOVES_UPPER, instructions: TXT_HIIT3 })
+        instructions: '躺地手腳朝天，下背壓緊地板，對側手腳慢慢往外伸再收回。下背離地就是伸太遠了。' })
     ]
   },
   {
@@ -1475,10 +1470,7 @@ const DAYS = [
       makeExercise({ id: 'd4_06', order: 6, moveKey: 'reverse_crunch', name: '反向捲腹', warning: '腰',
         prescription: '3 組 × 10–12 下', sets: 3, repMin: 10, repMax: 12, restSeconds: 20,
         muscleGroup: '腹', category: 'core', equipment: '徒手',
-        instructions: '躺著屈膝，把膝蓋往胸口捲、臀部稍離地，慢慢放回。下背貼地，不要甩。' }),
-      makeExercise({ id: 'd4_07', order: 7, moveKey: 'hiit_lower', name: '居家 HIIT', type: 'hiit',
-        prescription: '2 輪 × 4 個動作，每個動作做 30 秒、休息 20 秒（原地慢走）', sets: 2, duration: 30, restSeconds: 20,
-        category: 'cardio', hiitMoves: HIIT_MOVES_LOWER, instructions: TXT_HIIT2 })
+        instructions: '躺著屈膝，把膝蓋往胸口捲、臀部稍離地，慢慢放回。下背貼地，不要甩。' })
     ]
   }
 ];
@@ -1492,7 +1484,25 @@ const RETIRED_EXERCISES = [
   makeExercise({ id: 'd2_05', day: 'd2', retired: true, order: 5, moveKey: 'side_plank', name: '側棒式', warning: '腰', type: 'time',
         prescription: '3 組 × 20 秒（每邊）', sets: 3, duration: 20, perSide: true, restSeconds: 20,
         muscleGroup: '核心', category: 'core', equipment: '徒手',
-        instructions: '手肘撐在肩膀正下方（用手肘撐，不壓手腕），身體側面成一直線，左右各一次算一組。輕鬆了加到 30 秒。' })
+        instructions: '手肘撐在肩膀正下方（用手肘撐，不壓手腕），身體側面成一直線，左右各一次算一組。輕鬆了加到 30 秒。' }),
+  // V9.5：週二移除阻力帶側走；四天的居家 HIIT 卡改為結算時的「額外有氧獎勵」。保留定義讓舊紀錄照常顯示。
+  makeExercise({ id: 'd1_10', day: 'd1', retired: true, order: 10, moveKey: 'hiit_upper', name: '居家 HIIT', type: 'hiit',
+        prescription: '3 輪 × 4 個動作，每個動作做 30 秒、休息 20 秒（原地慢走）', sets: 3, duration: 30, restSeconds: 20,
+        muscleGroup: null, category: 'cardio', equipment: null, hiitMoves: HIIT_MOVES_UPPER,
+        instructions: TXT_HIIT3 }),
+  makeExercise({ id: 'd2_04', day: 'd2', retired: true, order: 4, moveKey: 'band_side_walk', name: '阻力帶側走',
+        prescription: '3 組 × 12–15 下（每邊）', sets: 3, repMin: 12, repMax: 15, perSide: true, restSeconds: 30,
+        muscleGroup: '臀中肌', category: 'legs', equipment: '阻力帶',
+        instructions: '帶子套膝蓋上方或腳踝，微蹲往側邊走，腳尖朝前。幫助膝蓋和骨盆穩定。' }),
+  makeExercise({ id: 'd2_06', day: 'd2', retired: true, order: 6, moveKey: 'hiit_lower', name: '居家 HIIT', type: 'hiit',
+        prescription: '2 輪 × 4 個動作，每個動作做 30 秒、休息 20 秒（原地慢走）', sets: 2, duration: 30, restSeconds: 20,
+        category: 'cardio', hiitMoves: HIIT_MOVES_LOWER, instructions: TXT_HIIT2 }),
+  makeExercise({ id: 'd3_09', day: 'd3', retired: true, order: 9, moveKey: 'hiit_upper', name: '居家 HIIT', type: 'hiit',
+        prescription: '3 輪 × 4 個動作，每個動作做 30 秒、休息 20 秒（原地慢走）', sets: 3, duration: 30, restSeconds: 20,
+        category: 'cardio', hiitMoves: HIIT_MOVES_UPPER, instructions: TXT_HIIT3 }),
+  makeExercise({ id: 'd4_07', day: 'd4', retired: true, order: 7, moveKey: 'hiit_lower', name: '居家 HIIT', type: 'hiit',
+        prescription: '2 輪 × 4 個動作，每個動作做 30 秒、休息 20 秒（原地慢走）', sets: 2, duration: 30, restSeconds: 20,
+        category: 'cardio', hiitMoves: HIIT_MOVES_LOWER, instructions: TXT_HIIT2 })
 ];
 
 /* =====================================================================
@@ -1618,8 +1628,7 @@ const GEAR = {
 };
 /* 使用者已確認的做法（器材重量那一行依目前設定顯示） */
 const confirmedNotes = () => [
-  '居家 HIIT：每個動作做 30 秒、休息 20 秒，輪與輪之間也是休息 20 秒。',
-  '3 分鐘腿部訓練是 HIIT 的輕鬆版替代：做 1 次、完整 3 分鐘就算完成當天的 HIIT 替代項目，不和 HIIT 重複計算。',
+  '有氧（例如居家 HIIT）不再是課表卡片，改成結算時的額外獎勵：勾選「今天有做有氧嗎？」並填分鐘數即可，沒做也不扣分。',
   '替代動作沿用原主要動作的組數與休息時間，次數依新版課表。',
   `目前器材設定：阻力帶 ${GEAR.bandLb} lb、水瓶 ${GEAR.bottleKg} kg（可在「器材設定」修改）。`,
   '單腳提踵用瑜伽磚代替樓梯。',
@@ -2099,6 +2108,28 @@ function levelInfo(exp) {
  *  - 每個動作固定 EXP，不看重量、不看組數（多做組數不會多拿）
  *  - 因疼痛跳過的動作照樣給 EXP（不懲罰安全選擇）
  *  - 同一天只計一次正式訓練獎勵，避免重複刷 */
+/* V9.5 額外有氧獎勵：分段給分，最多 +20，不逐分鐘累加，與重量訓練 EXP 分開計算 */
+const CARDIO_TIERS = [[30, 20], [20, 15], [10, 10], [5, 5]];
+function cardioExpFor(min) {
+  const m = Number(min);
+  if (!Number.isInteger(m) || m <= 0) return 0;
+  for (const [t, xp] of CARDIO_TIERS) if (m >= t) return xp;
+  return 0;
+}
+/** 分鐘數輸入：只接受大於 0 的整數，回傳數字或 null */
+function parseCardioMin(v) {
+  const t = String(v == null ? '' : v).trim();
+  if (!/^\d+$/.test(t)) return null;
+  const n = parseInt(t, 10);
+  return n > 0 ? n : null;
+}
+function cardioPreviewText(min) {
+  const n = parseCardioMin(min);
+  if (n == null) return '請輸入分鐘數（大於 0 的整數）';
+  const xp = cardioExpFor(n);
+  return xp ? `${n} 分鐘 → 額外 +${xp} EXP` : `${n} 分鐘 → 未滿 5 分鐘，這次 +0 EXP`;
+}
+
 function awardSession(s) {
   if (game.awarded[s.id]) return null;
   const r = { exp: 0, gold: 0, lines: [] };
@@ -2115,7 +2146,13 @@ function awardSession(s) {
       flags.formal = true;
       add(REWARD.exercise, `完整完成 ${sm.outcomes.full}＋疼痛安全跳過 ${sm.outcomes.safe}`, complete);
       add(REWARD.exercisePartial, `部分完成 × ${partial}`, partial);
-      if (sm.full) add(REWARD.formalComplete, '完整完成當日課表');
+      if (sm.full) {
+        // V9.5.1：HIIT 卡移到結算的選擇性有氧後，完整完成課表時補回原本那一張卡的基礎獎勵，
+        // 讓不做有氧也拿到和 V9.4 相同的主要獎勵。只套用在沒有 HIIT 卡的新課表紀錄；
+        // 舊紀錄（含 HIIT 卡）照原本方式計算，重算結果不變。有氧 XP 另外計算，不重複。
+        if (!s.exercises.some(e => EX[e.exerciseId] && EX[e.exerciseId].type === 'hiit')) add(REWARD.exercise, '完整課表基礎獎勵（原 HIIT 欄位）');
+        add(REWARD.formalComplete, '完整完成當日課表');
+      }
       else r.lines.push('有動作只完成部分組數或因其他原因跳過，這次不發「完整課表」獎勵（沒有懲罰）。');
       const wk = weekKey(s.date);
       if (!game.weekGoals[wk] && formalDaysFullInWeek(wk).size >= 4) {
@@ -2124,8 +2161,17 @@ function awardSession(s) {
       }
     }
   }
+  // V9.5 額外有氧獎勵：獨立於重量訓練；每次訓練只算一次（awarded 防重複），同一天也只發一次
+  r.cardioExp = 0;
+  if (s.kind === 'formal' && s.cardio && s.cardio.done) {
+    const cx = cardioExpFor(s.cardio.minutes);
+    if (cx > 0) {
+      if (flags.cardio) r.lines.push('同一天只計算一次有氧額外獎勵。');
+      else { flags.cardio = true; r.cardioExp = cx; r.exp += cx; r.lines.push(`額外有氧獎勵（${s.cardio.minutes} 分鐘）：+${cx} EXP`); }
+    }
+  }
   game.exp += r.exp; game.gold += r.gold;
-  game.awarded[s.id] = { exp: r.exp, gold: r.gold };
+  game.awarded[s.id] = r.cardioExp ? { exp: r.exp, gold: r.gold, cardioExp: r.cardioExp } : { exp: r.exp, gold: r.gold };
   return r;
 }
 
@@ -2717,6 +2763,7 @@ function releaseWakeLock() { try { if (wakeLock) wakeLock.release(); } catch (e)
    9. 畫面
    ===================================================================== */
 const ui = {
+  cardio: { on: false, min: '' },   // V9.5 結算視窗的有氧輸入（只在畫面上，按下結算才寫入紀錄）
   justCleared: null, animTab: false,
   tab: 'home', inSession: false, workoutSub: 'plan', planDay: null,
   open: {}, info: {}, focus: {}, statsMove: null, statsRange: 'all',
@@ -2740,7 +2787,7 @@ function openModal(title, bodyHtml) {
 function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
 
 /** 確認視窗（回傳 Promise<boolean>） */
-function confirmDialog({ title, body, okText = '確定', cancelText = '取消', danger = false, requireText = null }) {
+function confirmDialog({ title, body, okText = '確定', cancelText = '取消', danger = false, requireText = null, validate = null }) {
   return new Promise(resolve => {
     const typeBox = requireText ? `<label class="f mt">請輸入「${esc(requireText)}」確認<input type="text" id="cfType" autocomplete="off"></label><p class="small red hidden" id="cfTypeErr">輸入的文字不正確，沒有執行。</p>` : '';
     const guildConfirm = ['沒有任何紀錄','結束訓練？','重置遊戲角色？','依訓練紀錄重算？','刪除全部訓練紀錄？','最後確認'].includes(title);
@@ -2752,6 +2799,7 @@ function confirmDialog({ title, body, okText = '確定', cancelText = '取消', 
         const v = (document.getElementById('cfType').value || '').trim();
         if (v !== requireText) { document.getElementById('cfTypeErr').classList.remove('hidden'); return; }
       }
+      if (validate && !validate()) return;   // V9.5：例如有勾有氧但分鐘數不正確 → 不關閉、不結算
       closeModal(); resolve(true);
     };
     document.getElementById('cfNo').onclick = () => { closeModal(); resolve(false); };
@@ -3075,7 +3123,7 @@ function viewPlan() {
 
   if (d.warmup) h += wkCard('熱身', 'heart', `<b class="wk-strong">${esc(d.warmup.title)}</b>${warmupHTML(d.warmup)}`);
 
-  h += `<section class="wk-list" aria-label="動作清單"><div class="wk-lhead"><h3>肌力動作與 HIIT</h3><span class="tag">共 ${d.exercises.length} 項</span></div>`;
+  h += `<section class="wk-list" aria-label="動作清單"><div class="wk-lhead"><h3>肌力動作</h3><span class="tag">共 ${d.exercises.length} 項</span></div>`;
   d.exercises.forEach((def, i) => {
     const key = 'plan_' + def.id, open = !!ui.info[key];
     h += `<div class="wk-exrow">
@@ -3365,6 +3413,7 @@ function sessionDetailHTML(s) {
     <p class="tiny muted">訓練量只計算有填重量的組數（${sm.weightedSets} 組）；阻力帶與徒手組數不換算。</p>`;
   if (s.gear) h += `<p class="small">當次器材設定：阻力帶 ${esc(s.gear.bandLb)} lb／水瓶 ${esc(s.gear.bottleKg)} kg</p>`;
   if (s.precheck) h += `<p class="small">開始前：肩 ${s.precheck.shoulder}／下背 ${s.precheck.back}／手腕 ${s.precheck.wrist}；手麻：${{ none: '沒有', same: '和平常一樣', worse: '比平常明顯' }[s.precheck.numb]}</p>`;
+  if (s.cardio) h += `<p class="small">有氧：${s.cardio.done ? `${esc(s.cardio.minutes)} 分鐘（+${esc(s.cardio.exp)} EXP）` : '這次沒有記錄'}</p>`;   // V9.5；舊紀錄沒有這個欄位就不顯示
   if (s.nextDay) h += `<p class="small">隔天檢查：${s.nextDay.result === 'ok' ? '✓ 回到原本狀態' : '✗ 變更糟（下次少一組）'}</p>`;
   return h + sessionTableHTML(s);
 }
@@ -3457,7 +3506,7 @@ function viewStats() {
       seen.add(v.moveKey); moves.push(v);
     });
   }));
-  RETIRED_EXERCISES.forEach(def => [def, ...def.alternatives.map((a, k) => variantDef(def, k))].forEach(v => {
+  RETIRED_EXERCISES.filter(def => def.type !== 'hiit').forEach(def => [def, ...def.alternatives.map((a, k) => variantDef(def, k))].forEach(v => {
     if (!seen.has(v.moveKey) && moveHistory(v.moveKey).length) { seen.add(v.moveKey); moves.push(Object.assign({}, v, { name: v.name + '（已移除）' })); }
   }));
   if (!ui.statsMove) { const withData = moves.find(m => moveHistory(m.moveKey).length); ui.statsMove = (withData || moves[0]).moveKey; }
@@ -3786,6 +3835,7 @@ function resultHTML(s, reward, lvBefore, lvAfter, newAch, newItems, prs) {
       <div class="tile"><div class="k">獲得 EXP</div><div class="v">+${reward ? reward.exp : 0}</div></div>
       <div class="tile"><div class="k">獲得金幣</div><div class="v">+${reward ? reward.gold : 0} G</div></div></div>
     <p class="tiny muted">訓練量只計算有填重量的組數（${sm.weightedSets} 組）。</p></section>
+    ${expBreakdownHTML(s, reward)}
     ${reward && reward.lines.length ? `<div class="info">${reward.lines.map(esc).join('<br>')}</div>` : ''}
     ${prs.length ? `<div class="info alt"><span class="lbl">📈 和過去紀錄相比進步了</span>${prs.map(p => `${esc(p.name)}：${p.kind} ${fmtNum(p.from)} → ${fmtNum(p.to)}`).join('<br>')}</div>` : ''}
     ${newAch.length ? `<div class="info warn"><span class="lbl">🏆 解鎖成就</span><div class="medal-grid" style="margin-top:6px">${newAch.map(a => `<div class="medal on r-${achRarity(a)}">${medalSVG(a, true, 3)}<span class="nm">${esc(a.name)}</span><span class="tiny yellow">${a.earned === 0 ? '舊版獎勵已領取' : `+${a.earned ?? a.gold} G`}</span></div>`).join('')}</div></div>` : ''}
@@ -3793,6 +3843,19 @@ function resultHTML(s, reward, lvBefore, lvAfter, newAch, newItems, prs) {
     <section class="v93-section"><h3>本次紀錄摘要</h3>${sessionTableHTML(s)}</section>
     <p class="v93-note">明天記得做「隔天身體檢查」：肩膀、下背有沒有回到原本狀態。</p>
     <button class="btn big block green mt" data-act="closeModal">回到冒險</button></div>`;
+}
+/* V9.5 經驗值明細：重量訓練（原本規則）＋額外有氧＝今日總獲得 */
+function expBreakdownHTML(s, reward) {
+  const total = reward ? reward.exp : 0;
+  const cx = reward && reward.cardioExp ? reward.cardioExp : 0;
+  const main = total - cx;
+  const c = s.cardio;
+  const note = c && c.done ? (c.exp ? `有氧 ${c.minutes} 分鐘` : `有氧 ${c.minutes} 分鐘（未滿 5 分鐘不加分）`) : '今天沒有記錄有氧（不影響結算）';
+  return `<section class="v93-section v95-xp"><h3>經驗值明細</h3>
+    <div class="v95-xp-row"><span>重量訓練完成</span><b>+${main} XP</b></div>
+    <div class="v95-xp-row"><span>額外有氧獎勵</span><b>+${cx} XP</b></div>
+    <div class="v95-xp-row total"><span>今日總獲得</span><b>+${total} XP</b></div>
+    <p class="tiny muted">${esc(note)}</p></section>`;
 }
 /** 結算畫面打開後：寶箱打開、EXP 條增加（只是畫面效果，資料已經先存好） */
 function playResultFx() {
@@ -3900,6 +3963,21 @@ function updateExerciseStatus(e) {
   e.status = isLightDone(e) || target.every(x => x.done) ? 'done' : 'pending';
 }
 
+/* V9.5 結算視窗裡的「額外獎勵｜有氧訓練」區塊（預設不勾選） */
+function cardioBlockHTML() {
+  const c = ui.cardio;
+  return `<div class="v95-cardio">
+    <h4>額外獎勵｜有氧訓練</h4>
+    <label class="v95-check"><input type="checkbox" data-cardio="on" id="cdOn" ${c.on ? 'checked' : ''}> 今天有做有氧嗎？</label>
+    <div id="cdMinWrap" class="${c.on ? '' : 'hidden'}">
+      <label class="f">有氧分鐘數<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" data-cardio="min" id="cdMin" value="${esc(c.min)}" placeholder="例如 20"></label>
+      <p class="small" id="cdPrev">${esc(cardioPreviewText(c.min))}</p>
+      <p class="small red hidden" id="cdErr">請輸入大於 0 的整數分鐘數，或取消勾選。</p>
+    </div>
+    <p class="tiny muted">5–9 分鐘 +5／10–19 分鐘 +10／20–29 分鐘 +15／30 分鐘以上 +20 EXP（最多 +20）。沒做有氧一樣可以結算，不扣分。</p>
+  </div>`;
+}
+
 async function finishSession() {
   const s = training.active;
   const sm = summarize(s);
@@ -3909,15 +3987,28 @@ async function finishSession() {
     return;
   }
   const o = sm.outcomes;
+  ui.cardio = { on: false, min: '' };
   const ok = await confirmDialog({
     title: '結束訓練？',
     body: `<p>已完成 ${sm.setCount} 組。完整完成 ${o.full} 個、疼痛安全跳過 ${o.safe} 個。</p>
       ${o.partial ? `<p class="yellow">有 <b>${o.partial}</b> 個動作只完成部分組數。</p>` : ''}
       ${o.none ? `<p>還有 <b>${o.none}</b> 個動作沒有做。</p>` : ''}
-      ${sm.full ? '<p class="lime">✓ 符合完整課表！</p>' : '<p class="small muted">這次不符合「完整課表」，不會拿到完整課表獎勵，但已完成的部分照樣有獎勵，也沒有懲罰。</p>'}`,
-    okText: '結束並結算', cancelText: '繼續訓練'
+      ${sm.full ? '<p class="lime">✓ 符合完整課表！</p>' : '<p class="small muted">這次不符合「完整課表」，不會拿到完整課表獎勵，但已完成的部分照樣有獎勵，也沒有懲罰。</p>'}
+      ${cardioBlockHTML()}`,
+    okText: '結束並結算', cancelText: '繼續訓練',
+    validate: () => {
+      if (!ui.cardio.on) return true;
+      if (parseCardioMin(ui.cardio.min) != null) return true;
+      const er = document.getElementById('cdErr'); if (er) er.classList.remove('hidden');
+      const inp = document.getElementById('cdMin'); if (inp) inp.focus();
+      return false;
+    }
   });
   if (!ok) return;
+  // V9.5：有氧為額外紀錄；沒做就記 done:false（不會產生完成紀錄、不扣分）
+  const cMin = ui.cardio.on ? parseCardioMin(ui.cardio.min) : null;
+  s.cardio = cMin != null ? { done: true, minutes: cMin, exp: cardioExpFor(cMin) } : { done: false, minutes: null, exp: 0 };
+  ui.cardio = { on: false, min: '' };
 
   const lvBefore = levelInfo(game.exp).level;
   const itemsBefore = new Set(unlockedItemIds());
@@ -3994,6 +4085,7 @@ function validateSession(sess, where, expectStatus) {
   if (!expectStatus && !isStr(sess.status)) err.push(`${where}：缺少狀態`);
   if (!optType(sess.endedAt, isNum) || !optType(sess.pausedMs, isNum) || !optType(sess.pausedAt, isNum)) err.push(`${where}：時間欄位型態錯誤`);
   if (!optType(sess.gear, g => isObj(g))) err.push(`${where}：gear 必須是物件`);
+  if (!optType(sess.cardio, c => isObj(c) && typeof c.done === 'boolean' && (c.done ? (Number.isInteger(c.minutes) && c.minutes > 0) : true))) err.push(`${where}：cardio 格式錯誤`);
   if (!Array.isArray(sess.exercises)) { err.push(`${where}：exercises 不是陣列`); return err; }
   sess.exercises.forEach((e, i) => {
     const w = `${where} 動作 ${i + 1}`;
@@ -4512,8 +4604,22 @@ document.addEventListener('input', ev => {
     ui.pain[t.dataset.painfield] = t.type === 'checkbox' ? t.checked : +t.value;
     const pv = document.getElementById('painVal'); if (pv) pv.textContent = ui.pain.score;
     document.getElementById('painAlert').innerHTML = painAlertHTML();
+  } else if (t.dataset.cardio) {
+    cardioInput(t);
   }
 });
+/* V9.5 有氧勾選／分鐘數 */
+function cardioInput(t) {
+  if (t.dataset.cardio === 'on') {
+    ui.cardio.on = t.checked;
+    const w = document.getElementById('cdMinWrap'); if (w) w.classList.toggle('hidden', !t.checked);
+    if (t.checked) { const m = document.getElementById('cdMin'); if (m) m.focus(); }
+  } else if (t.dataset.cardio === 'min') {
+    ui.cardio.min = t.value;
+    const p = document.getElementById('cdPrev'); if (p) p.textContent = cardioPreviewText(t.value);
+  }
+  const er = document.getElementById('cdErr'); if (er) er.classList.add('hidden');
+}
 /* iPhone 鍵盤彈出時：把正在輸入的那一組（含「完成本組」按鈕）捲到畫面中間 */
 document.addEventListener('focusin', ev => {
   const box = ev.target.closest && ev.target.closest('.set-edit');
@@ -4525,6 +4631,7 @@ document.addEventListener('change', ev => {
   else if (t.dataset.setting) { settings[t.dataset.setting] = t.checked; saveSettings(); }
   else if (t.dataset.pre && ui.pre) { ui.pre[t.dataset.pre] = t.dataset.pre === 'numb' ? t.value : +t.value; document.getElementById('preAlert').innerHTML = precheckAlertHTML(); }
   else if (t.dataset.painfield && ui.pain) { ui.pain[t.dataset.painfield] = t.type === 'checkbox' ? t.checked : +t.value; document.getElementById('painAlert').innerHTML = painAlertHTML(); }
+  else if (t.dataset.cardio) cardioInput(t);
 });
 document.getElementById('importFile').addEventListener('change', ev => {
   const f = ev.target.files[0]; if (f) importJSONFile(f); ev.target.value = '';
