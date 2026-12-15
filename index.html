@@ -1203,6 +1203,10 @@ body.on-achievements{background:#271b15 repeating-linear-gradient(90deg,#2d2018 
 .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag{background:#785538;color:#fff0d0;border-color:#ba9358} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag.ok{background:#375c3b} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag.warn{background:#8a592b} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag.skip{background:#66584b} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag.info{background:#52623c} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .tag.pending{background:#665079}
 .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .alert.stop{background:#632d28;color:#ffdfcf;border-color:#c78570} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .alert.mid{background:#654520;color:#ffebbc;border-color:#cc9c4e}
 @media(prefers-reduced-motion:reduce){#toastRoot .toast{animation:none}}
+/* V9.8 自由訓練推薦 */
+.v98-back{margin:0 0 8px}.v98-h{margin:12px 0 6px;font-size:14px}.v98-chips{display:flex;flex-wrap:wrap;gap:6px}.v98-chip{min-height:40px;padding:6px 10px;border:2px solid var(--w-out,#6b4423);border-radius:8px;background:linear-gradient(#fff4d8,#ecd4a0);color:var(--w-ink,#3d2814);font-weight:800;font-size:14px;cursor:pointer}.v98-chip.on{background:linear-gradient(var(--w-wine-hi,#a04050),var(--w-wine,#7a2a3a));color:var(--w-cream,#fff3dc)}.v98-run{margin-top:14px;width:100%}.v98-item{border:2px solid var(--w-line,#c5a16a);border-radius:8px;padding:8px;margin:8px 0;background:#fff6df}.v98-item.v98-bad{border-color:#b0503a;background:#f8e0d0}.v98-ih{display:flex;gap:8px;align-items:flex-start}.v98-ih .wk-no{position:static;flex-shrink:0}.v98-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.v98-acts .wk-btn{flex:1;min-width:88px}.v98-choices{display:grid;gap:6px}.v98-choice{display:grid;gap:2px;text-align:left;padding:8px 10px;min-height:44px;border:2px solid #a77a43;border-radius:8px;background:linear-gradient(#f8e6bf,#dbb77e);color:#4c2f19;cursor:pointer}
+/* V9.7 每週有效訓練量 */
+.v97-vol .v97-vt{table-layout:fixed}.v97-vol .v97-vt th:first-child{width:30%}.v97-vol .v97-vt td{overflow-wrap:anywhere}.v97-vol .v97-zero td{opacity:.55}.v97-vol .v97-total td{font-weight:900;border-top-width:2px}
 </style>
 </head>
 <body>
@@ -1234,7 +1238,7 @@ body.on-achievements{background:#271b15 repeating-linear-gradient(90deg,#2d2018 
 <script>
 'use strict';
 /* =====================================================================
-   Pixel Fitness RPG
+   Pixel Fitness RPG（V9.9：自由訓練推薦的膝部／代償排除；V9.8：自由訓練推薦，見 5c；V9.7：每週有效訓練量，見 5b）
    ---------------------------------------------------------------------
    程式結構：
    1. 課表資料（唯一正式訓練資料來源：新版《居家健身課表.txt》）
@@ -1261,7 +1265,7 @@ const PLAN_META = {
   title: '居家健身課表',
   schedule: '每週 4 練：週一 上肢 A、週二 下肢 A、週四 上肢 B、週六 下肢 B（沒練到就隔天補）',
   split: '上下肢輪流，每個大肌群一週練 2 次 · 增肌減脂',
-  equipment: '環狀阻力帶（最輕）、單槓、椅子、桌腳、水瓶',
+  equipment: '環狀阻力帶、DOMYOS 多功能彈力繩套組（手把／門錨／配件帶）、單槓、椅子、桌腳、水瓶、瑜伽磚、伏地挺身握把',
   flow: '每次約 60 分鐘：動態熱身 → 肌力訓練 → 收操 5 分鐘（有氧可另外做，結算時記錄分鐘數拿額外獎勵）'
 };
 
@@ -1275,7 +1279,7 @@ const SAFETY_RULES = [
 const PROGRESSION_RULES = [
   '某個動作「每一組」都做到範圍上限，下次就加難度：放慢下放（3 秒）、多一組、換更強的阻力帶，或換更難的變化式。',
   '引體向上路線：肩胛引體 → 粗帶輔助 3–6 下 → 細帶輔助 → 每次最後試 1 下不用輔助的。',
-  '建議再買一條中等磅數（約 30–60 磅）的阻力帶：輔助引體、划船、下拉、深蹲用粗的；側平舉、面拉、手臂動作用細的。'
+  '阻力帶強度依實際套組與動作調整，不以未確認的磅數推定；每組保留約 1–3 下餘力，不必每組做到力竭。'
 ];
 
 const NUTRITION_NOTES = [
@@ -1344,15 +1348,15 @@ const DAYS = [
         instructions: '握拳或用伏地挺身握把，讓手腕保持直的，對腕隧道比較友善。身體從頭到腳一直線，肚子和屁股收緊，腰才不會塌。雙手約肩膀 1.5 倍寬，手肘往斜後方約 45 度（不要往兩側大開，對肩膀比較友善）。楷教練的發力提示：想像雙手用力往中間「合掌」互推，比較容易感覺到胸肌。' }),
       makeExercise({ id: 'd1_02', order: 2, moveKey: 'band_pullup', name: '阻力帶輔助引體向上', warning: '肩・手腕',
         prescription: '3 組 × 2–4 下', sets: 3, repMin: 2, repMax: 4, restSeconds: 60,
-        muscleGroup: '背', category: 'back', equipment: '阻力帶＋單槓',
+        muscleGroup: '背', category: 'back', equipment: '阻力帶＋門錨／高位固定點',
         instructions: '環狀帶套在單槓，單膝或單腳踩進去。現在的帶子最輕、幫忙很少，能做 2 下乾淨的就很好；買到粗的帶子後改用粗的，目標拉到 3–6 下。肩膀痛或手麻就停。' }),
       makeExercise({ id: 'd1_03', order: 3, moveKey: 'band_chest_squeeze', name: '阻力帶單邊擠胸', warning: '肩',
         prescription: '3 組 × 12–15 下（每邊）', sets: 3, repMin: 12, repMax: 15, perSide: true, restSeconds: 30,
-        muscleGroup: '胸', category: 'chest', equipment: '阻力帶＋單槓／桌腳',
+        muscleGroup: '胸', category: 'chest', equipment: '阻力帶＋門錨／穩固固定點',
         instructions: '他原本就在做的動作。帶子固定在胸口高度的側邊，手肘微彎固定角度，像抱樹一樣把手往身體中線擠，頂點停 1 秒、擠一下胸。帶子套在手掌上就好，不用用力握。手往後打開時只開到跟身體同一平面，不要往後拉太多，肩膀前側才不會被拉扯。' }),
       makeExercise({ id: 'd1_04', order: 4, moveKey: 'band_seated_row', name: '阻力帶坐姿划船', warning: '腰',
         prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 60,
-        muscleGroup: '背', category: 'back', equipment: '阻力帶＋桌腳',
+        muscleGroup: '背', category: 'back', equipment: '阻力帶＋門錨／穩固固定點',
         instructions: '帶子套桌腳，坐地膝蓋微彎，挺胸不駝背，往肚臍方向拉、夾緊肩胛骨停 1 秒。下背不舒服就改站姿或單膝跪姿拉。' }),
       makeExercise({ id: 'd1_05', order: 5, moveKey: 'lateral_raise', name: '側平舉（水瓶或阻力帶）', warning: '肩',
         prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
@@ -1360,11 +1364,11 @@ const DAYS = [
         instructions: TXT_LATERAL }),
       makeExercise({ id: 'd1_06', order: 6, moveKey: 'band_face_pull', name: '阻力帶面拉',
         prescription: '2 組 × 12–15 下', sets: 2, repMin: 12, repMax: 15, restSeconds: 30,
-        muscleGroup: '後肩', category: 'shoulders', equipment: '阻力帶＋單槓',
+        muscleGroup: '後肩', category: 'shoulders', equipment: '阻力帶＋門錨／高位固定點',
         instructions: '帶子掛在比臉高一點的地方，往臉拉的同時雙手往兩側分開、手肘抬高，最後「夾鈔票」停 1 秒。肩膀復健常見的好動作，用細的帶子做。' }),
       makeExercise({ id: 'd1_07', order: 7, moveKey: 'band_triceps', name: '阻力帶三頭下壓',
         prescription: '2 組 × 12–15 下', sets: 2, repMin: 12, repMax: 15, restSeconds: 30,
-        muscleGroup: '三頭', category: 'arms', equipment: '阻力帶＋單槓',
+        muscleGroup: '三頭', category: 'arms', equipment: '阻力帶＋門錨／高位固定點',
         instructions: '帶子掛單槓，手肘夾在身體兩側不動，只用前臂往下壓到伸直。手腕保持直的，用手掌根壓帶子，不要彎手腕。' }),
       makeExercise({ id: 'd1_08', order: 8, moveKey: 'band_curl', name: '阻力帶二頭彎舉', warning: '手腕',
         prescription: '2 組 × 12–15 下', sets: 2, repMin: 12, repMax: 15, restSeconds: 30,
@@ -1396,7 +1400,7 @@ const DAYS = [
         instructions: '他原本就在做的動作。雙腳比肩寬、腳尖朝外，膝蓋跟腳尖同方向，背打直往下蹲，蹲到背還能保持直的深度就好，不用手碰地。原本的「寬距深蹲手碰地」跟這個重複，而且彎腰碰地對下背負擔大，先拿掉。輕鬆了就胸前抱一瓶 2 公升水，或用「三下一上」。' }),
       makeExercise({ id: 'd2_05b', order: 5, moveKey: 'band_pallof_press', name: '彈力帶 Pallof Press（抗旋轉推）', warning: '肩',
         prescription: '2 組 × 10–12 下（每側）（組間休息 45–60 秒）', sets: 2, repMin: 10, repMax: 12, perSide: true, restSeconds: 45,
-        muscleGroup: '核心＋腹斜肌', category: 'core', equipment: '阻力帶＋側邊固定點（胸口高度）',
+        muscleGroup: '核心＋腹斜肌', category: 'core', equipment: '阻力帶＋門錨／側邊胸口高度固定點',
         instructions: '阻力帶固定在身體側邊、胸口高度，身體側對固定點站好，雙手握帶子放在胸前。雙手往正前方推出，抵抗帶子把身體往側邊拉、往側邊轉的力量，再慢慢收回胸前。左右各做完一次算一組。　⚠ 安全提醒：骨盆和軀幹保持穩定，不要跟著轉動身體；阻力從非常輕的開始。肩膀不舒服就改做「簡化版死蟲式」。' })
     ]
   },
@@ -1412,11 +1416,11 @@ const DAYS = [
         instructions: '吊在單槓上手臂伸直，只靠把肩膀往下沉，讓身體上升幾公分再放下。學會用背出力，是引體向上的基礎，對肩膀穩定也好。腳可以踩椅子分擔重量，減少手的負擔。' }),
       makeExercise({ id: 'd3_02', order: 2, moveKey: 'band_lat_pulldown', name: '阻力帶跪姿下拉',
         prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 60,
-        muscleGroup: '背闊', category: 'back', equipment: '阻力帶＋單槓',
+        muscleGroup: '背闊', category: 'back', equipment: '阻力帶＋門錨／高位固定點',
         instructions: '帶子掛單槓，跪在下方，手肘往褲子口袋方向拉，感覺腋下兩側出力。帶子可以套在手腕上，不用握。' }),
       makeExercise({ id: 'd3_03b', order: 3, moveKey: 'band_incline_press', name: '站姿彈力帶上斜胸推', warning: '肩',
         prescription: '3 組 × 10–15 下（組間休息 60–90 秒）', sets: 3, repMin: 10, repMax: 15, restSeconds: 60,
-        muscleGroup: '上胸（胸大肌鎖骨部）', category: 'chest', equipment: '阻力帶＋身後低位固定點',
+        muscleGroup: '上胸（胸大肌鎖骨部）', category: 'chest', equipment: '阻力帶＋門錨／身後低位固定點',
         instructions: '英文名稱 Resistance Band Incline Chest Press。阻力帶固定在身體後方的低位，背對固定點站好。雙手從胸口下方，沿斜上方推到胸口至鎖骨的高度，再慢慢回到起始位置。強度：每組保留約 2–3 下的餘力。　⚠ 安全提醒：固定點一定要牢固；不要聳肩、不要過度拱腰，也不要往上推太高。肩膀痛就立刻停止，改做替代動作。' }),
       makeExercise({ id: 'd3_04', order: 4, moveKey: 'band_one_arm_row', name: '阻力帶單臂划船',
         prescription: '3 組 × 10–12 下（每邊）', sets: 3, repMin: 10, repMax: 12, perSide: true, restSeconds: 60,
@@ -1452,7 +1456,7 @@ const DAYS = [
         instructions: '他之前做臀橋時右下背會刺痛，可以先做下方收藏影片裡的「椅子 90/90 骨盆後傾呼吸」，再照這個順序做：①先「骨盆後傾」，肚臍往地板壓、下背貼地；②夾緊屁股，才用腳跟推地抬起來；③只抬到肩膀、髖部、膝蓋成一直線就停，不要再往上頂，抬太高下背就會拱起來；④頂點停 2 秒，慢慢放下。腳跟離屁股約一個手掌遠，帶子套在膝蓋上方輕輕往外撐。 做的時候只要有刺痛就停（痠是正常的，刺痛不是），改做替代動作，並告訴復健師是右邊、哪個動作會痛。' }),
       makeExercise({ id: 'd4_02', order: 2, moveKey: 'band_leg_curl', name: '阻力帶俯臥腿後勾',
         prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
-        muscleGroup: '大腿後側', category: 'legs', equipment: '阻力帶＋桌腳',
+        muscleGroup: '大腿後側', category: 'legs', equipment: '阻力帶＋門錨／穩固固定點',
         instructions: '帶子一端套桌腳、一端套腳踝，趴著把腳跟往屁股勾，慢慢放回。不用彎腰的大腿後側訓練，對下背友善。' }),
       makeExercise({ id: 'd4_03', order: 3, moveKey: 'reverse_lunge', name: '反向弓箭步', warning: '腰',
         prescription: '3 組 × 8–12 下（每邊）', sets: 3, repMin: 8, repMax: 12, perSide: true, restSeconds: 60,
@@ -1608,6 +1612,63 @@ RETIRED_EXERCISES.forEach(e => {
 });
 const FORMAL_DAYS = DAYS.filter(d => d.kind === 'formal');
 
+/* 動作資料庫 v1：只補充分析標籤，不改變原課表、組數、次數或舊紀錄 ID。
+   stability：high / medium / low；jointLoad 為定性提示，不是醫療判斷或負荷數值。 */
+const MOVEMENT_META = {
+  pushup:{primary:['胸大肌'],secondary:['肱三頭肌','前三角肌','前鋸肌'],pattern:'水平推',stability:'high',compensation:'腰椎塌陷、手肘外展、肩前側不適',shoulder:'需控制肩胛與手肘角度',knee:'低',equipment:['伏地挺身握把／徒手']},
+  band_pullup:{primary:['背闊肌'],secondary:['肱二頭肌','肱肌','菱形肌','中下斜方肌'],pattern:'垂直拉',stability:'medium',compensation:'聳肩、借力擺盪、過度挺腰',shoulder:'留意肩部不適及懸吊耐受',knee:'低',equipment:['單槓','環狀阻力帶']},
+  band_chest_squeeze:{primary:['胸大肌'],secondary:['前三角肌','肱三頭肌'],pattern:'水平推／水平內收',stability:'medium',compensation:'軀幹旋轉、肩膀前頂、手臂後開過深',shoulder:'控制活動範圍，避免肩前側拉扯',knee:'低',equipment:['阻力帶','門錨／固定點']},
+  band_seated_row:{primary:['背闊肌','菱形肌'],secondary:['中斜方肌','後三角肌','肱二頭肌'],pattern:'水平拉',stability:'high',compensation:'身體後仰借力、聳肩、腰椎反覆屈伸',shoulder:'肩胛自然移動，不聳肩硬夾',knee:'低',equipment:['阻力帶','固定點']},
+  lateral_raise:{primary:['三角肌中束'],secondary:['棘上肌'],pattern:'肩外展',stability:'medium',compensation:'聳肩、甩動、軀幹側傾',shoulder:'只做無痛且可控制的範圍',knee:'低',equipment:['水瓶','阻力帶']},
+  band_face_pull:{primary:['後三角肌','中斜方肌','菱形肌'],secondary:['旋轉肌群'],pattern:'水平拉／肩外旋',stability:'medium',compensation:'身體後仰或晃動、聳肩、手肘過高',shoulder:'若無法穩定控制或刺激感不佳，先停用並評估替代',knee:'低',equipment:['阻力帶','門錨／高位固定點']},
+  band_triceps:{primary:['肱三頭肌'],secondary:['肘肌'],pattern:'肘伸',stability:'high',compensation:'手肘前後移動、聳肩、手腕折彎',shoulder:'上臂貼身，肩部保持放鬆',knee:'低',equipment:['阻力帶','門錨／高位固定點']},
+  band_curl:{primary:['肱二頭肌'],secondary:['肱肌','肱橈肌'],pattern:'肘屈',stability:'high',compensation:'身體後仰、手肘前移、手腕折彎',shoulder:'上臂固定，不以肩膀甩動',knee:'低',equipment:['阻力帶']},
+  bird_dog:{primary:['豎脊肌','多裂肌'],secondary:['臀大肌','腹橫肌','三角肌'],pattern:'核心抗旋轉／髖伸',stability:'medium',compensation:'骨盆旋轉、腰椎過伸、抬腿過高',shoulder:'手腕或肩部不適可減少上肢承重',knee:'低至中（跪姿承重）',equipment:['徒手']},
+  box_squat:{primary:['股四頭肌','臀大肌'],secondary:['內收肌群','腘繩肌'],pattern:'蹲',stability:'high',compensation:'膝蓋內夾、腳跟離地、失控下坐',shoulder:'低',knee:'中至高（依深度與症狀）',equipment:['椅子','徒手']},
+  bulgarian_split:{primary:['股四頭肌','臀大肌'],secondary:['腘繩肌','內收肌群','臀中肌'],pattern:'單腳蹲／分腿蹲',stability:'low',compensation:'骨盆歪斜、膝蓋內夾、前腳失衡',shoulder:'低',knee:'高（單腳負荷與膝屈曲）',equipment:['椅子','徒手']},
+  sumo_squat:{primary:['股四頭肌','臀大肌','大收肌'],secondary:['腘繩肌','臀中肌'],pattern:'寬站距蹲',stability:'high',compensation:'膝蓋與腳尖方向不一致、骨盆／腰椎代償',shoulder:'低',knee:'中至高（依深度與症狀）',equipment:['徒手','水瓶']},
+  band_pallof_press:{primary:['腹斜肌','腹橫肌'],secondary:['臀中肌','臀大肌','肩帶穩定肌'],pattern:'核心抗旋轉',stability:'medium',compensation:'軀幹跟著旋轉、骨盆偏移、聳肩',shoulder:'肩部需能舒適前推；不適時停止',knee:'低至中（站姿）',equipment:['阻力帶','門錨／側向固定點']},
+  scap_pullup:{primary:['中下斜方肌','背闊肌'],secondary:['菱形肌','前鋸肌'],pattern:'肩胛下沉',stability:'medium',compensation:'手肘彎曲代償、聳肩、擺盪',shoulder:'肩部需可耐受懸吊；可用腳輔助',knee:'低',equipment:['單槓']},
+  band_lat_pulldown:{primary:['背闊肌'],secondary:['大圓肌','肱二頭肌','菱形肌'],pattern:'垂直拉',stability:'high',compensation:'後仰借力、聳肩、手肘往前',shoulder:'避免疼痛範圍及強迫過頭位置',knee:'低（跪姿時中）',equipment:['阻力帶','門錨／高位固定點']},
+  band_incline_press:{primary:['胸大肌鎖骨部'],secondary:['前三角肌','肱三頭肌'],pattern:'斜上推',stability:'medium',compensation:'過度拱腰、聳肩、肩膀前頂',shoulder:'控制推舉高度，不追求過頭',knee:'低',equipment:['阻力帶','門錨／身後低位固定點']},
+  band_one_arm_row:{primary:['背闊肌'],secondary:['菱形肌','中斜方肌','後三角肌','肱二頭肌'],pattern:'單側水平拉',stability:'medium',compensation:'軀幹旋轉、聳肩、腰部扭轉',shoulder:'肩胛穩定，避免拉到肩前側',knee:'低至中（站姿）',equipment:['阻力帶','門錨／固定點']},
+  bottle_reverse_fly:{primary:['後三角肌'],secondary:['菱形肌','中斜方肌'],pattern:'肩水平外展',stability:'medium',compensation:'甩動、聳肩、腰背代償',shoulder:'小重量、可控範圍',knee:'低',equipment:['水瓶','椅子']},
+  band_hammer_curl:{primary:['肱肌','肱橈肌'],secondary:['肱二頭肌'],pattern:'中立握肘屈',stability:'high',compensation:'身體晃動、手腕偏折',shoulder:'上臂貼身',knee:'低',equipment:['阻力帶']},
+  dead_bug:{primary:['腹橫肌','腹直肌'],secondary:['腹斜肌','髖屈肌'],pattern:'核心抗伸展',stability:'high',compensation:'下背離地、動作幅度過大、肩部緊繃',shoulder:'手臂可留在地面；肩部出現不適即停止',knee:'低',equipment:['徒手']},
+  band_glute_bridge:{primary:['臀大肌'],secondary:['腘繩肌','腹肌'],pattern:'髖伸',stability:'high',compensation:'腰椎過伸、用腰頂起、膝蓋外翻',shoulder:'低',knee:'低至中（依膝屈角度）',equipment:['阻力帶']},
+  band_leg_curl:{primary:['腘繩肌'],secondary:['腓腸肌'],pattern:'膝屈',stability:'high',compensation:'骨盆抬起、腰椎代償、回程失控',shoulder:'低',knee:'低至中（膝屈負荷）',equipment:['阻力帶','低位固定點']},
+  reverse_lunge:{primary:['股四頭肌','臀大肌'],secondary:['腘繩肌','臀中肌'],pattern:'單腳蹲／後跨弓箭步',stability:'low',compensation:'前膝內夾、步幅不穩、軀幹偏移',shoulder:'低',knee:'高（單腳負荷與膝屈曲）',equipment:['徒手','椅子扶持']},
+  box_squat_31:{primary:['股四頭肌','臀大肌'],secondary:['內收肌群','腘繩肌'],pattern:'節奏蹲／離心控制',stability:'high',compensation:'疲勞下膝蓋內夾、下蹲失控、腰椎代償',shoulder:'低',knee:'高（增加受力時間）',equipment:['椅子','徒手']},
+  single_calf_raise:{primary:['腓腸肌','比目魚肌'],secondary:['足部穩定肌群'],pattern:'單腳踝蹠屈',stability:'medium',compensation:'借力彈跳、足踝內外翻、失去平衡',shoulder:'低',knee:'低至中（單腳站立）',equipment:['瑜伽磚','徒手']},
+  reverse_crunch:{primary:['腹直肌'],secondary:['腹斜肌'],pattern:'軀幹／骨盆屈曲',stability:'medium',compensation:'甩腿、腰椎過度彎曲、借慣性',shoulder:'低',knee:'低',equipment:['徒手']},
+  band_side_walk:{primary:['臀中肌'],secondary:['臀小肌','臀大肌'],pattern:'髖外展／側向移動',stability:'medium',compensation:'身體左右晃、腳尖外轉、膝蓋內夾',shoulder:'低',knee:'中',equipment:['環狀阻力帶']},
+  slow_pushup:{primary:['胸大肌'],secondary:['肱三頭肌','前三角肌'],pattern:'慢速水平推',stability:'high',compensation:'肩胛失控、腰椎塌陷、手肘外展',shoulder:'需控制下降深度與肩部反應',knee:'低',equipment:['徒手']},
+  side_plank:{primary:['腹斜肌'],secondary:['腹橫肌','臀中肌','肩帶穩定肌'],pattern:'側向核心抗屈曲',stability:'medium',compensation:'骨盆下沉、身體旋轉、肩部聳起',shoulder:'肩部承重需舒適',knee:'低',equipment:['徒手']}
+};
+
+/* 影片整理出的候選動作先入庫，不自動加入課表；部分動作尚待實際器材與姿勢確認。 */
+const CANDIDATE_MOVEMENTS = [
+  {id:'cand_kneeling_band_pullapart',name:'跪姿彈力帶拉開',status:'候選',primary:['後三角肌','菱形肌'],secondary:['中斜方肌'],pattern:'水平外展',stability:'medium',equipment:['阻力帶'],note:'需確認肩部活動範圍與跪姿舒適度。'},
+  {id:'cand_kneeling_band_lateral_raise',name:'跪姿彈力帶側平舉',status:'候選',primary:['三角肌中束'],secondary:['棘上肌'],pattern:'肩外展',stability:'medium',equipment:['阻力帶'],note:'與現有側平舉重疊，暫不新增正式課表。'},
+  {id:'cand_upright_row',name:'跪姿彈力帶直立划船',status:'暫不採用',primary:['三角肌中束','斜方肌'],secondary:['肱二頭肌'],pattern:'肩外展／肘屈',stability:'medium',equipment:['阻力帶'],note:'肩部舒適度與肱骨位置需要個別評估，不作預設推薦。'},
+  {id:'cand_band_shoulder_press',name:'跪姿彈力帶肩推',status:'暫不採用',primary:['三角肌前中束'],secondary:['肱三頭肌'],pattern:'垂直推',stability:'medium',equipment:['阻力帶'],note:'考量肩部恢復優先，先不納入推薦。'},
+  {id:'cand_supine_band_chest_press',name:'仰躺彈力帶胸推',status:'候選',primary:['胸大肌'],secondary:['肱三頭肌','前三角肌'],pattern:'水平推',stability:'high',equipment:['阻力帶','固定點'],note:'需確認固定方式與帶子受力方向。'},
+  {id:'cand_kneeling_low_fly',name:'跪姿低位飛鳥',status:'候選',primary:['胸大肌'],secondary:['前三角肌'],pattern:'肩水平內收',stability:'medium',equipment:['阻力帶','固定點'],note:'需控制肩膀後伸幅度。'},
+  {id:'cand_seated_band_curl',name:'坐姿彈力帶彎舉',status:'候選',primary:['肱二頭肌'],secondary:['肱肌','肱橈肌'],pattern:'肘屈',stability:'high',equipment:['阻力帶'],note:'可作站姿彎舉的穩定替代。'},
+  {id:'cand_supine_triceps_extension',name:'仰躺彈力帶三頭伸展',status:'候選',primary:['肱三頭肌'],secondary:['肘肌'],pattern:'肘伸',stability:'high',equipment:['阻力帶'],note:'需確認肩部位置舒適，不採過頭版本作預設。'},
+  {id:'cand_band_glute_kickback',name:'四足跪姿臀後踢',status:'候選',primary:['臀大肌'],secondary:['腘繩肌','核心穩定肌'],pattern:'髖伸',stability:'medium',equipment:['阻力帶'],note:'避免腰椎過伸；跪姿膝部承重需舒適。'},
+  {id:'cand_band_hip_hinge',name:'寬站距彈力帶髖鉸鏈',status:'候選',primary:['臀大肌','腘繩肌'],secondary:['豎脊肌','內收大肌'],pattern:'髖鉸鏈',stability:'medium',equipment:['阻力帶'],note:'需確認膝部症狀穩定後才評估加入。'},
+  {id:'cand_band_leg_press',name:'仰躺彈力帶腿推',status:'候選',primary:['股四頭肌','臀大肌'],secondary:['腘繩肌'],pattern:'膝伸／髖伸',stability:'high',equipment:['阻力帶'],note:'目前膝部疼痛史尚未釐清，不排入正式課表。'}
+];
+
+function movementMeta(def) {
+  const key = def && def.moveKey;
+  return MOVEMENT_META[key] || (def && def.isAlt && def.moveKey ? {
+    primary: def.category === 'chest' ? ['胸大肌'] : def.category === 'back' ? ['背闊肌'] : def.category === 'shoulders' ? ['三角肌'] : def.category === 'arms' ? ['肱二頭肌／肱三頭肌'] : def.category === 'legs' ? ['下肢肌群'] : ['核心肌群'],
+    secondary: [], pattern:'待細分', stability:'待評估', compensation:'待評估', shoulder:'依動作與個人耐受調整', knee:'待評估', equipment:[]
+  } : null);
+}
+
 /* 不明確、需要確認的地方（目前沒有；有的話會顯示在「訓練 › 課表」頁面最下方） */
 const DATA_GAPS = [];
 
@@ -1630,7 +1691,7 @@ const GEAR = {
 const confirmedNotes = () => [
   '有氧（例如居家 HIIT）不再是課表卡片，改成結算時的額外獎勵：勾選「今天有做有氧嗎？」並填分鐘數即可，沒做也不扣分。',
   '替代動作沿用原主要動作的組數與休息時間，次數依新版課表。',
-  `目前器材設定：阻力帶 ${GEAR.bandLb} lb、水瓶 ${GEAR.bottleKg} kg（可在「器材設定」修改）。`,
+  `目前重量設定：環狀帶 ${GEAR.bandLb} lb、水瓶 ${GEAR.bottleKg} kg（可在「器材設定」修改）；另有 DOMYOS 彈力繩套組（手把、門錨、配件帶）及 CORENGTH 伏地挺身握把。`,
   '單腳提踵用瑜伽磚代替樓梯。',
   '熱身與收操只需要「已完成」勾選，不逐組記錄。',
   '訓練量（kg）只計算有填重量的組數。阻力帶的拉力會隨拉長程度改變，所以記成「阻力設定」，不換算成公斤。'
@@ -2020,6 +2081,437 @@ function computePRs() {
     }));
   });
   return prs;
+}
+
+/* =====================================================================
+   5b. V9.7 每週有效訓練量（唯一計算來源：任何頁面要用訓練量都呼叫這裡，不另外計算）
+   ---------------------------------------------------------------------
+   - 每個動作（依 moveKey，也就是「實際做的版本」）有主要肌群與次要肌群權重。
+   - 主要肌群權重 0.75–1.0、次要肌群 0.25–0.5，依動作實際參與程度個別設定；
+     次要肌群一律低於主要肌群，不會被算成一整組。
+   - 一組的貢獻 = 1 組 × 權重；每週有效訓練量 = 該週所有有效組的貢獻總和。
+   - 只讀取紀錄、不寫入任何資料；不影響 EXP、金幣、能力值、成就（這些仍用原本的計算）。
+   ===================================================================== */
+const VOLUME_MUSCLES = [
+  ['chest', '胸'], ['back', '背'], ['delt_front', '肩・前束'], ['delt_side', '肩・中束'], ['delt_rear', '肩・後束'],
+  ['biceps', '二頭'], ['triceps', '三頭'], ['quads', '股四頭'], ['glutes', '臀'], ['hamstrings', '腿後側'],
+  ['calves', '小腿'], ['core', '核心']
+];
+const VOLUME_MUSCLE_LABEL = Object.fromEntries(VOLUME_MUSCLES);
+/** 權重表：p＝主要肌群、s＝次要肌群。cardio:true 為有氧／HIIT，不計入肌群訓練量。 */
+const VOLUME_WEIGHTS = {
+  // 週一 上肢 A
+  pushup:             { p: { chest: 1 },        s: { triceps: 0.5, delt_front: 0.5, core: 0.25 } },
+  band_pullup:        { p: { back: 1 },         s: { biceps: 0.5, delt_rear: 0.25 } },
+  band_chest_squeeze: { p: { chest: 1 },        s: { delt_front: 0.25 } },
+  band_seated_row:    { p: { back: 1 },         s: { biceps: 0.5, delt_rear: 0.5 } },
+  lateral_raise:      { p: { delt_side: 1 },    s: { delt_front: 0.25 } },
+  band_face_pull:     { p: { delt_rear: 1 },    s: { back: 0.5 } },
+  band_triceps:       { p: { triceps: 1 },      s: {} },
+  band_curl:          { p: { biceps: 1 },       s: {} },
+  bird_dog:           { p: { core: 1 },         s: { glutes: 0.25 } },
+  // 週二 下肢 A
+  box_squat:          { p: { quads: 1, glutes: 0.75 }, s: { hamstrings: 0.25 } },
+  bulgarian_split:    { p: { quads: 1, glutes: 1 },    s: { hamstrings: 0.25, core: 0.25 } },
+  sumo_squat:         { p: { quads: 1, glutes: 1 },    s: { hamstrings: 0.25 } },
+  band_pallof_press:  { p: { core: 1 },         s: { glutes: 0.25 } },
+  // 週四 上肢 B
+  scap_pullup:        { p: { back: 0.75 },      s: {} },
+  band_lat_pulldown:  { p: { back: 1 },         s: { biceps: 0.5, delt_rear: 0.25 } },
+  band_incline_press: { p: { chest: 1 },        s: { delt_front: 0.5, triceps: 0.5 } },
+  band_one_arm_row:   { p: { back: 1 },         s: { biceps: 0.5, delt_rear: 0.5, core: 0.25 } },
+  bottle_reverse_fly: { p: { delt_rear: 1 },    s: { back: 0.5 } },
+  band_hammer_curl:   { p: { biceps: 1 },       s: {} },
+  dead_bug:           { p: { core: 1 },         s: {} },
+  // 週六 下肢 B
+  band_glute_bridge:  { p: { glutes: 1 },       s: { hamstrings: 0.5, core: 0.25 } },
+  band_leg_curl:      { p: { hamstrings: 1 },   s: { calves: 0.25 } },
+  reverse_lunge:      { p: { quads: 1, glutes: 1 },    s: { hamstrings: 0.25 } },
+  box_squat_31:       { p: { quads: 1, glutes: 0.75 }, s: { hamstrings: 0.25 } },
+  single_calf_raise:  { p: { calves: 1 },       s: {} },
+  reverse_crunch:     { p: { core: 1 },         s: {} },
+  // 替代動作（依實際做的版本計算）
+  alt_knee_pushup:          { p: { chest: 1 }, s: { triceps: 0.5, delt_front: 0.25 } },
+  alt_incline_pushup:       { p: { chest: 1 }, s: { triceps: 0.5, delt_front: 0.25 } },
+  alt_incline_slow_pushup:  { p: { chest: 1 }, s: { triceps: 0.5, delt_front: 0.25 } },
+  alt_knee_slow_pushup:     { p: { chest: 1 }, s: { triceps: 0.5, delt_front: 0.25 } },
+  alt_chest_squeeze_short:  { p: { chest: 1 }, s: { delt_front: 0.25 } },
+  alt_standing_row:         { p: { back: 1 },  s: { biceps: 0.5, delt_rear: 0.5 } },
+  alt_straight_arm_pulldown:{ p: { back: 1 },  s: { triceps: 0.25 } },
+  alt_ext_rotation:         { p: {},           s: { delt_rear: 0.25 }, note: '主要是旋轉肌群（不在統計部位內），只計後束的次要貢獻' },
+  alt_sofa_squat:           { p: { quads: 1, glutes: 0.75 }, s: { hamstrings: 0.25 } },
+  alt_split_squat:          { p: { quads: 1, glutes: 0.75 }, s: { hamstrings: 0.25 } },
+  alt_clamshell:            { p: { glutes: 1 }, s: {} },
+  alt_knee_side_plank:      { p: { core: 1 },  s: {} },
+  alt_dead_bug_easy:        { p: { core: 1 },  s: {} },
+  // 已移除的動作（舊紀錄）
+  slow_pushup:        { p: { chest: 1 },        s: { triceps: 0.5, delt_front: 0.5, core: 0.25 } },
+  side_plank:         { p: { core: 1 },         s: { glutes: 0.25 } },
+  band_side_walk:     { p: { glutes: 1 },       s: {} },
+  // 有氧：不計入肌群訓練量
+  hiit_upper: { cardio: true }, hiit_lower: { cardio: true }, alt_leg_3min: { cardio: true }
+};
+/** 權重表沒有的動作（理論上不會發生，只是保險）：依舊分類放進安全的預設，不猜細部肌群 */
+const VOLUME_FALLBACK = {
+  chest: { p: { chest: 1 }, s: {} }, back: { p: { back: 1 }, s: {} }, core: { p: { core: 1 }, s: {} },
+  shoulders: { p: { other_shoulders: 1 }, s: {} }, arms: { p: { other_arms: 1 }, s: {} }, legs: { p: { other_legs: 1 }, s: {} }
+};
+const VOLUME_OTHER_LABEL = { other_shoulders: '肩（未細分）', other_arms: '手臂（未細分）', other_legs: '腿（未細分）' };
+const VOLUME_ROUND = v => Math.round(v * 100) / 100;
+
+/** 取得某個實際動作版本的權重；source：table（權重表）／fallback（舊分類預設）／cardio／none */
+function volumeWeightsFor(v) {
+  if (!v) return { p: {}, s: {}, source: 'none' };
+  if (v.type === 'hiit' || v.light) return { p: {}, s: {}, source: 'cardio' };
+  const w = VOLUME_WEIGHTS[v.moveKey];
+  if (w) return w.cardio ? { p: {}, s: {}, source: 'cardio' } : { p: w.p, s: w.s, source: 'table' };
+  const fb = VOLUME_FALLBACK[v.category];
+  return fb ? { p: fb.p, s: fb.s, source: 'fallback' } : { p: {}, s: {}, source: 'none' };
+}
+
+/** 有效組：已完成、不是本次減量、不是熱身組、沒有被標記為無效；
+ *  明確填了 0 下（或 0 秒）的組不算。次數空白的舊紀錄照常算（只要已完成）。 */
+function isEffectiveSet(x, v) {
+  if (!x || x.done !== true || x.dropped) return false;
+  if (x.warmup === true || x.invalid === true || x.valid === false) return false;
+  const keys = v && v.type === 'time' ? ['seconds', 'secondsL', 'secondsR'] : ['reps', 'repsL', 'repsR'];
+  const vals = keys.map(k => num(x[k])).filter(n => n !== null);
+  if (vals.length && vals.every(n => n <= 0)) return false;
+  return true;
+}
+
+/** 空的累計表 */
+function emptyVolume() {
+  const m = {};
+  VOLUME_MUSCLES.forEach(([k]) => { m[k] = { primarySets: 0, secondarySets: 0, primary: 0, secondary: 0, effective: 0 }; });
+  return { muscles: m, other: {}, sets: 0, cardioSets: 0, fallbackSets: 0, sessions: 0 };
+}
+function addVolume(acc, key, kind, weight) {
+  const row = acc.muscles[key] || acc.other[key] || (acc.other[key] = { primarySets: 0, secondarySets: 0, primary: 0, secondary: 0, effective: 0 });
+  if (kind === 'p') { row.primarySets += 1; row.primary += weight; } else { row.secondarySets += 1; row.secondary += weight; }
+  row.effective += weight;
+}
+
+/** 計算一組紀錄的有效訓練量。
+ *  - 只算已結算（completed）的紀錄；未完成的訓練不計入。
+ *  - 同一筆紀錄 id 只算一次；同一筆紀錄裡每一組（紀錄 id＋動作序號＋組序號）只算一次，
+ *    所以同一組不會因為重複出現在資料裡而被算兩次。 */
+function computeVolume(sessions) {
+  const acc = emptyVolume();
+  const seenSession = new Set(), seenSet = new Set();
+  (sessions || []).forEach(s => {
+    if (!s || s.status !== 'completed' || !Array.isArray(s.exercises)) return;
+    if (seenSession.has(s.id)) return;
+    seenSession.add(s.id);
+    let counted = false;
+    s.exercises.forEach((e, ei) => {
+      const base = e && EX[e.exerciseId]; if (!base || !Array.isArray(e.sets)) return;
+      e.sets.forEach((x, si) => {
+        const v = variantDef(base, x ? x.alt : null);   // 依這一組實際做的版本
+        if (!isEffectiveSet(x, v)) return;
+        const key = `${s.id}|${ei}|${si}`;
+        if (seenSet.has(key)) return;
+        seenSet.add(key);
+        const w = volumeWeightsFor(v);
+        if (w.source === 'cardio') { acc.cardioSets++; return; }
+        if (w.source === 'none') return;
+        if (w.source === 'fallback') acc.fallbackSets++;
+        acc.sets++; counted = true;
+        Object.entries(w.p).forEach(([m, wt]) => addVolume(acc, m, 'p', wt));
+        Object.entries(w.s).forEach(([m, wt]) => addVolume(acc, m, 's', wt));
+      });
+    });
+    if (counted) acc.sessions++;
+  });
+  [acc.muscles, acc.other].forEach(o => Object.values(o).forEach(r => { r.primary = VOLUME_ROUND(r.primary); r.secondary = VOLUME_ROUND(r.secondary); r.effective = VOLUME_ROUND(r.effective); }));
+  return acc;
+}
+/** 某一週（週一日期 wk）的有效訓練量 */
+function weeklyVolume(wk, sessions = training.sessions) {
+  return computeVolume((sessions || []).filter(s => s && isDate(s.date) && weekKey(s.date) === wk));
+}
+
+/* =====================================================================
+   5c. V9.8 自由訓練推薦引擎（本機規則式計算；只讀資料、不寫入任何紀錄）
+   ---------------------------------------------------------------------
+   - 訓練量一律來自 V9.7 weeklyVolume()（本週總量，以及「單筆紀錄」的量：weeklyVolume(週, [那筆紀錄])）。
+   - 動作只從現有課表＋替代動作挑（權重表有、器材需求已確認的），不新增動作、不用候選動作。
+   - 這裡只產生「預覽」：正式記錄與結算留待後續版本。
+   ===================================================================== */
+/** 器材選項（只列課表已列出的器材；徒手動作一律可做） */
+const FREE_EQUIPMENT = [
+  ['band', '阻力帶'], ['anchor', '門錨／固定點（門縫、桌腳）'], ['bar', '單槓'],
+  ['chair', '椅子（或沙發）'], ['bottle', '水瓶'], ['block', '瑜伽磚／階梯']
+];
+const FREE_EQUIP_LABEL = Object.fromEntries(FREE_EQUIPMENT);
+/** 每個動作「一定要有」的器材（依課表的器材欄、要點與動作資料庫）。陣列裡的陣列＝任選一組即可。
+ *  可有可無的器材（伏地挺身握把、扶椅子、抱水瓶）不列為必要。沒有列在這裡的動作不會被推薦。 */
+const FREE_EQUIP_REQ = {
+  pushup: [], band_pullup: ['band', 'bar'], band_chest_squeeze: ['band', 'anchor'], band_seated_row: ['band', 'anchor'],
+  lateral_raise: [['bottle'], ['band']], band_face_pull: ['band', 'anchor'], band_triceps: ['band', 'anchor'], band_curl: ['band'],
+  bird_dog: [], box_squat: ['chair'], bulgarian_split: ['chair'], sumo_squat: [], band_pallof_press: ['band', 'anchor'],
+  scap_pullup: ['bar'], band_lat_pulldown: ['band', 'anchor'], band_incline_press: ['band', 'anchor'], band_one_arm_row: ['band', 'anchor'],
+  bottle_reverse_fly: ['bottle', 'chair'], band_hammer_curl: ['band'], dead_bug: [], band_glute_bridge: ['band'],
+  band_leg_curl: ['band', 'anchor'], reverse_lunge: [], box_squat_31: ['chair'], single_calf_raise: ['block'], reverse_crunch: [],
+  alt_knee_pushup: [], alt_incline_pushup: ['chair'], alt_incline_slow_pushup: ['chair'], alt_knee_slow_pushup: [],
+  alt_chest_squeeze_short: ['band', 'anchor'], alt_standing_row: ['band', 'anchor'], alt_straight_arm_pulldown: ['band', 'anchor'],
+  alt_ext_rotation: ['band', 'anchor'], alt_sofa_squat: ['chair'], alt_split_squat: [], alt_clamshell: ['band'],
+  alt_knee_side_plank: [], alt_dead_bug_easy: []
+};
+/** 替代動作在動作資料庫裡沒有 pattern：依動作本身歸類（只用來避免重複推薦相似動作與推拉平衡） */
+const FREE_ALT_PATTERN = {
+  alt_knee_pushup: '水平推', alt_incline_pushup: '水平推', alt_incline_slow_pushup: '水平推', alt_knee_slow_pushup: '水平推',
+  alt_chest_squeeze_short: '水平推／水平內收', alt_standing_row: '水平拉', alt_straight_arm_pulldown: '垂直拉',
+  alt_ext_rotation: '肩外旋', alt_sofa_squat: '蹲', alt_split_squat: '單腳蹲／分腿蹲', alt_clamshell: '髖外展',
+  alt_knee_side_plank: '側向核心抗屈曲', alt_dead_bug_easy: '核心抗伸展'
+};
+/** 每週有效組數的「排序參考值」（只用來判斷哪個部位比較不足，不是處方）。
+ *  前束較低：伏地挺身、胸推已經大量帶到前束（課表也因此拿掉前平舉）。 */
+const FREE_WEEK_TARGET = { chest: 10, back: 10, delt_front: 4, delt_side: 8, delt_rear: 8, biceps: 6, triceps: 6, quads: 10, glutes: 10, hamstrings: 8, calves: 6, core: 8 };
+const FREE_TIME_OPTIONS = [20, 30, 45, 60];
+const FREE_OVERHEAD_MIN = 10;   // 熱身 5＋收操 5 分鐘（課表原有流程）
+const FREE_SESSION_CAP = { selected: 6, priority: 8 };   // 單次訓練每個部位最多累積的有效組數，超過就不再為它加動作
+const FREE_MIN_SCORE = 0.2;     // 分數低於這個值就不加（不為了湊時間而加動作）
+const FREE_SEL_WEIGHT = { priority: 1.6, selected: 1, other: 0.15 };
+
+function freeEquipOk(req, equip) {
+  if (!req) return false;
+  if (req.length && Array.isArray(req[0])) return req.some(opt => opt.every(k => equip[k]));
+  return req.every(k => equip[k]);
+}
+function freeEquipText(req) {
+  if (!req || !req.length) return '徒手';
+  if (Array.isArray(req[0])) return req.map(opt => opt.map(k => FREE_EQUIP_LABEL[k]).join('＋')).join(' 或 ');
+  return req.map(k => FREE_EQUIP_LABEL[k]).join('＋');
+}
+/** 預估分鐘數：組數 ×（每組動作時間＋組間休息）＋換動作 1 分鐘。次數動作每下約 3 秒；單邊動作時間加倍。 */
+function freeMinutes(v) {
+  const sets = v.sets || 1, side = v.perSide ? 2 : 1;
+  const work = v.type === 'time' ? (v.duration || 30) * side : (v.repMax || v.repMin || 10) * 3 * side;
+  return Math.round((sets * (work + (v.restSeconds || 30)) + 60) / 60 * 10) / 10;
+}
+function freePattern(v) { const m = MOVEMENT_META[v.moveKey]; return (m && m.pattern) || FREE_ALT_PATTERN[v.moveKey] || v.category || ''; }
+function freePushPull(pattern) {
+  if (/拉|水平外展|肩外旋/.test(pattern)) return 'pull';
+  if (/推|水平內收/.test(pattern)) return 'push';
+  return null;
+}
+
+/* V9.9 自由訓練的硬性排除（只作用在推薦器的候選池；固定課表、動作定義、舊紀錄都不變）
+   - 膝部：近期左膝髕骨下方疼痛，暫時排除「膝關節承重屈伸」的蹲類與弓箭步類動作。
+     以動作 ID 列出，另外用動作模式標籤（含「蹲」或「弓箭步」）再擋一次，同類的新替代動作也不會漏掉。
+     髖主導、膝部不承重的動作（臀橋、蚌殼式、腿後勾、提踵）不受影響。
+   - 代償：band_face_pull 的代償風險（身體後仰或晃動、聳肩、手肘過高）經確認，暫時排除；課表裡沒有它的替代動作。 */
+const FREE_EXCLUDE = {
+  knee: { label: '左膝不適，暫時避免膝部承重屈伸的動作', keys: ['box_squat', 'box_squat_31', 'bulgarian_split', 'sumo_squat', 'reverse_lunge', 'alt_sofa_squat', 'alt_split_squat'], pattern: /蹲|弓箭步/ },
+  compensation: { label: '代償風險高（身體後仰或晃動、聳肩、手肘過高），暫時不推薦', keys: ['band_face_pull'] }
+};
+/** 動作被排除的原因（'knee'／'compensation'），沒有排除就回傳 null。依 moveKey 與動作模式標籤判斷，不看顯示名稱。 */
+function freeExcludeReason(v) {
+  if (!v) return null;
+  if (FREE_EXCLUDE.knee.keys.includes(v.moveKey) || FREE_EXCLUDE.knee.pattern.test(freePattern(v))) return 'knee';
+  if (FREE_EXCLUDE.compensation.keys.includes(v.moveKey)) return 'compensation';
+  return null;
+}
+let FREE_EXCLUDED_CACHE = [];   // 被排除的動作（只用來在提示裡說明原因）
+
+/** 可推薦的動作池：現有四日課表的動作＋課表列出的替代動作（同一個 moveKey 只留一個） */
+let FREE_POOL_CACHE = null;
+function freePool() {
+  if (FREE_POOL_CACHE) return FREE_POOL_CACHE;
+  const out = [], seen = new Set();
+  FREE_EXCLUDED_CACHE = [];
+  const add = v => {
+    if (!v || seen.has(v.moveKey) || v.type === 'hiit' || v.light) return;
+    const w = volumeWeightsFor(v);
+    if (w.source !== 'table' || !FREE_EQUIP_REQ[v.moveKey]) return;
+    const ex = freeExcludeReason(v);   // V9.9 硬性排除：不進候選池，任何分數都不會被推薦、也不能手動加入或替換
+    if (ex) { seen.add(v.moveKey); FREE_EXCLUDED_CACHE.push({ key: v.moveKey, name: v.name, reason: ex, w }); return; }
+    seen.add(v.moveKey);
+    const pattern = freePattern(v);
+    out.push({ key: v.moveKey, def: v, w, req: FREE_EQUIP_REQ[v.moveKey], meta: MOVEMENT_META[v.moveKey] || null,
+      minutes: freeMinutes(v), pattern, family: pattern.split(/[／\/]/)[0], pp: freePushPull(pattern) });
+  };
+  FORMAL_DAYS.forEach(d => d.exercises.forEach(def => add(def)));
+  FORMAL_DAYS.forEach(d => d.exercises.forEach(def => (def.alternatives || []).forEach((a, k) => add(a.ref ? EX[a.ref] : variantDef(def, k)))));
+  return (FREE_POOL_CACHE = out);
+}
+function freeCand(key) { return freePool().find(c => c.key === key) || null; }
+
+/** 安全係數：動作資料庫的穩定性、⚠ 標記、膝部負荷（資料庫沒有難度欄，以穩定性代表） */
+function freeSafety(c) {
+  const st = c.meta ? c.meta.stability : null;
+  let f = st === 'high' ? 1 : st === 'medium' ? 0.9 : st === 'low' ? 0.75 : 0.9;
+  const areas = exerciseAreas(c.def).length;
+  f *= Math.pow(0.92, areas);
+  if (c.meta && /^高/.test(c.meta.knee || '')) f *= 0.9;
+  return f;
+}
+
+/** 推薦用的身體狀態：本週訓練量（weeklyVolume）＋ 每個部位最近一次受到刺激的時間 */
+function freeContext(opts, now = Date.now()) {
+  const today = ymd(new Date(now));
+  const week = weeklyVolume(weekKey(today));
+  const lastHit = {}, load72 = {};
+  (training.sessions || []).forEach(s => {
+    if (!s || s.status !== 'completed' || !isDate(s.date)) return;
+    const t = isNum(s.endedAt) ? s.endedAt : parseYmd(s.date).getTime() + 12 * 3600e3;
+    const hrs = (now - t) / 3600e3;
+    if (hrs < 0 || hrs > 24 * 7) return;
+    const v = weeklyVolume(weekKey(s.date), [s]);   // 單筆紀錄的量：同一個 V9.7 計算
+    Object.entries(v.muscles).forEach(([m, r]) => {
+      if (r.effective < 0.5) return;
+      if (lastHit[m] === undefined || hrs < lastHit[m]) lastHit[m] = hrs;
+      if (hrs <= 72) load72[m] = (load72[m] || 0) + r.effective;
+    });
+  });
+  const recov = {};
+  VOLUME_MUSCLES.forEach(([m]) => {
+    const h = lastHit[m];
+    let r = h === undefined ? 1 : h < 24 ? 0.35 : h < 48 ? 0.7 : h < 72 ? 0.9 : 1;
+    if (r < 1 && (load72[m] || 0) < 2) r = 1 - (1 - r) * 0.5;   // 最近只是輕微帶到（例如次要肌群）：只小幅降低
+    recov[m] = r;
+  });
+  const sel = new Set((opts.muscles || []).filter(m => VOLUME_MUSCLE_LABEL[m]));
+  const prio = new Set((opts.priority || []).filter(m => sel.has(m)));
+  const equip = Object.assign({}, opts.equip || {});
+  // 選了、但沒有任何「以它為主」的可用動作的部位（例如肩・前束）：改由大量帶到它的動作（次要權重 ≥ 0.5）推薦
+  const usable = freePool().filter(c => freeEquipOk(c.req, equip));
+  const secOnly = new Set([...sel].filter(m => !usable.some(c => c.w.p[m]) && usable.some(c => (c.w.s[m] || 0) >= 0.5)));
+  return { now, today, week, lastHit, load72, recov, sel, prio, equip, secOnly };
+}
+
+/** 一個動作在目前狀態下的分數。S＝這次預覽已累積的各部位有效組數，chosen＝已選的動作 */
+function freeScore(c, ctx, S, chosen) {
+  const sets = c.def.sets || 1;
+  const parts = [];
+  let gain = 0, pen = 0, hitsSelectedPrimary = false;
+  const muscles = Object.keys(c.w.p).map(m => [m, c.w.p[m], 'p']).concat(Object.keys(c.w.s).map(m => [m, c.w.s[m], 's']));
+  muscles.forEach(([m, w, kind]) => {
+    const role = ctx.prio.has(m) ? 'priority' : ctx.sel.has(m) ? 'selected' : 'other';
+    if (role !== 'other' && (kind === 'p' || (ctx.secOnly.has(m) && w >= 0.5))) hitsSelectedPrimary = true;
+    const target = FREE_WEEK_TARGET[m] || 8;
+    const done = (ctx.week.muscles[m] ? ctx.week.muscles[m].effective : 0) + (S[m] || 0);
+    const cap = role === 'priority' ? FREE_SESSION_CAP.priority : role === 'selected' ? FREE_SESSION_CAP.selected : Infinity;
+    let need = Math.max(0, (target - done) / target);
+    if (role !== 'other') need = Math.max(need, 0.15);          // 使用者有選：本週已達標也保留一點分數
+    if ((S[m] || 0) >= cap) need = 0;                              // 這次已經練夠了
+    const c1 = w * FREE_SEL_WEIGHT[role] * need * ctx.recov[m];
+    gain += c1;
+    if (role === 'other') pen += w * (1 - ctx.recov[m]) * 0.5;      // 沒選、又還沒恢復的部位：扣分
+    parts.push({ m, w, kind, role, need, recov: ctx.recov[m], done, contrib: c1, sessionSets: w * sets });
+  });
+  const safety = freeSafety(c);
+  let variety = 1, balance = 1;
+  if (chosen.some(x => x.family === c.family)) variety = 0.6;
+  if (c.pp) {
+    const push = chosen.filter(x => x.pp === 'push').length, pull = chosen.filter(x => x.pp === 'pull').length;
+    if ((c.pp === 'push' && push - pull >= 2) || (c.pp === 'pull' && pull - push >= 2)) balance = 0.8;
+  }
+  const score = Math.max(0, gain - pen) * safety * variety * balance;
+  return { score, gain, pen, safety, variety, balance, parts, eligible: hitsSelectedPrimary };
+}
+
+/** 依清單順序逐一評估（推薦結果與使用者手動調整後的清單都用這個，說明與總量才一致） */
+function freeEvaluate(keys, ctx) {
+  const S = {}, chosen = [], items = [];
+  let minutes = 0;
+  keys.forEach(k => {
+    const c = freeCand(k); if (!c) return;
+    const sc = freeScore(c, ctx, S, chosen);
+    items.push({ key: k, cand: c, sc, minutes: c.minutes, equipOk: freeEquipOk(c.req, ctx.equip), reasons: freeReasons(c, sc, ctx) });
+    const sets = c.def.sets || 1;
+    Object.entries(c.w.p).forEach(([m, w]) => { S[m] = (S[m] || 0) + w * sets; });
+    Object.entries(c.w.s).forEach(([m, w]) => { S[m] = (S[m] || 0) + w * sets; });
+    chosen.push(c); minutes += c.minutes;
+  });
+  Object.keys(S).forEach(m => { S[m] = VOLUME_ROUND(S[m]); });
+  return { items, S, minutes: Math.round(minutes * 10) / 10 };
+}
+
+/** 推薦原因（全部依分數的實際組成產生） */
+function freeReasons(c, sc, ctx) {
+  const L = m => VOLUME_MUSCLE_LABEL[m];
+  const out = [];
+  sc.parts.filter(p => p.kind === 'p' && p.role !== 'other').forEach(p => {
+    const t = FREE_WEEK_TARGET[p.m] || 8;
+    out.push(`${p.role === 'priority' ? '★ 優先部位' : '主要練到'}「${L(p.m)}」：本週含這次已累積 ${fmtNum(p.done)} 組（參考 ${t} 組），這個動作 +${fmtNum(p.sessionSets)} 組`);
+  });
+  sc.parts.filter(p => p.kind === 's' && p.role !== 'other' && ctx.secOnly.has(p.m) && p.w >= 0.5).forEach(p => {
+    out.push(`「${L(p.m)}」沒有以它為主的動作，這個動作會帶到它：本週含這次已累積 ${fmtNum(p.done)} 組（參考 ${FREE_WEEK_TARGET[p.m] || 8} 組）`);
+  });
+  const sec = sc.parts.filter(p => p.kind === 's' && p.role !== 'other');
+  if (sec.length) out.push(`次要帶到你選的部位：${sec.map(p => `${L(p.m)} +${fmtNum(p.sessionSets)} 組（每組 ${p.w}）`).join('、')}`);
+  const side = sc.parts.filter(p => p.role === 'other');
+  if (side.length) out.push(`間接刺激：${side.map(p => `${L(p.m)} +${fmtNum(p.sessionSets)}`).join('、')}`);
+  sc.parts.filter(p => p.recov < 1 && p.w >= 0.5).forEach(p => {
+    const h = ctx.lastHit[p.m];
+    out.push(`${L(p.m)} 約 ${Math.max(1, Math.round(h))} 小時前練過${p.role === 'other' ? '（沒選這個部位，已扣分）' : '，推薦分數已調低'}`);
+  });
+  const st = c.meta ? ({ high: '高', medium: '中', low: '低' })[c.meta.stability] : null;
+  out.push(`穩定性：${st || '資料庫未標註'}${c.def.warning ? `；⚠ ${c.def.warning}（標 ⚠ 的動作先給復健師看過）` : ''}${c.meta && /^高/.test(c.meta.knee || '') ? `；膝部負荷 ${c.meta.knee}` : ''}`);
+  if (sc.variety < 1) out.push('已經有相似動作，分數調低，避免重複');
+  if (sc.balance < 1) out.push(`為了推拉平衡，${c.pp === 'push' ? '推' : '拉'}的動作分數調低`);
+  if (!sc.eligible) out.push('你自行加入：主要肌群不在這次選的部位裡');
+  return out;
+}
+
+/** 自由訓練推薦（只讀）：opts = { muscles:[], priority:[], minutes, equip:{band:true,…} } */
+function recommendFree(opts, now = Date.now()) {
+  const ctx = freeContext(opts, now);
+  const notices = [];
+  if (!ctx.sel.size) return { keys: [], notices: ['請先選擇至少一個想練的部位。'], ctx, available: 0 };
+  const available = Math.max(0, (opts.minutes || 0) - FREE_OVERHEAD_MIN);
+  const pool = freePool();
+  const usable = pool.filter(c => freeEquipOk(c.req, ctx.equip));
+  ctx.sel.forEach(m => {
+    if (usable.some(c => c.w.p[m])) return;
+    if (ctx.secOnly.has(m)) { notices.push(`「${VOLUME_MUSCLE_LABEL[m]}」沒有以它為主要肌群的動作，改推薦會大量帶到它的動作（次要權重 0.5）。`); return; }
+    const excluded = FREE_EXCLUDED_CACHE.filter(x => x.w.p[m]);   // V9.9
+    if (!pool.some(c => c.w.p[m]) && excluded.length) {
+      const why = [...new Set(excluded.map(x => FREE_EXCLUDE[x.reason].label))].join('；');
+      notices.push(`「${VOLUME_MUSCLE_LABEL[m]}」為主的動作目前都暫時不推薦（${why}）：${excluded.map(x => x.name).join('、')}。固定課表不受影響。`);
+      return;
+    }
+    const need = pool.filter(c => c.w.p[m]).map(c => `${c.def.name}（需要 ${freeEquipText(c.req)}）`);
+    notices.push(need.length ? `「${VOLUME_MUSCLE_LABEL[m]}」目前的器材沒有可以做的動作。可做的動作：${need.join('、')}。`
+      : `動作資料庫裡沒有以「${VOLUME_MUSCLE_LABEL[m]}」為主要肌群的動作。`);
+  });
+  ctx.sel.forEach(m => {
+    if (ctx.recov[m] <= 0.7 && ctx.lastHit[m] !== undefined) notices.push(`「${VOLUME_MUSCLE_LABEL[m]}」約 ${Math.max(1, Math.round(ctx.lastHit[m]))} 小時前練過，還在恢復，推薦量已調低。`);
+  });
+  const keys = [], chosen = [], S = {};
+  let left = available, stopTime = false;
+  for (;;) {
+    let best = null;
+    usable.forEach(c => {
+      if (keys.includes(c.key)) return;
+      const sc = freeScore(c, ctx, S, chosen);
+      if (!sc.eligible || sc.score < FREE_MIN_SCORE) return;
+      if (c.minutes > left) { stopTime = true; return; }
+      if (!best || sc.score > best.sc.score) best = { c, sc };
+    });
+    if (!best) break;
+    keys.push(best.c.key); chosen.push(best.c); left -= best.c.minutes;
+    const sets = best.c.def.sets || 1;
+    Object.entries(best.c.w.p).forEach(([m, w]) => { S[m] = (S[m] || 0) + w * sets; });
+    Object.entries(best.c.w.s).forEach(([m, w]) => { S[m] = (S[m] || 0) + w * sets; });
+  }
+  if (!keys.length && usable.some(c => c.w && Object.keys(c.w.p).some(m => ctx.sel.has(m))))
+    notices.push(available < Math.min(...usable.map(c => c.minutes)) ? '時間太短，排不進任何一個完整的動作（已扣掉熱身與收操 10 分鐘）。' : '你選的部位最近都練得很足或還在恢復，今天可以休息，或改選其他部位。');
+  else if (keys.length && stopTime && left < 3) notices.push('時間已排滿，還有可以練的動作沒有排進來。');
+  else if (keys.length && left >= 5) notices.push(`還剩約 ${Math.round(left)} 分鐘沒有排：你選的部位這次已經練夠，不另外湊動作。`);
+  return { keys, notices, ctx, available };
+}
+
+/** 加入／替換時可選的動作（器材可做、不在清單裡；依目前清單的分數排序） */
+function freeChoices(keys, ctx, excludeIdx = null) {
+  const base = keys.filter((k, i) => i !== excludeIdx);
+  const ev = freeEvaluate(base, ctx);
+  const chosen = ev.items.map(it => it.cand);
+  return freePool().filter(c => !keys.includes(c.key) && freeEquipOk(c.req, ctx.equip))
+    .map(c => ({ c, sc: freeScore(c, ctx, ev.S, chosen) }))
+    .sort((a, b) => (b.sc.eligible - a.sc.eligible) || (b.sc.score - a.sc.score));
 }
 
 /** 連續週數：每週至少練 1 次就算（休息日不會中斷） */
@@ -2766,7 +3258,8 @@ const ui = {
   cardio: { on: false, min: '' },   // V9.5 結算視窗的有氧輸入（只在畫面上，按下結算才寫入紀錄）
   justCleared: null, animTab: false,
   tab: 'home', inSession: false, workoutSub: 'plan', planDay: null,
-  open: {}, info: {}, focus: {}, statsMove: null, statsRange: 'all',
+  open: {}, info: {}, focus: {}, statsMove: null, statsRange: 'all', volWeek: 0,   // V9.7 volWeek：0＝本週、1＝上週…
+  free: { muscles: [], priority: [], minutes: 45, equip: { band: true, anchor: true, bar: true, chair: true, bottle: true, block: true }, keys: null, notices: [] },   // V9.8 自由訓練（只在畫面上，不存檔）
   pre: null, pain: null
 };
 
@@ -2867,6 +3360,8 @@ function lastRecordHTML(def, excludeId) {
 }
 function exerciseInfoHTML(def) {
   let h = `<div class="info"><span class="lbl">${def.isAlt && !def.light ? '動作要點' : def.light ? '說明' : '動作要點'}</span>${esc(def.instructions || '（新版課表沒有另外寫要點）')}</div>`;
+  const mm = movementMeta(def);
+  if (mm) { const stabilityLabel = ({high:'高',medium:'中',low:'低'})[mm.stability] || mm.stability || '待評估'; h += `<div class="info"><span class="lbl">訓練分析</span>主要肌群：${esc((mm.primary || []).join('、'))}<br>次要肌群：${esc((mm.secondary || []).join('、') || '未標註')}<br>動作模式：${esc(mm.pattern || '未標註')}<br>穩定性：${esc(stabilityLabel)}<br>常見代償：${esc(mm.compensation || '待評估')}<br>肩部考量：${esc(mm.shoulder || '依個人耐受')}<br>膝部負荷提示：${esc(mm.knee || '待評估')}</div>`; }
   if (def.type === 'hiit' && def.hiitMoves) h += `<div class="info"><span class="lbl">動作輪流</span>${def.hiitMoves.map(esc).join(' → ')}</div>`;
   if (def.isAlt) h += `<div class="info alt"><span class="lbl">原動作</span>${esc(def.baseName)}（可以隨時在卡片上換回來）</div>`;
   else h += `<div class="info alt"><span class="lbl">可換成（替代動作）</span>${def.alternative ? esc(def.alternative) + ((def.alternatives || []).length ? `<br><span class="tiny muted">訓練時可以在卡片上直接換成：${def.alternatives.map(a => esc(a.name)).join('、')}</span>` : '') : '課表沒有提供替代動作；不舒服可以直接跳過。'}</div>`;
@@ -3102,6 +3597,7 @@ function viewWorkout() {
   if (ui.workoutSub === 'history') h += viewHistory();
   else if (ui.workoutSub === 'stats') h += viewStats();
   else if (ui.workoutSub === 'videos') h += viewVideos();
+  else if (ui.workoutSub === 'free') h += viewFree();   // V9.8
   else h += viewPlan();
   return h + '</div>';
 }
@@ -3110,6 +3606,9 @@ function viewPlan() {
   if (!ui.planDay) { const sug = todaySuggestion(); ui.planDay = sug.day ? sug.day.id : 'd1'; }
   const d = DAY[ui.planDay];
   let h = `<div class="wk-days" role="tablist" aria-label="選擇哪一天的課表">${DAYS.map(x => `<button class="${x.id === d.id ? 'on' : ''}" role="tab" aria-selected="${x.id === d.id}" data-act="planDay" data-day="${x.id}">${esc(x.label)}<span>${esc(x.short)}</span></button>`).join('')}</div>`;
+
+  h += wkCard('自由訓練推薦', 'dumbbell', `<p class="small">不照星期幾也可以練：選部位、時間和器材，依本週訓練量與最近恢復狀況推薦動作。</p>
+      <button class="wk-btn wk-parchbtn wk-block" data-act="workoutSub" data-sub="free">🧭 開啟自由訓練推薦</button>`, 'v98-entry');   // V9.8
 
   h += wkPanel(d, `${d.exercises.length} 項`, `
       <h2 class="wk-h2">${esc(wkTitleSub(d) || d.title)}</h2>
@@ -3148,6 +3647,61 @@ function viewPlan() {
   if (DATA_GAPS.length) more.push([`待確認的資料（${DATA_GAPS.length} 項）`, rulesList(DATA_GAPS)]);
   h += `<section class="wk-frame wk-more"><div class="wk-inlay wk-parch">${more.map(([t, b], k) => wkFold('plan_more_' + k, '', `<b>${t}</b>`, b, 'wk-fold-flat')).join('')}</div></section>`;
   return h;
+}
+
+/* ---------- V9.8 自由訓練推薦（預覽；不建立紀錄、不給 EXP） ---------- */
+function freeOpts() { const f = ui.free; return { muscles: f.muscles, priority: f.priority, minutes: f.minutes, equip: f.equip }; }
+function viewFree() {
+  const f = ui.free;
+  const chip = (act, key, on, label, extra = '') => `<button class="v98-chip ${on ? 'on' : ''}" data-act="${act}" data-k="${key}" aria-pressed="${on}"${extra}>${label}</button>`;
+  let h = `<div class="v98-back"><button class="wk-btn wk-wood" data-act="workoutSub" data-sub="plan">← 回到固定課表</button></div>`;
+  h += wkCard('自由訓練推薦', 'dumbbell', `
+    <p class="small">固定四日課表照常保留。這裡依<b>本週有效訓練量</b>、<b>最近恢復狀況</b>、可用器材與時間，從課表的動作與替代動作中挑選。</p>
+    <h4 class="v98-h">1. 想練的部位（可複選）</h4>
+    <div class="v98-chips">${VOLUME_MUSCLES.map(([m, l]) => chip('freeMuscle', m, f.muscles.includes(m), esc(l))).join('')}</div>
+    <h4 class="v98-h">2. 優先部位（從已選的部位點選，可不選）</h4>
+    <div class="v98-chips">${f.muscles.length ? f.muscles.map(m => chip('freePrio', m, f.priority.includes(m), `${f.priority.includes(m) ? '★ ' : ''}${esc(VOLUME_MUSCLE_LABEL[m])}`)).join('') : '<span class="tiny muted">先在上面選部位</span>'}</div>
+    <h4 class="v98-h">3. 預計訓練時間（含熱身與收操 10 分鐘）</h4>
+    <div class="seg">${FREE_TIME_OPTIONS.map(t => `<button class="${f.minutes === t ? 'on' : ''}" data-act="freeTime" data-v="${t}">${t} 分</button>`).join('')}</div>
+    <h4 class="v98-h">4. 現在可用的器材（徒手動作一律可做）</h4>
+    <div class="v98-chips">${FREE_EQUIPMENT.map(([k, l]) => chip('freeEquip', k, !!f.equip[k], `${f.equip[k] ? '✓ ' : ''}${esc(l)}`)).join('')}</div>
+    <button class="wk-btn-wine v98-run" data-act="freeRun"><span>🧭 產生推薦</span></button>`);
+  if (f.keys) h += freeResultHTML();
+  return h;
+}
+function freeResultHTML() {
+  const f = ui.free;
+  const ctx = freeContext(freeOpts());
+  const ev = freeEvaluate(f.keys, ctx);
+  const total = Math.round((ev.minutes + FREE_OVERHEAD_MIN) * 10) / 10;
+  let body = `<p class="small">預估 <b>${fmtNum(total)}</b> 分鐘（動作 ${fmtNum(ev.minutes)}＋熱身收操 ${FREE_OVERHEAD_MIN}）／你選 ${f.minutes} 分鐘${total > f.minutes ? '　<span class="red">⚠ 超過預計時間</span>' : ''}</p>`;
+  if (f.notices.length) body += `<div class="alert mid">${f.notices.map(esc).join('<br>')}</div>`;
+  if (!ev.items.length) body += `<p class="small">目前清單是空的。${f.muscles.length ? '可以改選部位、器材或時間後重新推薦，或用下方「＋ 加入動作」自己挑。' : ''}</p>`;
+  ev.items.forEach((it, i) => {
+    const d = it.cand.def, open = !!ui.info['free_' + i];
+    body += `<div class="v98-item ${it.equipOk ? '' : 'v98-bad'}">
+      <div class="v98-ih"><span class="wk-no">${pad(i + 1)}</span><div class="grow"><b>${esc(d.name)}</b>
+        <div class="tiny muted">${esc(d.prescription)}${d.restSeconds !== null ? ` · 休息 ${d.restSeconds} 秒` : ''} · 約 ${fmtNum(it.minutes)} 分 · 器材：${esc(freeEquipText(it.cand.req))}</div>
+        <div class="tiny">分數 ${fmtNum(Math.round(it.sc.score * 100) / 100)}${warnTag(d) ? ' ' + warnTag(d) : ''}${it.equipOk ? '' : ' <span class="tag warn">目前器材做不了</span>'}</div></div></div>
+      <div class="v98-acts"><button class="wk-btn wk-wood" data-act="toggleInfo" data-k="free_${i}">${open ? '▲ 收合原因' : '▼ 推薦原因'}</button>
+        <button class="wk-btn wk-parchbtn" data-act="freeSwapOpen" data-i="${i}">🔁 替換</button>
+        <button class="wk-btn wk-orange" data-act="freeRemove" data-i="${i}">✕ 刪除</button></div>
+      ${open ? `<ul class="rules small">${it.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}</div>`;
+  });
+  body += `<button class="wk-btn wk-parchbtn wk-block" data-act="freeAddOpen">＋ 加入動作</button>`;
+  const rows = VOLUME_MUSCLES.filter(([m]) => ev.S[m] || f.muscles.includes(m));
+  body += `<h4 class="v98-h">這次預計的有效組數（主要＋次要加權，和本週訓練量同一套權重）</h4>
+    <div class="scroll-x"><table class="t"><tr><th>部位</th><th>本週已練</th><th>這次＋</th></tr>${rows.map(([m, l]) => `<tr><td>${f.muscles.includes(m) ? '<b>' + esc(l) + '</b>' : esc(l)}${f.priority.includes(m) ? ' ★' : ''}</td><td>${fmtNum(ctx.week.muscles[m].effective)}</td><td>${ev.S[m] ? fmtNum(ev.S[m]) : '—'}</td></tr>`).join('')}</table></div>
+    <p class="tiny muted">這是推薦預覽，還不能在這裡記錄與結算（下一階段處理）；不會寫入任何訓練紀錄、不給 EXP。標 ⚠ 的動作請先給復健師看過，疼痛 4 分以上或手麻變明顯就停下。</p>`;
+  return wkCard('推薦結果', 'check', body, 'v98-result');
+}
+function freeChoiceListHTML(list, act, idx) {
+  if (!list.length) return '<p class="small">目前器材沒有其他可選的動作。</p>';
+  return `<div class="v98-choices">${list.slice(0, 12).map(({ c, sc }) => {
+    const prim = Object.keys(c.w.p).map(m => VOLUME_MUSCLE_LABEL[m]).join('、') || '—';
+    return `<button class="v98-choice" data-act="${act}" data-k="${c.key}"${idx !== null ? ` data-i="${idx}"` : ''}><b>${esc(c.def.name)}</b>
+      <span class="tiny">主要：${esc(prim)} · 約 ${fmtNum(c.minutes)} 分 · 分數 ${fmtNum(Math.round(sc.score * 100) / 100)}${sc.eligible ? '' : ' · 不是你選的部位'}</span></button>`;
+  }).join('')}</div>`;
 }
 
 /* ---------- 收藏的影片（只當參考，不記錄、不給經驗值） ---------- */
@@ -3471,6 +4025,26 @@ function lineChartSVG(points, { color = '#a7f070', h = 170, unit = '' } = {}) {
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">${g}</svg>`;
 }
 
+/* V9.7 統計頁「每週有效訓練量」：數字一律來自 weeklyVolume()，畫面不自行計算 */
+function weeklyVolumeHTML(thisWk) {
+  const off = Math.max(0, Math.min(3, ui.volWeek || 0));
+  const wk = addDays(thisWk, -7 * off);
+  const vol = weeklyVolume(wk);
+  const f = n => n ? fmtNum(n) : '—';
+  const names = ['本週', '上週', '2 週前', '3 週前'];
+  const rows = VOLUME_MUSCLES.map(([k, l]) => [l, vol.muscles[k]])
+    .concat(Object.entries(vol.other).map(([k, r]) => [VOLUME_OTHER_LABEL[k] || k, r]));
+  const tot = rows.reduce((a, [, r]) => ({ p: a.p + r.primary, s: a.s + r.secondary, e: a.e + r.effective }), { p: 0, s: 0, e: 0 });
+  return `<div class="box v97-vol"><div class="box-title">每週有效訓練量</div>
+      <div class="seg">${names.map((n, i) => `<button class="${off === i ? 'on' : ''}" data-act="volWeek" data-v="${i}">${n}</button>`).join('')}</div>
+      <p class="small">${fmtDate(wk)}–${fmtDate(addDays(wk, 6))}：${vol.sessions} 次訓練、${vol.sets} 個有效組</p>
+      <div class="scroll-x"><table class="t v97-vt"><tr><th>部位</th><th>主要</th><th>次要（加權）</th><th>有效組數</th></tr>
+      ${rows.map(([l, r]) => `<tr class="${r.effective ? '' : 'v97-zero'}"><td>${esc(l)}</td><td>${f(r.primary)}${r.primarySets ? `<span class="tiny muted">（${r.primarySets} 組）</span>` : ''}</td><td>${f(r.secondary)}${r.secondarySets ? `<span class="tiny muted">（${r.secondarySets} 組）</span>` : ''}</td><td><b>${f(r.effective)}</b></td></tr>`).join('')}
+      <tr class="v97-total"><td>合計</td><td>${f(VOLUME_ROUND(tot.p))}</td><td>${f(VOLUME_ROUND(tot.s))}</td><td><b>${f(VOLUME_ROUND(tot.e))}</b></td></tr></table></div>
+      <p class="tiny muted">有效組數＝主要＋次要（加權）。主要肌群每組算 0.75–1 組、次要肌群每組只算 0.25–0.5 組（依動作實際參與程度），所以次要貢獻不會等於一整組。只算已結算紀錄裡「已完成」的組；本次減量、熱身組、標記無效或填 0 下的組不算；額外組有完成就算。有氧／HIIT 不計入。替代動作依實際做的動作計算。</p>
+      ${vol.fallbackSets ? `<p class="tiny muted">有 ${vol.fallbackSets} 組的動作不在權重表裡，已依舊分類放在「未細分」列。</p>` : ''}</div>`;
+}
+
 const CATEGORY_LABEL = { chest: '胸', back: '背', legs: '腿', shoulders: '肩', arms: '手臂', core: '核心' };
 const CATEGORY_COLOR = { chest: '#b13e53', back: '#3b5dc9', legs: '#38b764', shoulders: '#ef7d57', arms: '#ffcd75', core: '#73eff7' };
 
@@ -3533,6 +4107,7 @@ function viewStats() {
       <div class="seg"><button class="${ui.statsRange === 'all' ? 'on' : ''}" data-act="statsRange" data-v="all">全部</button><button class="${ui.statsRange === '4w' ? 'on' : ''}" data-act="statsRange" data-v="4w">最近 4 週</button></div>
       ${barChartSVG(Object.keys(cat).map(k => ({ label: CATEGORY_LABEL[k], value: cat[k], color: CATEGORY_COLOR[k] })))}
       <p class="tiny muted">組數是紀錄次數，不是力量指標。替代動作依實際做的動作分類；HIIT 與 3 分鐘腿部訓練不算肌群組數。</p></div>
+    ${weeklyVolumeHTML(thisWk)}
 
     <div class="box"><div class="box-title">單一動作的歷史</div>
       <label class="f">選擇動作<select data-change="statsMove">${moves.map(m => `<option value="${m.moveKey}" ${m.moveKey === mdef.moveKey ? 'selected' : ''}>${esc(m.name)}${moveHistory(m.moveKey).length ? '' : '（無紀錄）'}</option>`).join('')}</select></label>
@@ -4203,6 +4778,34 @@ const ACTIONS = {
   closeModal() { closeModal(); },
   modalBack(el, ev) { if (ev.target === el) closeModal(); },
   statsRange(el) { ui.statsRange = el.dataset.v; render(); },
+  volWeek(el) { ui.volWeek = +el.dataset.v || 0; render(); },   // V9.7
+  /* V9.8 自由訓練推薦：只改 ui.free（畫面狀態），不寫入 LocalStorage */
+  freeMuscle(el) {
+    const f = ui.free, m = el.dataset.k; if (!VOLUME_MUSCLE_LABEL[m]) return;
+    if (f.muscles.includes(m)) { f.muscles = f.muscles.filter(x => x !== m); f.priority = f.priority.filter(x => x !== m); }
+    else f.muscles = f.muscles.concat(m);
+    f.keys = null; f.notices = []; render();
+  },
+  freePrio(el) { const f = ui.free, m = el.dataset.k; if (!f.muscles.includes(m)) return; f.priority = f.priority.includes(m) ? f.priority.filter(x => x !== m) : f.priority.concat(m); f.keys = null; f.notices = []; render(); },
+  freeTime(el) { ui.free.minutes = +el.dataset.v || 45; ui.free.keys = null; ui.free.notices = []; render(); },
+  freeEquip(el) { const k = el.dataset.k; if (!FREE_EQUIP_LABEL[k]) return; ui.free.equip[k] = !ui.free.equip[k]; ui.free.keys = null; ui.free.notices = []; render(); },
+  freeRun() {
+    const r = recommendFree(freeOpts());
+    ui.free.keys = r.keys; ui.free.notices = r.notices;
+    Object.keys(ui.info).forEach(k => { if (k.startsWith('free_')) delete ui.info[k]; });
+    render();
+  },
+  freeRemove(el) { const i = +el.dataset.i; ui.free.keys = ui.free.keys.filter((k, j) => j !== i); Object.keys(ui.info).forEach(k => { if (k.startsWith('free_')) delete ui.info[k]; }); render(); },
+  freeAddOpen() { const ctx = freeContext(freeOpts()); openModal('加入動作', `<div class="wk-modal"><p class="small">依目前清單重新計分；只列出目前器材做得到的課表動作與替代動作。</p>${freeChoiceListHTML(freeChoices(ui.free.keys || [], ctx), 'freeAdd', null)}</div>`); },
+  freeAdd(el) { if (!freeCand(el.dataset.k)) return; ui.free.keys = (ui.free.keys || []).concat(el.dataset.k); closeModal(); render(); },
+  freeSwapOpen(el) {
+    const i = +el.dataset.i, keys = ui.free.keys || [], cur = freeCand(keys[i]); if (!cur) return;
+    const ctx = freeContext(freeOpts());
+    const list = freeChoices(keys, ctx, i);
+    const same = list.filter(x => Object.keys(x.c.w.p).some(m => cur.w.p[m])), rest = list.filter(x => !same.includes(x));
+    openModal('替換動作', `<div class="wk-modal"><p class="small">替換「${esc(cur.def.name)}」。先列出主要肌群相同的動作。</p>${freeChoiceListHTML(same.concat(rest), 'freeSwap', i)}</div>`);
+  },
+  freeSwap(el) { const i = +el.dataset.i; if (!freeCand(el.dataset.k) || !ui.free.keys || !ui.free.keys[i]) return; ui.free.keys = ui.free.keys.map((k, j) => j === i ? el.dataset.k : k); closeModal(); render(); },
 
   openVideos() { ui.tab = 'workout'; ui.workoutSub = 'videos'; ui.inSession = false; render(); window.scrollTo(0, 0); },
   async startDay(el) {
