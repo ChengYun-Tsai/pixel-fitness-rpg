@@ -1204,6 +1204,7 @@ body.on-achievements{background:#271b15 repeating-linear-gradient(90deg,#2d2018 
 .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .alert.stop{background:#632d28;color:#ffdfcf;border-color:#c78570} .modal:not(:has(.wk-modal,.v93-dialog,.p4-region-detail,.p4-dex,.p4-battle,.p5-detail)) .alert.mid{background:#654520;color:#ffebbc;border-color:#cc9c4e}
 @media(prefers-reduced-motion:reduce){#toastRoot .toast{animation:none}}
 /* V9.8 自由訓練推薦 */
+.v100-pain{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.v100-pain label{display:grid;gap:2px;font-size:13px;font-weight:800}.v100-pain select{min-height:40px;font-size:16px}
 .v98-back{margin:0 0 8px}.v98-h{margin:12px 0 6px;font-size:14px}.v98-chips{display:flex;flex-wrap:wrap;gap:6px}.v98-chip{min-height:40px;padding:6px 10px;border:2px solid var(--w-out,#6b4423);border-radius:8px;background:linear-gradient(#fff4d8,#ecd4a0);color:var(--w-ink,#3d2814);font-weight:800;font-size:14px;cursor:pointer}.v98-chip.on{background:linear-gradient(var(--w-wine-hi,#a04050),var(--w-wine,#7a2a3a));color:var(--w-cream,#fff3dc)}.v98-run{margin-top:14px;width:100%}.v98-item{border:2px solid var(--w-line,#c5a16a);border-radius:8px;padding:8px;margin:8px 0;background:#fff6df}.v98-item.v98-bad{border-color:#b0503a;background:#f8e0d0}.v98-ih{display:flex;gap:8px;align-items:flex-start}.v98-ih .wk-no{position:static;flex-shrink:0}.v98-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.v98-acts .wk-btn{flex:1;min-width:88px}.v98-choices{display:grid;gap:6px}.v98-choice{display:grid;gap:2px;text-align:left;padding:8px 10px;min-height:44px;border:2px solid #a77a43;border-radius:8px;background:linear-gradient(#f8e6bf,#dbb77e);color:#4c2f19;cursor:pointer}
 /* V9.7 每週有效訓練量 */
 .v97-vol .v97-vt{table-layout:fixed}.v97-vol .v97-vt th:first-child{width:30%}.v97-vol .v97-vt td{overflow-wrap:anywhere}.v97-vol .v97-zero td{opacity:.55}.v97-vol .v97-total td{font-weight:900;border-top-width:2px}
@@ -1238,7 +1239,7 @@ body.on-achievements{background:#271b15 repeating-linear-gradient(90deg,#2d2018 
 <script>
 'use strict';
 /* =====================================================================
-   Pixel Fitness RPG（V9.9：自由訓練推薦的膝部／代償排除；V9.8：自由訓練推薦，見 5c；V9.7：每週有效訓練量，見 5b）
+   Pixel Fitness RPG（V10.0：課表調整、膝蓋評分與疼痛自動替換、自由訓練過頭動作；V9.9：自由訓練推薦的膝部／代償排除；V9.8：自由訓練推薦，見 5c；V9.7：每週有效訓練量，見 5b）
    ---------------------------------------------------------------------
    程式結構：
    1. 課表資料（唯一正式訓練資料來源：新版《居家健身課表.txt》）
@@ -1306,7 +1307,8 @@ const WARMUP_LOWER = {
     { label: '下肢兩招動態暖身（林勁瑋 × Barry 教練・8 分鐘）', url: 'https://www.youtube.com/watch?v=A9rnEIKlcdg' },
     { label: '訓練前的動態暖身｜下肢篇（女力健身 Nuli・4 分鐘）', url: 'https://www.youtube.com/watch?v=cXCPEMRN4kY' }
   ],
-  warning: '動作放慢、在舒服的範圍內做；下背會刺痛的動作先跳過。'
+  warning: '動作放慢、在舒服的範圍內做；下背會刺痛的動作先跳過。',
+  extra: '最後加做「單腳站 10 秒」，左右腳各一次：膝蓋不往內扣、骨盆不歪、腳底四點踩穩。會晃或膝蓋內扣就扶著椅子做，也代表臀中肌要多留意。'
 };
 /* 收操 5 分鐘（只需要「已完成」勾選） */
 const COOLDOWN = {
@@ -1316,6 +1318,7 @@ const COOLDOWN = {
 
 /* 共用文字（原始課表在兩天重複出現的內容） */
 const TXT_LATERAL = '他原本的水瓶側平舉。手往斜前方約 30 度抬，抬到比肩膀略低，拇指微朝上，在不痛的範圍內做。水瓶握輕一點、手腕打直。原本的「前平舉」先拿掉：伏地挺身已經練很多前肩，再加前平舉，肩膀前側負擔太重。派克伏地挺身是過頭推的動作，又要用手腕撐地，等復健師同意後再加回來。';
+const TXT_KNEE_CUE = '　（V10.0 動作要點）膝蓋朝腳尖方向、不往內扣；腳底四點踩穩（大拇趾根部、小趾根部、腳跟、大拇趾）。開始前膝蓋評 4 分以上時，會自動換成不壓膝蓋的替代動作。';
 const TXT_HIIT3 = '每個動作做 30 秒、休息 20 秒（原地慢走，不要完全停下），4 個動作算一輪，做 3 輪（約 10 分鐘）。動的時候要全力做快，喘到只能講幾個字才對；全部不跳，對下背和膝蓋比較友善。';
 const TXT_HIIT2 = '每個動作做 30 秒、休息 20 秒（原地慢走，不要完全停下），4 個動作算一輪，練腿日腿比較累，做 2 輪（約 7 分鐘），動作換成不用蹲的。動的時候要全力做快，喘到只能講幾個字才對；全部不跳，對下背和膝蓋比較友善。';
 const HIIT_MOVES_UPPER = ['快速原地高抬腿（手一起擺）', '快速出拳（左右連打）', '交替後跨弓箭步（加快速度）', '左右滑步'];
@@ -1342,38 +1345,38 @@ const DAYS = [
     header: 'Day 1（週一）｜上肢 A：胸＋背（推拉日 · 約 60 分鐘）',
     warmup: WARMUP_UPPER, cooldown: COOLDOWN,
     exercises: [
-      makeExercise({ id: 'd1_01', order: 1, moveKey: 'pushup', name: '伏地挺身（握拳或握把）', warning: '手腕',
-        prescription: '4 組 × 6–10 下', sets: 4, repMin: 6, repMax: 10, restSeconds: 60,
-        muscleGroup: '胸', category: 'chest', equipment: '徒手',
-        instructions: '握拳或用伏地挺身握把，讓手腕保持直的，對腕隧道比較友善。身體從頭到腳一直線，肚子和屁股收緊，腰才不會塌。雙手約肩膀 1.5 倍寬，手肘往斜後方約 45 度（不要往兩側大開，對肩膀比較友善）。楷教練的發力提示：想像雙手用力往中間「合掌」互推，比較容易感覺到胸肌。' }),
-      makeExercise({ id: 'd1_02', order: 2, moveKey: 'band_pullup', name: '阻力帶輔助引體向上', warning: '肩・手腕',
+      makeExercise({ id: 'd1_02', order: 1, moveKey: 'band_pullup', name: '阻力帶輔助引體向上', warning: '肩・手腕',
         prescription: '3 組 × 2–4 下', sets: 3, repMin: 2, repMax: 4, restSeconds: 60,
         muscleGroup: '背', category: 'back', equipment: '阻力帶＋門錨／高位固定點',
         instructions: '環狀帶套在單槓，單膝或單腳踩進去。現在的帶子最輕、幫忙很少，能做 2 下乾淨的就很好；買到粗的帶子後改用粗的，目標拉到 3–6 下。肩膀痛或手麻就停。' }),
-      makeExercise({ id: 'd1_03', order: 3, moveKey: 'band_chest_squeeze', name: '阻力帶單邊擠胸', warning: '肩',
-        prescription: '3 組 × 12–15 下（每邊）', sets: 3, repMin: 12, repMax: 15, perSide: true, restSeconds: 30,
-        muscleGroup: '胸', category: 'chest', equipment: '阻力帶＋門錨／穩固固定點',
-        instructions: '他原本就在做的動作。帶子固定在胸口高度的側邊，手肘微彎固定角度，像抱樹一樣把手往身體中線擠，頂點停 1 秒、擠一下胸。帶子套在手掌上就好，不用用力握。手往後打開時只開到跟身體同一平面，不要往後拉太多，肩膀前側才不會被拉扯。' }),
-      makeExercise({ id: 'd1_04', order: 4, moveKey: 'band_seated_row', name: '阻力帶坐姿划船', warning: '腰',
+      makeExercise({ id: 'd1_04', order: 2, moveKey: 'band_seated_row', name: '阻力帶坐姿划船', warning: '腰',
         prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 60,
         muscleGroup: '背', category: 'back', equipment: '阻力帶＋門錨／穩固固定點',
         instructions: '帶子套桌腳，坐地膝蓋微彎，挺胸不駝背，往肚臍方向拉、夾緊肩胛骨停 1 秒。下背不舒服就改站姿或單膝跪姿拉。' }),
+      makeExercise({ id: 'd1_01', order: 3, moveKey: 'pushup', name: '伏地挺身（握拳或握把）', warning: '手腕',
+        prescription: '3 組 × 6–10 下', sets: 3, repMin: 6, repMax: 10, restSeconds: 60,
+        muscleGroup: '胸', category: 'chest', equipment: '徒手',
+        instructions: '握拳或用伏地挺身握把，讓手腕保持直的，對腕隧道比較友善。身體從頭到腳一直線，肚子和屁股收緊，腰才不會塌。雙手約肩膀 1.5 倍寬，手肘往斜後方約 45 度（不要往兩側大開，對肩膀比較友善）。楷教練的發力提示：想像雙手用力往中間「合掌」互推，比較容易感覺到胸肌。' }),
+      makeExercise({ id: 'd1_11', order: 4, moveKey: 'band_door_chest_fly', name: '站姿門錨夾胸', warning: '肩',
+        prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 45,
+        muscleGroup: '胸', category: 'chest', equipment: '阻力帶（手把）＋門錨（胸口高度，在身後）',
+        instructions: 'V10.0 取代「單邊擠胸」，同一個動作改成雙手一起做。門錨固定在胸口高度、背對門，前後分腿站穩（對下背比較友善）。雙手握手把往兩側打開，手肘保持微彎、角度固定，像抱一棵大樹一樣把雙手往胸前合，合起來時擠一下胸、停 1 秒，再慢慢打開。打開時只開到手臂和身體同一平面，不要往後拉太多；合起來時肩膀不要往前捲。' }),
       makeExercise({ id: 'd1_05', order: 5, moveKey: 'lateral_raise', name: '側平舉（水瓶或阻力帶）', warning: '肩',
         prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
         muscleGroup: '側肩', category: 'shoulders', equipment: '水瓶／阻力帶',
         instructions: TXT_LATERAL }),
-      makeExercise({ id: 'd1_06', order: 6, moveKey: 'band_face_pull', name: '阻力帶面拉',
-        prescription: '2 組 × 12–15 下', sets: 2, repMin: 12, repMax: 15, restSeconds: 30,
-        muscleGroup: '後肩', category: 'shoulders', equipment: '阻力帶＋門錨／高位固定點',
-        instructions: '帶子掛在比臉高一點的地方，往臉拉的同時雙手往兩側分開、手肘抬高，最後「夾鈔票」停 1 秒。肩膀復健常見的好動作，用細的帶子做。' }),
-      makeExercise({ id: 'd1_07', order: 7, moveKey: 'band_triceps', name: '阻力帶三頭下壓',
-        prescription: '2 組 × 12–15 下', sets: 2, repMin: 12, repMax: 15, restSeconds: 30,
-        muscleGroup: '三頭', category: 'arms', equipment: '阻力帶＋門錨／高位固定點',
-        instructions: '帶子掛單槓，手肘夾在身體兩側不動，只用前臂往下壓到伸直。手腕保持直的，用手掌根壓帶子，不要彎手腕。' }),
-      makeExercise({ id: 'd1_08', order: 8, moveKey: 'band_curl', name: '阻力帶二頭彎舉', warning: '手腕',
-        prescription: '2 組 × 12–15 下', sets: 2, repMin: 12, repMax: 15, restSeconds: 30,
+      makeExercise({ id: 'd1_12', order: 6, moveKey: 'band_seated_face_pull', name: '坐姿彈力帶面拉',
+        prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
+        muscleGroup: '後肩', category: 'shoulders', equipment: '阻力帶＋門錨＋椅子',
+        instructions: 'V10.0 取代站姿面拉：坐著做，身體不會後仰晃動。門錨放在「坐著時眼睛的高度」，面對門坐在椅子上，雙腳踩穩、背挺直不往後靠，往後挪到手臂伸直時帶子已經有一點緊。先把肩胛骨往後、往下收，再把手往額頭方向拉，手肘往兩側打開、和肩膀同高或略低，最後手轉到耳朵兩側（像投降的姿勢），停 1 秒再慢慢放回。脖子兩側先痠代表在聳肩，請減輕阻力；手肘不要高過肩膀。' }),
+      makeExercise({ id: 'd1_08', order: 7, moveKey: 'band_curl', name: '阻力帶二頭彎舉', warning: '手腕',
+        prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
         muscleGroup: '二頭', category: 'arms', equipment: '阻力帶',
         instructions: '雙腳踩帶子，手肘貼身不前後晃，往上彎舉再慢慢放下。手腕保持直的，不要往內勾。' }),
+      makeExercise({ id: 'd1_07', order: 8, moveKey: 'band_triceps', name: '阻力帶三頭下壓',
+        prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
+        muscleGroup: '三頭', category: 'arms', equipment: '阻力帶＋門錨／高位固定點',
+        instructions: '帶子掛單槓，手肘夾在身體兩側不動，只用前臂往下壓到伸直。手腕保持直的，用手掌根壓帶子，不要彎手腕。' }),
       makeExercise({ id: 'd1_09', order: 9, moveKey: 'bird_dog', name: '鳥狗式', warning: '腰',
         prescription: '3 組 × 8–10 下（每邊）', sets: 3, repMin: 8, repMax: 10, perSide: true, restSeconds: 20,
         muscleGroup: '核心', category: 'core', equipment: '徒手',
@@ -1386,20 +1389,25 @@ const DAYS = [
     header: 'Day 2（週二）｜下肢 A：深蹲為主（腿日（大腿前側＋臀）· 約 50–60 分鐘）',
     warmup: WARMUP_LOWER, cooldown: COOLDOWN,
     exercises: [
-      makeExercise({ id: 'd2_01', order: 1, moveKey: 'box_squat', name: '箱式深蹲（坐到椅子）', warning: '腰',
-        prescription: '4 組 × 12–15 下', sets: 4, repMin: 12, repMax: 15, restSeconds: 60,
+      makeExercise({ id: 'd2_01', order: 1, moveKey: 'box_squat', name: '箱式深蹲（坐到椅子）', warning: '腰・膝',
+        prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 60,
         muscleGroup: '腿', category: 'legs', equipment: '椅子',
-        instructions: '屁股往後坐到輕碰椅子再站起來，深度固定很安全，下背不容易代償。輕鬆了就照楷教練的進階版「三下一上」：蹲到底、上來三分之一再蹲到底，重複三次才站起來一次；也可以把阻力帶套在膝蓋上方往外撐。' }),
-      makeExercise({ id: 'd2_02', order: 2, moveKey: 'bulgarian_split', name: '保加利亞分腿蹲',
+        instructions: '屁股往後坐到輕碰椅子再站起來，深度固定很安全，下背不容易代償。輕鬆了就照楷教練的進階版「三下一上」：蹲到底、上來三分之一再蹲到底，重複三次才站起來一次；也可以把阻力帶套在膝蓋上方往外撐。' + TXT_KNEE_CUE }),
+      makeExercise({ id: 'd2_02', order: 2, moveKey: 'bulgarian_split', name: '保加利亞分腿蹲', warning: '膝',
         prescription: '3 組 × 8–12 下（每邊）', sets: 3, repMin: 8, repMax: 12, perSide: true, restSeconds: 60,
         muscleGroup: '腿＋臀', category: 'legs', equipment: '椅子',
-        instructions: '後腳背放椅子上，前腳往下蹲到後膝快碰地。上身微前傾、核心收緊。很酸，是居家練腿效果最好的動作之一。' }),
-      makeExercise({ id: 'd2_03', order: 3, moveKey: 'sumo_squat', name: '相撲蹲', warning: '腰',
+        instructions: '後腳背放椅子上，前腳往下蹲到後膝快碰地。上身微前傾、核心收緊。很酸，是居家練腿效果最好的動作之一。' + TXT_KNEE_CUE }),
+      makeExercise({ id: 'd2_03', order: 3, moveKey: 'sumo_squat', name: '相撲蹲', warning: '腰・膝',
         prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 60,
         muscleGroup: '大腿內側＋臀', category: 'legs', equipment: '徒手（可抱水瓶）',
-        instructions: '他原本就在做的動作。雙腳比肩寬、腳尖朝外，膝蓋跟腳尖同方向，背打直往下蹲，蹲到背還能保持直的深度就好，不用手碰地。原本的「寬距深蹲手碰地」跟這個重複，而且彎腰碰地對下背負擔大，先拿掉。輕鬆了就胸前抱一瓶 2 公升水，或用「三下一上」。' }),
+        instructions: '他原本就在做的動作。雙腳比肩寬、腳尖朝外，膝蓋跟腳尖同方向，背打直往下蹲，蹲到背還能保持直的深度就好，不用手碰地。原本的「寬距深蹲手碰地」跟這個重複，而且彎腰碰地對下背負擔大，先拿掉。輕鬆了就胸前抱一瓶 2 公升水，或用「三下一上」。' + TXT_KNEE_CUE }),
+      makeExercise({ id: 'd2_07', order: 4, moveKey: 'single_calf_raise', name: '單腳提踵',
+        prescription: '3 組 × 12–15 下（每邊）', sets: 3, repMin: 12, repMax: 15, perSide: true, restSeconds: 30,
+        muscleGroup: '小腿', category: 'legs', equipment: '徒手＋瑜伽磚（原課表：階梯）',
+        notes: '實際做法：用瑜伽磚代替樓梯，前腳掌站在瑜伽磚邊緣，腳跟放到最低再踮到最高。',
+        instructions: '前腳掌站在樓梯邊緣（手輕扶牆），腳跟放到最低再踮到最高，頂點停 1 秒。' }),
       makeExercise({ id: 'd2_05b', order: 5, moveKey: 'band_pallof_press', name: '彈力帶 Pallof Press（抗旋轉推）', warning: '肩',
-        prescription: '2 組 × 10–12 下（每側）（組間休息 45–60 秒）', sets: 2, repMin: 10, repMax: 12, perSide: true, restSeconds: 45,
+        prescription: '3 組 × 10–12 下（每側）（組間休息 45–60 秒）', sets: 3, repMin: 10, repMax: 12, perSide: true, restSeconds: 45,
         muscleGroup: '核心＋腹斜肌', category: 'core', equipment: '阻力帶＋門錨／側邊胸口高度固定點',
         instructions: '阻力帶固定在身體側邊、胸口高度，身體側對固定點站好，雙手握帶子放在胸前。雙手往正前方推出，抵抗帶子把身體往側邊拉、往側邊轉的力量，再慢慢收回胸前。左右各做完一次算一組。　⚠ 安全提醒：骨盆和軀幹保持穩定，不要跟著轉動身體；阻力從非常輕的開始。肩膀不舒服就改做「簡化版死蟲式」。' })
     ]
@@ -1414,31 +1422,35 @@ const DAYS = [
         prescription: '3 組 × 6–10 下', sets: 3, repMin: 6, repMax: 10, restSeconds: 60,
         muscleGroup: '背', category: 'back', equipment: '單槓',
         instructions: '吊在單槓上手臂伸直，只靠把肩膀往下沉，讓身體上升幾公分再放下。學會用背出力，是引體向上的基礎，對肩膀穩定也好。腳可以踩椅子分擔重量，減少手的負擔。' }),
-      makeExercise({ id: 'd3_02', order: 2, moveKey: 'band_lat_pulldown', name: '阻力帶跪姿下拉',
+      makeExercise({ id: 'd3_10', order: 2, moveKey: 'band_seated_pulldown', name: '坐姿彈力帶下拉',
         prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 60,
-        muscleGroup: '背闊', category: 'back', equipment: '阻力帶＋門錨／高位固定點',
-        instructions: '帶子掛單槓，跪在下方，手肘往褲子口袋方向拉，感覺腋下兩側出力。帶子可以套在手腕上，不用握。' }),
-      makeExercise({ id: 'd3_03b', order: 3, moveKey: 'band_incline_press', name: '站姿彈力帶上斜胸推', warning: '肩',
-        prescription: '3 組 × 10–15 下（組間休息 60–90 秒）', sets: 3, repMin: 10, repMax: 15, restSeconds: 60,
-        muscleGroup: '上胸（胸大肌鎖骨部）', category: 'chest', equipment: '阻力帶＋門錨／身後低位固定點',
-        instructions: '英文名稱 Resistance Band Incline Chest Press。阻力帶固定在身體後方的低位，背對固定點站好。雙手從胸口下方，沿斜上方推到胸口至鎖骨的高度，再慢慢回到起始位置。強度：每組保留約 2–3 下的餘力。　⚠ 安全提醒：固定點一定要牢固；不要聳肩、不要過度拱腰，也不要往上推太高。肩膀痛就立刻停止，改做替代動作。' }),
-      makeExercise({ id: 'd3_04', order: 4, moveKey: 'band_one_arm_row', name: '阻力帶單臂划船',
+        muscleGroup: '背闊', category: 'back', equipment: '阻力帶＋單槓（或高位門錨）＋椅子',
+        instructions: 'V10.0 取代跪姿下拉：坐著做，膝蓋不用跪地受壓。帶子掛在單槓（或高位門錨），坐在下方的椅子上，雙手握手把或桿子、手臂往上伸直。身體稍微往後仰，手肘往褲子口袋方向拉，把手拉到下巴到上胸的位置，感覺腋下兩側出力，再慢慢放回。一定要拉到「前面」，不要拉到脖子後面（頸後下拉對肩膀壓力很大）。' }),
+      makeExercise({ id: 'd3_04', order: 3, moveKey: 'band_one_arm_row', name: '阻力帶單臂划船',
         prescription: '3 組 × 10–12 下（每邊）', sets: 3, repMin: 10, repMax: 12, perSide: true, restSeconds: 60,
         muscleGroup: '背', category: 'back', equipment: '阻力帶＋桌腳／單槓',
         instructions: '帶子固定在桌腳或單槓，單手往側腰方向拉，身體不要轉。帶子可以套在手腕上拉。' }),
-      makeExercise({ id: 'd3_05', order: 5, moveKey: 'bottle_reverse_fly', name: '水瓶反向飛鳥（胸靠椅背）',
+      makeExercise({ id: 'd3_03b', order: 4, moveKey: 'band_incline_press', name: '站姿彈力帶上斜胸推', warning: '肩',
+        prescription: '3 組 × 10–15 下（組間休息 60–90 秒）', sets: 3, repMin: 10, repMax: 15, restSeconds: 60,
+        muscleGroup: '上胸（胸大肌鎖骨部）', category: 'chest', equipment: '阻力帶＋門錨／身後低位固定點',
+        instructions: '英文名稱 Resistance Band Incline Chest Press。阻力帶固定在身體後方的低位，背對固定點站好。雙手從胸口下方，沿斜上方推到胸口至鎖骨的高度，再慢慢回到起始位置。強度：每組保留約 2–3 下的餘力。　⚠ 安全提醒：固定點一定要牢固；不要聳肩、不要過度拱腰，也不要往上推太高。肩膀痛就立刻停止，改做替代動作。' }),
+      makeExercise({ id: 'd3_11', order: 5, moveKey: 'band_bent_lateral', name: '彎臂側平舉（模擬肩部飛鳥機）', warning: '肩',
+        prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
+        muscleGroup: '側肩', category: 'shoulders', equipment: '阻力帶（手把）＋椅子',
+        instructions: 'V10.0 取代週四的側平舉（週一保留直臂側平舉）。坐在椅子上，阻力管中段踩在雙腳下，帶子在身體前面交叉（右腳的給左手、左腳的給右手）。手肘彎 90 度並固定角度，手肘略在身體前方（斜前 30 度），用手肘帶動往兩側打開，抬到和肩膀同高就停，手和手肘同高或手稍低。上去 2 秒、停 1 秒、下來 3 秒。痠的位置應該在肩膀外側；脖子或上背先痠就是聳肩了，把手肘放低、阻力減輕。' }),
+      makeExercise({ id: 'd3_05', order: 6, moveKey: 'bottle_reverse_fly', name: '水瓶反向飛鳥（胸靠椅背）',
         prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
         muscleGroup: '後肩＋上背', category: 'shoulders', equipment: '水瓶＋椅子',
         instructions: '楷教練的站姿反向飛鳥護腰版：胸口靠在椅背或趴在床邊，手臂微彎、拇指朝外，往兩側抬到跟身體同高，夾鈔票停 1 秒。練後肩，平衡伏地挺身練很多的前肩，對肩膀復健也有幫助。' }),
-      makeExercise({ id: 'd3_06', order: 6, moveKey: 'lateral_raise', name: '側平舉（水瓶或阻力帶）', warning: '肩',
-        prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
-        muscleGroup: '側肩', category: 'shoulders', equipment: '水瓶／阻力帶',
-        instructions: TXT_LATERAL }),
       makeExercise({ id: 'd3_07', order: 7, moveKey: 'band_hammer_curl', name: '阻力帶錘式彎舉', warning: '手腕',
-        prescription: '2 組 × 12–15 下', sets: 2, repMin: 12, repMax: 15, restSeconds: 30,
+        prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
         muscleGroup: '二頭', category: 'arms', equipment: '阻力帶',
         instructions: '掌心相對彎舉，練前臂和二頭外側。手腕保持直的。' }),
-      makeExercise({ id: 'd3_08', order: 8, moveKey: 'dead_bug', name: '死蟲式', warning: '腰',
+      makeExercise({ id: 'd3_12', order: 8, moveKey: 'band_triceps_kickback', name: '俯身三頭後踢（單手撐椅子）',
+        prescription: '3 組 × 12–15 下（每邊）', sets: 3, repMin: 12, repMax: 15, perSide: true, restSeconds: 45,
+        muscleGroup: '三頭', category: 'arms', equipment: '阻力帶＋椅子',
+        instructions: '一手撐在椅子上，身體往前傾、背打直（單手撐椅子對下背比較安全）。另一手握彈力帶、帶子踩在腳下，上臂貼在身體旁邊、和背部差不多平行，手肘彎 90 度。上臂不動，只把前臂往後伸到手臂完全伸直，擠一下三頭停 1 秒，再慢慢彎回 90 度。從側面看只有手肘到手在動；上臂跟著往後擺就是阻力太重。手腕保持直的。' }),
+      makeExercise({ id: 'd3_08', order: 9, moveKey: 'dead_bug', name: '死蟲式', warning: '腰',
         prescription: '3 組 × 8–10 下（每邊）', sets: 3, repMin: 8, repMax: 10, perSide: true, restSeconds: 20,
         muscleGroup: '核心', category: 'core', equipment: '徒手',
         instructions: '躺地手腳朝天，下背壓緊地板，對側手腳慢慢往外伸再收回。下背離地就是伸太遠了。' })
@@ -1450,28 +1462,32 @@ const DAYS = [
     header: 'Day 4（週六）｜下肢 B：臀＋大腿後側（腿日（臀＋後側）· 約 50–60 分鐘）',
     warmup: WARMUP_LOWER, cooldown: COOLDOWN,
     exercises: [
-      makeExercise({ id: 'd4_01', order: 1, moveKey: 'band_glute_bridge', name: '阻力帶臀橋（護腰版）', warning: '腰',
+      makeExercise({ id: 'd4_08', order: 1, moveKey: 'band_rdl', name: '彈力帶羅馬尼亞硬舉', warning: '腰',
+        prescription: '3 組 × 10–12 下', sets: 3, repMin: 10, repMax: 12, restSeconds: 60,
+        muscleGroup: '臀＋大腿後側', category: 'legs', equipment: '阻力帶',
+        instructions: '髖鉸鏈動作，練臀、大腿後側和下背的穩定。雙腳與髖同寬踩在彈力帶上，雙手握住，膝蓋微彎、整組角度不變。屁股往後推、上身往前傾，背保持打直，讓手沿著腿往下滑到膝蓋下方（大腿後側有拉緊感就到底），再用臀部把身體推回站直，站直就停、不要往後仰。下去 3 秒、上來 1 秒，從輕的阻力開始。應該是臀部和大腿後側痠；腰痠或右下背刺痛就停下，先給復健師看過。膝蓋幾乎不承重，也是膝蓋痛時箱式深蹲的替代動作。' }),
+      makeExercise({ id: 'd4_01', order: 2, moveKey: 'band_glute_bridge', name: '阻力帶臀橋（護腰版）', warning: '腰',
         prescription: '3 組 × 10–15 下', sets: 3, repMin: 10, repMax: 15, restSeconds: 30,
         muscleGroup: '臀', category: 'legs', equipment: '阻力帶',
         instructions: '他之前做臀橋時右下背會刺痛，可以先做下方收藏影片裡的「椅子 90/90 骨盆後傾呼吸」，再照這個順序做：①先「骨盆後傾」，肚臍往地板壓、下背貼地；②夾緊屁股，才用腳跟推地抬起來；③只抬到肩膀、髖部、膝蓋成一直線就停，不要再往上頂，抬太高下背就會拱起來；④頂點停 2 秒，慢慢放下。腳跟離屁股約一個手掌遠，帶子套在膝蓋上方輕輕往外撐。 做的時候只要有刺痛就停（痠是正常的，刺痛不是），改做替代動作，並告訴復健師是右邊、哪個動作會痛。' }),
-      makeExercise({ id: 'd4_02', order: 2, moveKey: 'band_leg_curl', name: '阻力帶俯臥腿後勾',
+      makeExercise({ id: 'd4_02', order: 3, moveKey: 'band_leg_curl', name: '阻力帶俯臥腿後勾',
         prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
         muscleGroup: '大腿後側', category: 'legs', equipment: '阻力帶＋門錨／穩固固定點',
         instructions: '帶子一端套桌腳、一端套腳踝，趴著把腳跟往屁股勾，慢慢放回。不用彎腰的大腿後側訓練，對下背友善。' }),
-      makeExercise({ id: 'd4_03', order: 3, moveKey: 'reverse_lunge', name: '反向弓箭步', warning: '腰',
+      makeExercise({ id: 'd4_09', order: 4, moveKey: 'slider_reverse_lunge', name: '滑步反向弓箭步', warning: '膝',
         prescription: '3 組 × 8–12 下（每邊）', sets: 3, repMin: 8, repMax: 12, perSide: true, restSeconds: 60,
-        muscleGroup: '腿＋臀', category: 'legs', equipment: '徒手（可扶椅子）',
-        instructions: '他原本做的弓箭步分腿蹲的變化版：一腳往後跨一大步，往下蹲到兩邊膝蓋都約 90 度，再用前腳腳跟推回來。往後跨比往前跨更不傷膝蓋，平衡不好就扶著椅子。上身保持直立、核心收緊。' }),
-      makeExercise({ id: 'd4_04', order: 4, moveKey: 'box_squat_31', name: '箱式深蹲「三下一上」', warning: '腰',
+        muscleGroup: '腿＋臀', category: 'legs', equipment: '毛巾（光滑地板）、可扶椅子',
+        instructions: 'V10.0 取代反向弓箭步（他之前跨出去後原地上下，那其實是分腿蹲）。後腳踩在毛巾上，前腳腳底四點踩穩。後腳慢慢往後滑、膝蓋往下彎到兩邊約 90 度，再用前腳把身體撐起來、同時把後腳滑回來站直；每一下都要滑回原位，一腳做完再換另一腳。動作平順、衝擊小，練單腳控制和臀中肌。平衡不好就扶椅子。' + TXT_KNEE_CUE }),
+      makeExercise({ id: 'd4_04', order: 5, moveKey: 'box_squat_31', name: '箱式深蹲「三下一上」', warning: '腰・膝',
         prescription: '3 組 × 8–12 下', sets: 3, repMin: 8, repMax: 12, restSeconds: 60,
         muscleGroup: '腿', category: 'legs', equipment: '椅子',
-        instructions: '楷教練的進階節奏：蹲到底、上來三分之一再蹲到底，重複三次才完全站起來，算 1 下。肌肉受力時間長，下數少也很累。屁股一樣輕碰椅子，背保持直的。' }),
-      makeExercise({ id: 'd4_05', order: 5, moveKey: 'single_calf_raise', name: '單腳提踵',
+        instructions: '楷教練的進階節奏：蹲到底、上來三分之一再蹲到底，重複三次才完全站起來，算 1 下。肌肉受力時間長，下數少也很累。屁股一樣輕碰椅子，背保持直的。' + TXT_KNEE_CUE }),
+      makeExercise({ id: 'd4_05', order: 6, moveKey: 'single_calf_raise', name: '單腳提踵',
         prescription: '3 組 × 12–15 下（每邊）', sets: 3, repMin: 12, repMax: 15, perSide: true, restSeconds: 30,
         muscleGroup: '小腿', category: 'legs', equipment: '徒手＋瑜伽磚（原課表：階梯）',
         notes: '實際做法：用瑜伽磚代替樓梯，前腳掌站在瑜伽磚邊緣，腳跟放到最低再踮到最高。',
         instructions: '前腳掌站在樓梯邊緣（手輕扶牆），腳跟放到最低再踮到最高，頂點停 1 秒。' }),
-      makeExercise({ id: 'd4_06', order: 6, moveKey: 'reverse_crunch', name: '反向捲腹', warning: '腰',
+      makeExercise({ id: 'd4_06', order: 7, moveKey: 'reverse_crunch', name: '反向捲腹', warning: '腰',
         prescription: '3 組 × 10–12 下', sets: 3, repMin: 10, repMax: 12, restSeconds: 20,
         muscleGroup: '腹', category: 'core', equipment: '徒手',
         instructions: '躺著屈膝，把膝蓋往胸口捲、臀部稍離地，慢慢放回。下背貼地，不要甩。' })
@@ -1506,7 +1522,28 @@ const RETIRED_EXERCISES = [
         category: 'cardio', hiitMoves: HIIT_MOVES_UPPER, instructions: TXT_HIIT3 }),
   makeExercise({ id: 'd4_07', day: 'd4', retired: true, order: 7, moveKey: 'hiit_lower', name: '居家 HIIT', type: 'hiit',
         prescription: '2 輪 × 4 個動作，每個動作做 30 秒、休息 20 秒（原地慢走）', sets: 2, duration: 30, restSeconds: 20,
-        category: 'cardio', hiitMoves: HIIT_MOVES_LOWER, instructions: TXT_HIIT2 })
+        category: 'cardio', hiitMoves: HIIT_MOVES_LOWER, instructions: TXT_HIIT2 }),
+  // V10.0：單邊擠胸→站姿門錨夾胸、站姿面拉→坐姿面拉、跪姿下拉→坐姿下拉、週四側平舉→彎臂側平舉、反向弓箭步→滑步反向弓箭步
+  makeExercise({ id: 'd1_03', day: 'd1', retired: true, order: 3, moveKey: 'band_chest_squeeze', name: '阻力帶單邊擠胸', warning: '肩',
+        prescription: '3 組 × 12–15 下（每邊）', sets: 3, repMin: 12, repMax: 15, perSide: true, restSeconds: 30,
+        muscleGroup: '胸', category: 'chest', equipment: '阻力帶＋門錨／穩固固定點',
+        instructions: '他原本就在做的動作。帶子固定在胸口高度的側邊，手肘微彎固定角度，像抱樹一樣把手往身體中線擠，頂點停 1 秒、擠一下胸。帶子套在手掌上就好，不用用力握。手往後打開時只開到跟身體同一平面，不要往後拉太多，肩膀前側才不會被拉扯。' }),
+  makeExercise({ id: 'd1_06', day: 'd1', retired: true, order: 6, moveKey: 'band_face_pull', name: '阻力帶面拉',
+        prescription: '2 組 × 12–15 下', sets: 2, repMin: 12, repMax: 15, restSeconds: 30,
+        muscleGroup: '後肩', category: 'shoulders', equipment: '阻力帶＋門錨／高位固定點',
+        instructions: '帶子掛在比臉高一點的地方，往臉拉的同時雙手往兩側分開、手肘抬高，最後「夾鈔票」停 1 秒。肩膀復健常見的好動作，用細的帶子做。' }),
+  makeExercise({ id: 'd3_02', day: 'd3', retired: true, order: 2, moveKey: 'band_lat_pulldown', name: '阻力帶跪姿下拉',
+        prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 60,
+        muscleGroup: '背闊', category: 'back', equipment: '阻力帶＋門錨／高位固定點',
+        instructions: '帶子掛單槓，跪在下方，手肘往褲子口袋方向拉，感覺腋下兩側出力。帶子可以套在手腕上，不用握。' }),
+  makeExercise({ id: 'd3_06', day: 'd3', retired: true, order: 6, moveKey: 'lateral_raise', name: '側平舉（水瓶或阻力帶）', warning: '肩',
+        prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 30,
+        muscleGroup: '側肩', category: 'shoulders', equipment: '水瓶／阻力帶',
+        instructions: TXT_LATERAL }),
+  makeExercise({ id: 'd4_03', day: 'd4', retired: true, order: 3, moveKey: 'reverse_lunge', name: '反向弓箭步', warning: '腰',
+        prescription: '3 組 × 8–12 下（每邊）', sets: 3, repMin: 8, repMax: 12, perSide: true, restSeconds: 60,
+        muscleGroup: '腿＋臀', category: 'legs', equipment: '徒手（可扶椅子）',
+        instructions: '他原本做的弓箭步分腿蹲的變化版：一腳往後跨一大步，往下蹲到兩邊膝蓋都約 90 度，再用前腳腳跟推回來。往後跨比往前跨更不傷膝蓋，平衡不好就扶著椅子。上身保持直立、核心收緊。' })
 ];
 
 /* =====================================================================
@@ -1521,6 +1558,12 @@ const ALT_LEG_3MIN = { name: '3 分鐘腿部訓練（只做輕鬆版）', moveKe
   presc: '1 次 × 3 分鐘（替代整個 HIIT）', category: 'cardio',
   note: '不想做 HIIT 的日子可以替代；困難版有跳躍，先不要。做 1 次、完整 3 分鐘就算完成當天的 HIIT 替代項目，不和 HIIT 重複計算。',
   videos: [{ label: '3 分鐘腿部訓練（只做輕鬆版）', url: 'https://www.facebook.com/reel/1646625090504015' }] };
+/* V10.0 疼痛安全替代：painSafe 列出「這個部位痛時可以改做」；warning 明確覆寫替代動作自己的 ⚠ 部位 */
+const ALT_CHAIR_KICKBACK = { name: '扶椅站姿後踢腿', moveKey: 'band_chair_kickback', presc: '12–15 下（每邊）', repMin: 12, repMax: 15, perSide: true, category: 'legs', warning: '', painSafe: ['knee'],
+  note: '雙手扶椅背、身體微前傾，環狀彈力帶套在兩腳腳踝。支撐腳膝蓋微彎，另一腳伸直往後踢，用臀部出力，踢到腰不會拱起來的高度就停，慢慢收回。膝蓋不承重，膝蓋痛時的替代動作。' };
+const ALT_CLAMSHELL_KNEE = { name: '阻力帶蚌殼式', moveKey: 'alt_clamshell', presc: '12–15 下（每邊）', repMin: 12, repMax: 15, perSide: true, category: 'legs', warning: '', painSafe: ['knee'],
+  note: '側躺、膝蓋彎曲併攏，帶子套在膝蓋上方，腳跟併攏，上面的膝蓋往上打開再慢慢合上，骨盆不要往後倒。膝蓋痛時的替代動作。' };
+const ALT_RDL_KNEE = { name: '彈力帶羅馬尼亞硬舉', moveKey: 'band_rdl', ref: 'd4_08', presc: '10–12 下', repMin: 10, repMax: 12, painSafe: ['knee'] };
 const ALT_TABLE = {
   d1_01: { text: '跪姿伏地挺身（握拳）（8–12 下）、上斜伏地挺身（握拳）（8–12 下）', options: [
     { name: '跪姿伏地挺身（握拳）', moveKey: 'alt_knee_pushup', presc: '8–12 下', repMin: 8, repMax: 12, category: 'chest' },
@@ -1534,18 +1577,27 @@ const ALT_TABLE = {
   d1_04: { text: '阻力帶站姿划船（12–15 下）', options: [
     { name: '阻力帶站姿划船', moveKey: 'alt_standing_row', presc: '12–15 下', repMin: 12, repMax: 15, category: 'back' }] },
   d1_05: { text: '阻力帶肩外旋（12–15 下）', options: [ALT_SHOULDER_ER] },
+  d1_11: { text: '阻力帶單邊擠胸（12–15 下，每邊）、跪姿伏地挺身（握拳）（8–12 下）', options: [
+    { name: '阻力帶單邊擠胸', moveKey: 'band_chest_squeeze', ref: 'd1_03', presc: '12–15 下（每邊）', repMin: 12, repMax: 15, perSide: true },
+    { name: '跪姿伏地挺身（握拳）', moveKey: 'alt_knee_pushup', presc: '8–12 下', repMin: 8, repMax: 12, category: 'chest' }] },
+  d1_12: { text: '水瓶反向飛鳥（胸靠椅背）（12–15 下）、阻力帶肩外旋（12–15 下）', options: [
+    { name: '水瓶反向飛鳥（胸靠椅背）', moveKey: 'bottle_reverse_fly', ref: 'd3_05', presc: '12–15 下', repMin: 12, repMax: 15 },
+    ALT_SHOULDER_ER] },
   d1_09: { text: '死蟲式（8–10 下，每邊）', options: [
     { name: '死蟲式', moveKey: 'dead_bug', ref: 'd3_08', presc: '8–10 下（每邊）', repMin: 8, repMax: 10, perSide: true }] },
-  d2_01: { text: '沙發深蹲（墊書）（12–15 下）', options: [
-    { name: '沙發深蹲（墊書）', moveKey: 'alt_sofa_squat', presc: '12–15 下', repMin: 12, repMax: 15, category: 'legs' }] },
-  d2_02: { text: '弓箭步分腿蹲（8–12 下，每邊）', options: [
-    { name: '弓箭步分腿蹲', moveKey: 'alt_split_squat', presc: '8–12 下（每邊）', repMin: 8, repMax: 12, perSide: true, category: 'legs' }] },
-  d2_03: { text: '箱式深蹲（坐到椅子）（12–15 下）', options: [
-    { name: '箱式深蹲（坐到椅子）', moveKey: 'box_squat', ref: 'd2_01', presc: '12–15 下', repMin: 12, repMax: 15 }] },
+  d2_01: { text: '沙發深蹲（墊書）（12–15 下）；膝蓋痛時：彈力帶羅馬尼亞硬舉（10–12 下）', options: [
+    { name: '沙發深蹲（墊書）', moveKey: 'alt_sofa_squat', presc: '12–15 下', repMin: 12, repMax: 15, category: 'legs' },
+    ALT_RDL_KNEE] },
+  d2_02: { text: '弓箭步分腿蹲（8–12 下，每邊）；膝蓋痛時：扶椅站姿後踢腿（12–15 下，每邊）', options: [
+    { name: '弓箭步分腿蹲', moveKey: 'alt_split_squat', presc: '8–12 下（每邊）', repMin: 8, repMax: 12, perSide: true, category: 'legs' },
+    ALT_CHAIR_KICKBACK] },
+  d2_03: { text: '箱式深蹲（坐到椅子）（12–15 下）；膝蓋痛時：阻力帶蚌殼式（12–15 下，每邊）', options: [
+    { name: '箱式深蹲（坐到椅子）', moveKey: 'box_squat', ref: 'd2_01', presc: '12–15 下', repMin: 12, repMax: 15 },
+    ALT_CLAMSHELL_KNEE] },
   d2_05: { text: '跪姿側棒式（20 秒，每邊）', options: [
     { name: '跪姿側棒式', moveKey: 'alt_knee_side_plank', type: 'time', duration: 20, presc: '20 秒（每邊）', perSide: true, category: 'core' }] },
   d2_05b: { text: '簡化版死蟲式（8–10 下，每邊）：肩膀不適時改做', options: [
-    { name: '簡化版死蟲式', moveKey: 'alt_dead_bug_easy', presc: '8–10 下（每邊）', repMin: 8, repMax: 10, perSide: true, category: 'core',
+    { name: '簡化版死蟲式', moveKey: 'alt_dead_bug_easy', presc: '8–10 下（每邊）', repMin: 8, repMax: 10, perSide: true, category: 'core', warning: '', painSafe: ['shoulder'],
       note: '躺著、膝蓋彎 90 度抬起，雙手放在身體兩側地上不動，只交替把一隻腳慢慢往前伸、腳跟輕點地再收回。腰背保持貼地，腰離地就縮小範圍。' }] },
   d3_01: { text: '阻力帶直臂下壓（12–15 下）', options: [
     { name: '阻力帶直臂下壓', moveKey: 'alt_straight_arm_pulldown', presc: '12–15 下', repMin: 12, repMax: 15, category: 'back' }] },
@@ -1553,7 +1605,15 @@ const ALT_TABLE = {
     { name: '上斜慢速伏地挺身', moveKey: 'alt_incline_slow_pushup', presc: '6–10 下', repMin: 6, repMax: 10, category: 'chest' },
     { name: '跪姿慢速伏地挺身', moveKey: 'alt_knee_slow_pushup', presc: '6–10 下', repMin: 6, repMax: 10, category: 'chest' }] },
   d3_03b: { text: '阻力帶單邊擠胸（小範圍）（12–15 下，每邊）：肩膀痛時改做', options: [
-    { name: '阻力帶單邊擠胸（小範圍）', moveKey: 'alt_chest_squeeze_short', presc: '12–15 下（每邊）', repMin: 12, repMax: 15, perSide: true, category: 'chest' }] },
+    { name: '阻力帶單邊擠胸（小範圍）', moveKey: 'alt_chest_squeeze_short', presc: '12–15 下（每邊）', repMin: 12, repMax: 15, perSide: true, category: 'chest', warning: '', painSafe: ['shoulder'] }] },
+  d3_10: { text: '阻力帶跪姿下拉（12–15 下）、阻力帶直臂下壓（12–15 下）', options: [
+    { name: '阻力帶跪姿下拉', moveKey: 'band_lat_pulldown', ref: 'd3_02', presc: '12–15 下', repMin: 12, repMax: 15 },
+    { name: '阻力帶直臂下壓', moveKey: 'alt_straight_arm_pulldown', presc: '12–15 下', repMin: 12, repMax: 15, category: 'back' }] },
+  d3_11: { text: '側平舉（水瓶或阻力帶）（12–15 下）、阻力帶肩外旋（12–15 下）', options: [
+    { name: '側平舉（水瓶或阻力帶）', moveKey: 'lateral_raise', ref: 'd1_05', presc: '12–15 下', repMin: 12, repMax: 15 },
+    ALT_SHOULDER_ER] },
+  d3_12: { text: '阻力帶三頭下壓（12–15 下）', options: [
+    { name: '阻力帶三頭下壓', moveKey: 'band_triceps', ref: 'd1_07', presc: '12–15 下', repMin: 12, repMax: 15 }] },
   d3_06: { text: '阻力帶肩外旋（12–15 下）', options: [ALT_SHOULDER_ER] },
   d3_08: { text: '鳥狗式（8–10 下，每邊）', options: [
     { name: '鳥狗式', moveKey: 'bird_dog', ref: 'd1_09', presc: '8–10 下（每邊）', repMin: 8, repMax: 10, perSide: true }] },
@@ -1561,8 +1621,14 @@ const ALT_TABLE = {
     { name: '阻力帶蚌殼式', moveKey: 'alt_clamshell', presc: '12–15 下（每邊）', repMin: 12, repMax: 15, perSide: true, category: 'legs' }] },
   d4_03: { text: '弓箭步分腿蹲（8–12 下，每邊）', options: [
     { name: '弓箭步分腿蹲', moveKey: 'alt_split_squat', presc: '8–12 下（每邊）', repMin: 8, repMax: 12, perSide: true, category: 'legs' }] },
-  d4_04: { text: '箱式深蹲（坐到椅子）（12–15 下）', options: [
-    { name: '箱式深蹲（坐到椅子）', moveKey: 'box_squat', ref: 'd2_01', presc: '12–15 下', repMin: 12, repMax: 15 }] },
+  d4_04: { text: '箱式深蹲（坐到椅子）（12–15 下）；膝蓋痛時：阻力帶蚌殼式（12–15 下，每邊）', options: [
+    { name: '箱式深蹲（坐到椅子）', moveKey: 'box_squat', ref: 'd2_01', presc: '12–15 下', repMin: 12, repMax: 15 },
+    ALT_CLAMSHELL_KNEE] },
+  d4_08: { text: '阻力帶臀橋（護腰版）（10–15 下）', options: [
+    { name: '阻力帶臀橋（護腰版）', moveKey: 'band_glute_bridge', ref: 'd4_01', presc: '10–15 下', repMin: 10, repMax: 15 }] },
+  d4_09: { text: '弓箭步分腿蹲（8–12 下，每邊）；膝蓋痛時：扶椅站姿後踢腿（12–15 下，每邊）', options: [
+    { name: '弓箭步分腿蹲', moveKey: 'alt_split_squat', presc: '8–12 下（每邊）', repMin: 8, repMax: 12, perSide: true, category: 'legs' },
+    ALT_CHAIR_KICKBACK] },
   d4_06: { text: '死蟲式（8–10 下，每邊）', options: [
     { name: '死蟲式', moveKey: 'dead_bug', ref: 'd3_08', presc: '8–10 下（每邊）', repMin: 8, repMax: 10, perSide: true }] },
   // HIIT 的輕鬆版替代（來自新版「收藏的影片 › 腿部有氧」）
@@ -1588,7 +1654,7 @@ function variantDef(def, altIndex) {
     inheritNote: a.light ? null : `組數與休息沿用原動作（${def.sets} 組、休息 ${def.restSeconds} 秒），次數依新版課表`,
     category: a.category || (ref ? ref.category : def.category),
     muscleGroup: ref ? ref.muscleGroup : null, equipment: ref ? ref.equipment : null,
-    warning: ref ? ref.warning : def.warning,
+    warning: a.warning !== undefined ? a.warning : (ref ? ref.warning : def.warning),   // V10.0：替代動作可明確覆寫 ⚠ 部位
     instructions: ref ? ref.instructions : (a.note || null),
     notes: ref ? ref.notes : null, videos: a.videos || (ref ? ref.videos : []),
     hiitMoves: null, alternative: null, alternatives: [], pending: null, inherited: false
@@ -1643,7 +1709,20 @@ const MOVEMENT_META = {
   reverse_crunch:{primary:['腹直肌'],secondary:['腹斜肌'],pattern:'軀幹／骨盆屈曲',stability:'medium',compensation:'甩腿、腰椎過度彎曲、借慣性',shoulder:'低',knee:'低',equipment:['徒手']},
   band_side_walk:{primary:['臀中肌'],secondary:['臀小肌','臀大肌'],pattern:'髖外展／側向移動',stability:'medium',compensation:'身體左右晃、腳尖外轉、膝蓋內夾',shoulder:'低',knee:'中',equipment:['環狀阻力帶']},
   slow_pushup:{primary:['胸大肌'],secondary:['肱三頭肌','前三角肌'],pattern:'慢速水平推',stability:'high',compensation:'肩胛失控、腰椎塌陷、手肘外展',shoulder:'需控制下降深度與肩部反應',knee:'低',equipment:['徒手']},
-  side_plank:{primary:['腹斜肌'],secondary:['腹橫肌','臀中肌','肩帶穩定肌'],pattern:'側向核心抗屈曲',stability:'medium',compensation:'骨盆下沉、身體旋轉、肩部聳起',shoulder:'肩部承重需舒適',knee:'低',equipment:['徒手']}
+  side_plank:{primary:['腹斜肌'],secondary:['腹橫肌','臀中肌','肩帶穩定肌'],pattern:'側向核心抗屈曲',stability:'medium',compensation:'骨盆下沉、身體旋轉、肩部聳起',shoulder:'肩部承重需舒適',knee:'低',equipment:['徒手']},
+  // V10.0 新動作
+  band_door_chest_fly:{primary:['胸大肌'],secondary:['前三角肌'],pattern:'水平內收',stability:'medium',compensation:'肩膀前捲、手臂後開過深、軀幹前傾借力',shoulder:'只開到手臂與身體同一平面',knee:'低至中（分腿站）',equipment:['阻力帶','門錨']},
+  band_seated_face_pull:{primary:['後三角肌','中斜方肌','菱形肌'],secondary:['旋轉肌群'],pattern:'水平拉／肩外旋',stability:'high',compensation:'聳肩、手肘過高',shoulder:'坐姿避免後仰晃動；手肘不高過肩',knee:'低',equipment:['阻力帶','門錨','椅子']},
+  band_seated_pulldown:{primary:['背闊肌'],secondary:['大圓肌','肱二頭肌','菱形肌'],pattern:'垂直拉',stability:'high',compensation:'後仰過多、聳肩、拉到頸後',shoulder:'拉到前方（下巴到上胸），不做頸後下拉',knee:'低',equipment:['阻力帶','單槓／高位門錨','椅子']},
+  band_bent_lateral:{primary:['三角肌中束'],secondary:['棘上肌'],pattern:'肩外展',stability:'high',compensation:'聳肩、手高過手肘、甩動',shoulder:'只抬到肩高',knee:'低',equipment:['阻力帶','椅子']},
+  band_triceps_kickback:{primary:['肱三頭肌'],secondary:['肘肌'],pattern:'肘伸',stability:'high',compensation:'上臂擺動、下背拱起',shoulder:'上臂固定貼身',knee:'低',equipment:['阻力帶','椅子']},
+  band_rdl:{primary:['臀大肌','腘繩肌'],secondary:['豎脊肌','內收大肌'],pattern:'髖鉸鏈',stability:'medium',compensation:'彎腰駝背、膝蓋過度彎曲變深蹲、站起時往後仰',shoulder:'低',knee:'低',equipment:['阻力帶']},
+  slider_reverse_lunge:{primary:['股四頭肌','臀大肌'],secondary:['臀中肌','腘繩肌'],pattern:'單腳蹲／滑步後跨弓箭步',stability:'medium',compensation:'前膝內扣、骨盆歪斜、足弓塌陷',shoulder:'低',knee:'高（單腳負荷與膝屈曲）',equipment:['毛巾','徒手']},
+  // V10.0 自由訓練專用（過頭動作，不在固定課表）
+  band_seated_ohp:{primary:['三角肌前中束'],secondary:['肱三頭肌','上斜方肌'],pattern:'垂直推',stability:'high',compensation:'拱腰、聳肩、頭往前伸',shoulder:'過頭動作：需復健師同意',knee:'低',equipment:['阻力帶','椅子']},
+  bottle_ohp:{primary:['三角肌前中束'],secondary:['肱三頭肌','上斜方肌'],pattern:'垂直推',stability:'medium',compensation:'拱腰、身體後仰、聳肩',shoulder:'過頭動作：需復健師同意',knee:'低',equipment:['水瓶']},
+  bottle_overhead_lateral:{primary:['三角肌中束'],secondary:['三角肌前束','上斜方肌'],pattern:'肩外展（過頭）',stability:'medium',compensation:'聳肩、甩動',shoulder:'過頭動作：需復健師同意',knee:'低',equipment:['水瓶']},
+  seated_oh_triceps:{primary:['肱三頭肌（長頭）'],secondary:['肘肌'],pattern:'肘伸（過頭）',stability:'high',compensation:'手肘外開、拱腰',shoulder:'過頭動作：需復健師同意',knee:'低',equipment:['阻力帶／水瓶','椅子']}
 };
 
 /* 影片整理出的候選動作先入庫，不自動加入課表；部分動作尚待實際器材與姿勢確認。 */
@@ -1853,6 +1932,9 @@ const REWARD = {
    - 遊戲進度：EXP、金幣、裝備、成就、Boss
    - 設定
    ===================================================================== */
+/* V10.0：課表動作變多，但每天的「動作獎勵」維持 V9.9 的動作數上限（使用者決定獎勵不因多練而增加）。
+   只套用在沒有 HIIT 卡的紀錄；含 HIIT 卡的舊紀錄（V9.4 以前）照原本方式計算，重算結果不變。 */
+const REWARD_EX_CAP = { d1: 9, d2: 4, d3: 8, d4: 6 };
 const KEYS = { training: 'pfr.training.v1', game: 'pfr.game.v1', settings: 'pfr.settings.v1' };
 
 function defaultTraining() { return { version: 1, sessions: [], active: null }; }
@@ -2148,6 +2230,20 @@ const VOLUME_WEIGHTS = {
   slow_pushup:        { p: { chest: 1 },        s: { triceps: 0.5, delt_front: 0.5, core: 0.25 } },
   side_plank:         { p: { core: 1 },         s: { glutes: 0.25 } },
   band_side_walk:     { p: { glutes: 1 },       s: {} },
+  // V10.0 新動作
+  band_door_chest_fly:   { p: { chest: 1 },        s: { delt_front: 0.25 } },
+  band_seated_face_pull: { p: { delt_rear: 1 },    s: { back: 0.5 } },
+  band_seated_pulldown:  { p: { back: 1 },         s: { biceps: 0.5, delt_rear: 0.25 } },
+  band_bent_lateral:     { p: { delt_side: 1 },    s: {} },
+  band_triceps_kickback: { p: { triceps: 1 },      s: {} },
+  band_rdl:              { p: { hamstrings: 1, glutes: 0.75 }, s: { back: 0.25, core: 0.25 } },
+  slider_reverse_lunge:  { p: { quads: 1, glutes: 1 },         s: { hamstrings: 0.25 } },
+  band_chair_kickback:   { p: { glutes: 1 },       s: { hamstrings: 0.25 } },
+  // V10.0 自由訓練專用（過頭動作）
+  band_seated_ohp:         { p: { delt_front: 1, delt_side: 0.75 }, s: { triceps: 0.5 } },
+  bottle_ohp:              { p: { delt_front: 1, delt_side: 0.75 }, s: { triceps: 0.5, core: 0.25 } },
+  bottle_overhead_lateral: { p: { delt_side: 1 },  s: { delt_front: 0.25 } },
+  seated_oh_triceps:       { p: { triceps: 1 },    s: {} },
   // 有氧：不計入肌群訓練量
   hiit_upper: { cardio: true }, hiit_lower: { cardio: true }, alt_leg_3min: { cardio: true }
 };
@@ -2256,14 +2352,20 @@ const FREE_EQUIP_REQ = {
   alt_knee_pushup: [], alt_incline_pushup: ['chair'], alt_incline_slow_pushup: ['chair'], alt_knee_slow_pushup: [],
   alt_chest_squeeze_short: ['band', 'anchor'], alt_standing_row: ['band', 'anchor'], alt_straight_arm_pulldown: ['band', 'anchor'],
   alt_ext_rotation: ['band', 'anchor'], alt_sofa_squat: ['chair'], alt_split_squat: [], alt_clamshell: ['band'],
-  alt_knee_side_plank: [], alt_dead_bug_easy: []
+  alt_knee_side_plank: [], alt_dead_bug_easy: [],
+  // V10.0
+  band_door_chest_fly: ['band', 'anchor'], band_seated_face_pull: ['band', 'anchor', 'chair'],
+  band_seated_pulldown: [['band', 'bar', 'chair'], ['band', 'anchor', 'chair']], band_bent_lateral: ['band', 'chair'],
+  band_triceps_kickback: ['band', 'chair'], band_rdl: ['band'], slider_reverse_lunge: [], band_chair_kickback: ['band', 'chair'],
+  band_seated_ohp: ['band', 'chair'], bottle_ohp: ['bottle'], bottle_overhead_lateral: ['bottle'], seated_oh_triceps: [['band', 'chair'], ['bottle', 'chair']]
 };
 /** 替代動作在動作資料庫裡沒有 pattern：依動作本身歸類（只用來避免重複推薦相似動作與推拉平衡） */
 const FREE_ALT_PATTERN = {
   alt_knee_pushup: '水平推', alt_incline_pushup: '水平推', alt_incline_slow_pushup: '水平推', alt_knee_slow_pushup: '水平推',
   alt_chest_squeeze_short: '水平推／水平內收', alt_standing_row: '水平拉', alt_straight_arm_pulldown: '垂直拉',
   alt_ext_rotation: '肩外旋', alt_sofa_squat: '蹲', alt_split_squat: '單腳蹲／分腿蹲', alt_clamshell: '髖外展',
-  alt_knee_side_plank: '側向核心抗屈曲', alt_dead_bug_easy: '核心抗伸展'
+  alt_knee_side_plank: '側向核心抗屈曲', alt_dead_bug_easy: '核心抗伸展',
+  band_chair_kickback: '髖伸'   // V10.0
 };
 /** 每週有效組數的「排序參考值」（只用來判斷哪個部位比較不足，不是處方）。
  *  前束較低：伏地挺身、胸推已經大量帶到前束（課表也因此拿掉前平舉）。 */
@@ -2297,22 +2399,41 @@ function freePushPull(pattern) {
   return null;
 }
 
+/* V10.0 自由訓練專用動作：過頭動作。不在固定課表、不寫入紀錄；都標 ⚠ 肩，肩膀 4 分以上不推薦。 */
+const TXT_OVERHEAD = '　⚠ 過頭動作：請先確認復健師同意他做過頭動作；只在不痛的範圍內做，肩膀痛就停。';
+const FREE_ONLY_MOVES = [
+  makeExercise({ id: 'free_band_seated_ohp', moveKey: 'band_seated_ohp', name: '坐姿彈力帶肩推', warning: '肩',
+    prescription: '3 組 × 10–12 下', sets: 3, repMin: 10, repMax: 12, restSeconds: 60, muscleGroup: '肩', category: 'shoulders', equipment: '阻力帶＋椅子',
+    instructions: '坐在椅子上，帶子壓在椅子下或腳下，手把從肩膀高度往頭上推，收住肚子、腰不要往後拱，頭不要往前伸。' + TXT_OVERHEAD }),
+  makeExercise({ id: 'free_bottle_ohp', moveKey: 'bottle_ohp', name: '站姿水瓶肩推', warning: '肩',
+    prescription: '3 組 × 10–12 下', sets: 3, repMin: 10, repMax: 12, restSeconds: 60, muscleGroup: '肩', category: 'shoulders', equipment: '水瓶',
+    instructions: '雙腳與肩同寬站穩，水瓶從肩膀高度往頭上推，肋骨往下收、不要往後仰。和坐姿彈力帶肩推選一個做就好。' + TXT_OVERHEAD }),
+  makeExercise({ id: 'free_bottle_overhead_lateral', moveKey: 'bottle_overhead_lateral', name: '水瓶過頭側平舉', warning: '肩',
+    prescription: '3 組 × 10–12 下', sets: 3, repMin: 10, repMax: 12, restSeconds: 30, muscleGroup: '側肩', category: 'shoulders', equipment: '水瓶',
+    instructions: '手臂從身側往兩側一路舉到頭頂，再慢慢放回。慢慢做、不要甩，肩膀卡卡的就只舉到肩高。' + TXT_OVERHEAD }),
+  makeExercise({ id: 'free_seated_oh_triceps', moveKey: 'seated_oh_triceps', name: '坐姿過頭三頭伸展', warning: '肩',
+    prescription: '3 組 × 12–15 下', sets: 3, repMin: 12, repMax: 15, restSeconds: 45, muscleGroup: '三頭', category: 'arms', equipment: '阻力帶＋椅子（或水瓶）',
+    instructions: '坐在椅子上，雙手在頭後握著彈力帶（另一端壓在椅子下面，才有阻力）或一個水瓶，上臂朝上固定、手肘靠近頭，只把前臂往上伸直再慢慢放回。' + TXT_OVERHEAD })
+];
+
 /* V9.9 自由訓練的硬性排除（只作用在推薦器的候選池；固定課表、動作定義、舊紀錄都不變）
    - 膝部：近期左膝髕骨下方疼痛，暫時排除「膝關節承重屈伸」的蹲類與弓箭步類動作。
      以動作 ID 列出，另外用動作模式標籤（含「蹲」或「弓箭步」）再擋一次，同類的新替代動作也不會漏掉。
      髖主導、膝部不承重的動作（臀橋、蚌殼式、腿後勾、提踵）不受影響。
    - 代償：band_face_pull 的代償風險（身體後仰或晃動、聳肩、手肘過高）經確認，暫時排除；課表裡沒有它的替代動作。 */
+// V10.0：膝部不再永遠排除，改成依「今天的疼痛評分」決定（見 freePainBlocked）；舊的站姿面拉仍因代償風險排除（坐姿面拉是新的動作）
 const FREE_EXCLUDE = {
-  knee: { label: '左膝不適，暫時避免膝部承重屈伸的動作', keys: ['box_squat', 'box_squat_31', 'bulgarian_split', 'sumo_squat', 'reverse_lunge', 'alt_sofa_squat', 'alt_split_squat'], pattern: /蹲|弓箭步/ },
   compensation: { label: '代償風險高（身體後仰或晃動、聳肩、手肘過高），暫時不推薦', keys: ['band_face_pull'] }
 };
-/** 動作被排除的原因（'knee'／'compensation'），沒有排除就回傳 null。依 moveKey 與動作模式標籤判斷，不看顯示名稱。 */
+/** 動作被排除的原因（'compensation'），沒有排除就回傳 null。依 moveKey 判斷，不看顯示名稱。 */
 function freeExcludeReason(v) {
   if (!v) return null;
-  if (FREE_EXCLUDE.knee.keys.includes(v.moveKey) || FREE_EXCLUDE.knee.pattern.test(freePattern(v))) return 'knee';
   if (FREE_EXCLUDE.compensation.keys.includes(v.moveKey)) return 'compensation';
   return null;
 }
+/** V10.0：依今天的疼痛評分（0–10），動作標了 ⚠ 的部位有 4 分以上就不推薦（和固定課表同一套規則） */
+function freePainBlocked(c, ctx) { return ctx && ctx.pain ? painStopReasons(ctx.pain, c.def) : []; }
+function freeUsable(ctx) { return freePool().filter(c => freeEquipOk(c.req, ctx.equip) && !freePainBlocked(c, ctx).length); }
 let FREE_EXCLUDED_CACHE = [];   // 被排除的動作（只用來在提示裡說明原因）
 
 /** 可推薦的動作池：現有四日課表的動作＋課表列出的替代動作（同一個 moveKey 只留一個） */
@@ -2334,6 +2455,7 @@ function freePool() {
   };
   FORMAL_DAYS.forEach(d => d.exercises.forEach(def => add(def)));
   FORMAL_DAYS.forEach(d => d.exercises.forEach(def => (def.alternatives || []).forEach((a, k) => add(a.ref ? EX[a.ref] : variantDef(def, k)))));
+  FREE_ONLY_MOVES.forEach(add);   // V10.0 過頭動作（自由訓練專用）
   return (FREE_POOL_CACHE = out);
 }
 function freeCand(key) { return freePool().find(c => c.key === key) || null; }
@@ -2375,10 +2497,11 @@ function freeContext(opts, now = Date.now()) {
   const sel = new Set((opts.muscles || []).filter(m => VOLUME_MUSCLE_LABEL[m]));
   const prio = new Set((opts.priority || []).filter(m => sel.has(m)));
   const equip = Object.assign({}, opts.equip || {});
+  const pain = Object.assign({ shoulder: 0, back: 0, wrist: 0, knee: 0, numb: 'none' }, opts.pain || {});   // V10.0 今天的疼痛評分
   // 選了、但沒有任何「以它為主」的可用動作的部位（例如肩・前束）：改由大量帶到它的動作（次要權重 ≥ 0.5）推薦
-  const usable = freePool().filter(c => freeEquipOk(c.req, equip));
+  const usable = freeUsable({ equip, pain });
   const secOnly = new Set([...sel].filter(m => !usable.some(c => c.w.p[m]) && usable.some(c => (c.w.s[m] || 0) >= 0.5)));
-  return { now, today, week, lastHit, load72, recov, sel, prio, equip, secOnly };
+  return { now, today, week, lastHit, load72, recov, sel, prio, equip, pain, secOnly };
 }
 
 /** 一個動作在目前狀態下的分數。S＝這次預覽已累積的各部位有效組數，chosen＝已選的動作 */
@@ -2419,7 +2542,7 @@ function freeEvaluate(keys, ctx) {
   keys.forEach(k => {
     const c = freeCand(k); if (!c) return;
     const sc = freeScore(c, ctx, S, chosen);
-    items.push({ key: k, cand: c, sc, minutes: c.minutes, equipOk: freeEquipOk(c.req, ctx.equip), reasons: freeReasons(c, sc, ctx) });
+    items.push({ key: k, cand: c, sc, minutes: c.minutes, equipOk: freeEquipOk(c.req, ctx.equip), painBlock: freePainBlocked(c, ctx), reasons: freeReasons(c, sc, ctx) });
     const sets = c.def.sets || 1;
     Object.entries(c.w.p).forEach(([m, w]) => { S[m] = (S[m] || 0) + w * sets; });
     Object.entries(c.w.s).forEach(([m, w]) => { S[m] = (S[m] || 0) + w * sets; });
@@ -2450,6 +2573,7 @@ function freeReasons(c, sc, ctx) {
   });
   const st = c.meta ? ({ high: '高', medium: '中', low: '低' })[c.meta.stability] : null;
   out.push(`穩定性：${st || '資料庫未標註'}${c.def.warning ? `；⚠ ${c.def.warning}（標 ⚠ 的動作先給復健師看過）` : ''}${c.meta && /^高/.test(c.meta.knee || '') ? `；膝部負荷 ${c.meta.knee}` : ''}`);
+  if (FREE_ONLY_MOVES.some(x => x.moveKey === c.key)) out.push('過頭動作（自由訓練專用）：請先確認復健師同意，只在不痛的範圍內做');   // V10.0
   if (sc.variety < 1) out.push('已經有相似動作，分數調低，避免重複');
   if (sc.balance < 1) out.push(`為了推拉平衡，${c.pp === 'push' ? '推' : '拉'}的動作分數調低`);
   if (!sc.eligible) out.push('你自行加入：主要肌群不在這次選的部位裡');
@@ -2463,10 +2587,16 @@ function recommendFree(opts, now = Date.now()) {
   if (!ctx.sel.size) return { keys: [], notices: ['請先選擇至少一個想練的部位。'], ctx, available: 0 };
   const available = Math.max(0, (opts.minutes || 0) - FREE_OVERHEAD_MIN);
   const pool = freePool();
-  const usable = pool.filter(c => freeEquipOk(c.req, ctx.equip));
+  const usable = freeUsable(ctx);
   ctx.sel.forEach(m => {
     if (usable.some(c => c.w.p[m])) return;
     if (ctx.secOnly.has(m)) { notices.push(`「${VOLUME_MUSCLE_LABEL[m]}」沒有以它為主要肌群的動作，改推薦會大量帶到它的動作（次要權重 0.5）。`); return; }
+    const painHit = pool.filter(c => c.w.p[m] && freeEquipOk(c.req, ctx.equip) && freePainBlocked(c, ctx).length);   // V10.0
+    if (painHit.length) {
+      const why = [...new Set(painHit.flatMap(c => freePainBlocked(c, ctx)))].join('、');
+      notices.push(`「${VOLUME_MUSCLE_LABEL[m]}」為主的動作今天都不推薦（${why}）：${painHit.map(c => c.def.name).join('、')}。等不痛了再練。`);
+      return;
+    }
     const excluded = FREE_EXCLUDED_CACHE.filter(x => x.w.p[m]);   // V9.9
     if (!pool.some(c => c.w.p[m]) && excluded.length) {
       const why = [...new Set(excluded.map(x => FREE_EXCLUDE[x.reason].label))].join('；');
@@ -2509,7 +2639,7 @@ function freeChoices(keys, ctx, excludeIdx = null) {
   const base = keys.filter((k, i) => i !== excludeIdx);
   const ev = freeEvaluate(base, ctx);
   const chosen = ev.items.map(it => it.cand);
-  return freePool().filter(c => !keys.includes(c.key) && freeEquipOk(c.req, ctx.equip))
+  return freeUsable(ctx).filter(c => !keys.includes(c.key))
     .map(c => ({ c, sc: freeScore(c, ctx, ev.S, chosen) }))
     .sort((a, b) => (b.sc.eligible - a.sc.eligible) || (b.sc.score - a.sc.score));
 }
@@ -2636,8 +2766,14 @@ function awardSession(s) {
     if (flags.formal) r.lines.push('同一天只計算一次正式訓練獎勵，好好休息吧。');
     else {
       flags.formal = true;
-      add(REWARD.exercise, `完整完成 ${sm.outcomes.full}＋疼痛安全跳過 ${sm.outcomes.safe}`, complete);
-      add(REWARD.exercisePartial, `部分完成 × ${partial}`, partial);
+      let rc = complete, rp = partial;
+      const cap = REWARD_EX_CAP[s.dayId];
+      if (cap !== undefined && !s.exercises.some(e => EX[e.exerciseId] && EX[e.exerciseId].type === 'hiit')) {
+        rc = Math.min(complete, cap); rp = Math.min(partial, Math.max(0, cap - rc));
+      }
+      add(REWARD.exercise, `完整完成 ${sm.outcomes.full}＋疼痛安全跳過 ${sm.outcomes.safe}`, rc);
+      add(REWARD.exercisePartial, `部分完成 × ${partial}`, rp);
+      if (rc + rp < complete + partial) r.lines.push(`動作獎勵每天最多 ${cap} 個（維持原本的獎勵，多做的動作照樣記錄、算進訓練量）。`);
       if (sm.full) {
         // V9.5.1：HIIT 卡移到結算的選擇性有氧後，完整完成課表時補回原本那一張卡的基礎獎勵，
         // 讓不做有氧也拿到和 V9.4 相同的主要獎勵。只套用在沒有 HIIT 卡的新課表紀錄；
@@ -3259,7 +3395,7 @@ const ui = {
   justCleared: null, animTab: false,
   tab: 'home', inSession: false, workoutSub: 'plan', planDay: null,
   open: {}, info: {}, focus: {}, statsMove: null, statsRange: 'all', volWeek: 0,   // V9.7 volWeek：0＝本週、1＝上週…
-  free: { muscles: [], priority: [], minutes: 45, equip: { band: true, anchor: true, bar: true, chair: true, bottle: true, block: true }, keys: null, notices: [] },   // V9.8 自由訓練（只在畫面上，不存檔）
+  free: { muscles: [], priority: [], minutes: 45, equip: { band: true, anchor: true, bar: true, chair: true, bottle: true, block: true }, pain: { shoulder: 0, back: 0, wrist: 0, knee: 0 }, keys: null, notices: [] },   // V9.8 自由訓練（只在畫面上，不存檔）
   pre: null, pain: null
 };
 
@@ -3375,7 +3511,8 @@ function exerciseInfoHTML(def) {
 function warmupHTML(w) {
   return `<p class="small">${esc(w.text)}</p>
     ${w.videos.map(v => `<div><a href="${esc(v.url)}" target="_blank" rel="noopener">▶ ${esc(v.label)}</a></div>`).join('')}
-    ${w.warning ? `<p class="small" style="margin-top:6px">⚠ ${esc(w.warning)}</p>` : ''}`;
+    ${w.warning ? `<p class="small" style="margin-top:6px">⚠ ${esc(w.warning)}</p>` : ''}
+    ${w.extra ? `<p class="small" style="margin-top:6px">🦵 ${esc(w.extra)}</p>` : ''}`;   // V10.0 單腳站
 }
 /** 收操內容 */
 function cooldownHTML(c) {
@@ -3650,7 +3787,7 @@ function viewPlan() {
 }
 
 /* ---------- V9.8 自由訓練推薦（預覽；不建立紀錄、不給 EXP） ---------- */
-function freeOpts() { const f = ui.free; return { muscles: f.muscles, priority: f.priority, minutes: f.minutes, equip: f.equip }; }
+function freeOpts() { const f = ui.free; return { muscles: f.muscles, priority: f.priority, minutes: f.minutes, equip: f.equip, pain: f.pain }; }
 function viewFree() {
   const f = ui.free;
   const chip = (act, key, on, label, extra = '') => `<button class="v98-chip ${on ? 'on' : ''}" data-act="${act}" data-k="${key}" aria-pressed="${on}"${extra}>${label}</button>`;
@@ -3665,6 +3802,8 @@ function viewFree() {
     <div class="seg">${FREE_TIME_OPTIONS.map(t => `<button class="${f.minutes === t ? 'on' : ''}" data-act="freeTime" data-v="${t}">${t} 分</button>`).join('')}</div>
     <h4 class="v98-h">4. 現在可用的器材（徒手動作一律可做）</h4>
     <div class="v98-chips">${FREE_EQUIPMENT.map(([k, l]) => chip('freeEquip', k, !!f.equip[k], `${f.equip[k] ? '✓ ' : ''}${esc(l)}`)).join('')}</div>
+    <h4 class="v98-h">5. 今天的疼痛（0 不痛～10 最痛；4 分以上的部位，標 ⚠ 的動作不推薦）</h4>
+    <div class="v100-pain">${Object.keys(PAIN_AREAS).map(k => `<label>${esc(PAIN_AREAS[k].label)}<select data-freepain="${k}">${Array.from({ length: 11 }, (_, n) => `<option value="${n}" ${(+f.pain[k] || 0) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`).join('')}</div>
     <button class="wk-btn-wine v98-run" data-act="freeRun"><span>🧭 產生推薦</span></button>`);
   if (f.keys) h += freeResultHTML();
   return h;
@@ -3679,10 +3818,10 @@ function freeResultHTML() {
   if (!ev.items.length) body += `<p class="small">目前清單是空的。${f.muscles.length ? '可以改選部位、器材或時間後重新推薦，或用下方「＋ 加入動作」自己挑。' : ''}</p>`;
   ev.items.forEach((it, i) => {
     const d = it.cand.def, open = !!ui.info['free_' + i];
-    body += `<div class="v98-item ${it.equipOk ? '' : 'v98-bad'}">
+    body += `<div class="v98-item ${it.equipOk && !(it.painBlock && it.painBlock.length) ? '' : 'v98-bad'}">
       <div class="v98-ih"><span class="wk-no">${pad(i + 1)}</span><div class="grow"><b>${esc(d.name)}</b>
         <div class="tiny muted">${esc(d.prescription)}${d.restSeconds !== null ? ` · 休息 ${d.restSeconds} 秒` : ''} · 約 ${fmtNum(it.minutes)} 分 · 器材：${esc(freeEquipText(it.cand.req))}</div>
-        <div class="tiny">分數 ${fmtNum(Math.round(it.sc.score * 100) / 100)}${warnTag(d) ? ' ' + warnTag(d) : ''}${it.equipOk ? '' : ' <span class="tag warn">目前器材做不了</span>'}</div></div></div>
+        <div class="tiny">分數 ${fmtNum(Math.round(it.sc.score * 100) / 100)}${warnTag(d) ? ' ' + warnTag(d) : ''}${it.equipOk ? '' : ' <span class="tag warn">目前器材做不了</span>'}${it.painBlock && it.painBlock.length ? ` <span class="tag warn">今天疼痛：${esc(it.painBlock.join('、'))}</span>` : ''}</div></div></div>
       <div class="v98-acts"><button class="wk-btn wk-wood" data-act="toggleInfo" data-k="free_${i}">${open ? '▲ 收合原因' : '▼ 推薦原因'}</button>
         <button class="wk-btn wk-parchbtn" data-act="freeSwapOpen" data-i="${i}">🔁 替換</button>
         <button class="wk-btn wk-orange" data-act="freeRemove" data-i="${i}">✕ 刪除</button></div>
@@ -3749,11 +3888,14 @@ function viewSession() {
   // 開始前身體狀況
   const p = s.precheck;
   if (p) {
-    const hi = Math.max(p.shoulder, p.back, p.wrist);
-    const stopNames = d.exercises.filter(def => painStopReasons(p, def).length).map(def => def.name);
+    const hi = Math.max(p.shoulder, p.back, p.wrist, p.knee || 0);
+    const stopNames = s.exercises.filter(e => EX[e.exerciseId] && painStopReasons(p, EX[e.exerciseId]).length).map(e => {
+      const b = EX[e.exerciseId], v = variantDef(b, e.altIndex);
+      return v.isAlt && !painStopReasons(p, v).length ? `${b.name} → ${v.name}` : e.status === 'skipped' && e.skipReason === 'pain' ? `${b.name}（疼痛安全跳過）` : `${b.name}（請停止）`;
+    });
     const cls = stopNames.length || hi >= 4 || p.numb === 'worse' ? 'stop' : hi > 0 ? 'mid' : 'ok';
-    h += `<div class="alert ${cls}">開始前：肩 ${p.shoulder} · 下背 ${p.back} · 手腕 ${p.wrist}／手麻：${p.numb === 'worse' ? '比平常明顯' : p.numb === 'same' ? '和平常一樣' : '沒有'}
-      ${stopNames.length ? `<br>⚠ 請停止的動作（已在卡片上標紅）：${stopNames.map(esc).join('、')}。其他動作可以照常做。` : cls === 'stop' ? '<br>⚠ 訓練中只要引起疼痛，就用「回報疼痛」停下。' : ''}</div>`;
+    h += `<div class="alert ${cls}">開始前：肩 ${p.shoulder} · 下背 ${p.back} · 手腕 ${p.wrist}${p.knee !== undefined ? ` · 膝 ${p.knee}` : ''}／手麻：${p.numb === 'worse' ? '比平常明顯' : p.numb === 'same' ? '和平常一樣' : '沒有'}
+      ${stopNames.length ? `<br>⚠ 已依評分處理：${stopNames.map(esc).join('、')}。其他動作可以照常做。` : cls === 'stop' ? '<br>⚠ 訓練中只要引起疼痛，就用「回報疼痛」停下。' : ''}</div>`;
   }
   if (s.worseNote) h += `<div class="alert mid">📋 上次隔天檢查「變更糟」：依課表守則，這次少做一組。可以在動作卡片按「－ 這次少做一組」，只影響這次紀錄，課表的預設組數不變；做完調整後的組數就算完整完成。<br><span class="small">減量不代表可以帶痛訓練：疼痛 4 分以上或手麻變明顯，一樣請改做替代動作或跳過。</span></div>`;
 
@@ -3823,7 +3965,9 @@ function sessionCardHTML(s, e, idx, isCurrent) {
 
   // 開始前回報的部位疼痛 → 這個動作建議停止
   const stopR = painStopReasons(s.precheck, base);
-  if (stopR.length && oc !== 'safe' && oc !== 'full') {
+  if (stopR.length && def.isAlt && !painStopReasons(s.precheck, def).length && oc !== 'safe') {   // V10.0 已換成安全的替代動作
+    h += `<div class="alert mid">開始前回報：${stopR.map(esc).join('、')}。${e.autoPain === 'swap' ? '已自動' : '已'}換成替代動作「${esc(def.name)}」；疼痛消失前不要換回原動作。</div>`;
+  } else if (stopR.length && oc !== 'safe' && oc !== 'full') {
     h += `<div class="alert stop">⚠ 開始前回報：${stopR.map(esc).join('、')}。請停止這個動作，${base.alternative ? '改做原始課表的替代動作或跳過。' : '原始課表沒有替代動作，請跳過。'}不要為了 EXP 或成就忍痛。
       ${base.alternative ? `<div class="small" style="margin-top:4px">替代：${esc(base.alternative)}</div>` : ''}
       <div class="wk-acts">${base.alternatives.length && !def.isAlt ? `<button class="wk-btn wk-forest" data-act="painSwap" data-i="${idx}">${wkIcon('swap')}換成替代動作</button>` : ''}
@@ -3966,7 +4110,7 @@ function sessionDetailHTML(s) {
     <p class="small mt">訓練量：${sm.volume ? fmtNum(sm.volume) + ' kg' : '—'}</p>
     <p class="tiny muted">訓練量只計算有填重量的組數（${sm.weightedSets} 組）；阻力帶與徒手組數不換算。</p>`;
   if (s.gear) h += `<p class="small">當次器材設定：阻力帶 ${esc(s.gear.bandLb)} lb／水瓶 ${esc(s.gear.bottleKg)} kg</p>`;
-  if (s.precheck) h += `<p class="small">開始前：肩 ${s.precheck.shoulder}／下背 ${s.precheck.back}／手腕 ${s.precheck.wrist}；手麻：${{ none: '沒有', same: '和平常一樣', worse: '比平常明顯' }[s.precheck.numb]}</p>`;
+  if (s.precheck) h += `<p class="small">開始前：肩 ${s.precheck.shoulder}／下背 ${s.precheck.back}／手腕 ${s.precheck.wrist}${s.precheck.knee !== undefined ? `／膝 ${s.precheck.knee}` : ''}；手麻：${{ none: '沒有', same: '和平常一樣', worse: '比平常明顯' }[s.precheck.numb]}</p>`;
   if (s.cardio) h += `<p class="small">有氧：${s.cardio.done ? `${esc(s.cardio.minutes)} 分鐘（+${esc(s.cardio.exp)} EXP）` : '這次沒有記錄'}</p>`;   // V9.5；舊紀錄沒有這個欄位就不顯示
   if (s.nextDay) h += `<p class="small">隔天檢查：${s.nextDay.result === 'ok' ? '✓ 回到原本狀態' : '✗ 變更糟（下次少一組）'}</p>`;
   return h + sessionTableHTML(s);
@@ -4305,7 +4449,7 @@ function nextAchPopup() {
 
 /* ---------- 疼痛部位與相關動作 ----------
    依原始課表的 ⚠ 標記對應部位：⚠ 肩 → 肩膀、⚠ 腰 → 下背、⚠ 手腕 → 手腕與手麻。 */
-const PAIN_AREAS = { shoulder: { label: '肩膀', match: '肩' }, back: { label: '下背', match: '腰' }, wrist: { label: '手腕', match: '手腕' } };
+const PAIN_AREAS = { shoulder: { label: '肩膀', match: '肩' }, back: { label: '下背', match: '腰' }, wrist: { label: '手腕', match: '手腕' }, knee: { label: '膝蓋', match: '膝' } };   // V10.0 加膝蓋
 function exerciseAreas(def) { const w = def.warning || ''; return Object.keys(PAIN_AREAS).filter(k => w.includes(PAIN_AREAS[k].match)); }
 /** 依開始前的狀況，回傳這個動作需要停止的原因（空陣列＝不受影響） */
 function painStopReasons(pre, def) {
@@ -4321,6 +4465,39 @@ function painWatchReasons(pre, def) {
   return exerciseAreas(def).filter(k => num(pre[k]) > 0 && num(pre[k]) < 4).map(k => `${PAIN_AREAS[k].label} ${pre[k]} 分`);
 }
 
+/* V10.0 疼痛自動替換：開始前某部位 4 分以上 → 標了該部位 ⚠ 的動作自動換成安全的替代動作；沒有就疼痛安全跳過 */
+function painFlaggedAreas(pre, def) {
+  if (!pre) return [];
+  const areas = exerciseAreas(def);
+  const out = areas.filter(k => num(pre[k]) >= 4);
+  if (pre.numb === 'worse' && areas.includes('wrist') && !out.includes('wrist')) out.push('wrist');
+  return out;
+}
+/** 選一個安全的替代動作（優先：標明這個部位痛時可以做的；其次：本身沒有任何需要停止的部位）；沒有就回傳 null */
+function pickPainAlt(pre, def) {
+  const alts = def.alternatives || [];
+  const flagged = painFlaggedAreas(pre, def);
+  if (!flagged.length) return null;
+  const ok = k => !alts[k].light && painStopReasons(pre, variantDef(def, k)).length === 0;
+  const idx = alts.map((a, k) => k).filter(ok);
+  const pref = idx.filter(k => (alts[k].painSafe || []).some(a => flagged.includes(a)));
+  return pref.length ? pref[0] : (idx.length ? idx[0] : null);
+}
+/** 開始訓練時套用：回傳處理清單 [{idx, name, to, reasons}]（to＝替代動作名稱；null＝疼痛安全跳過） */
+function applyPainAuto(s) {
+  const out = [];
+  s.exercises.forEach((e, i) => {
+    const def = EX[e.exerciseId]; if (!def || e.status !== 'pending') return;
+    const reasons = painStopReasons(s.precheck, def);
+    if (!reasons.length) return;
+    const k = pickPainAlt(s.precheck, def);
+    e.painReports.push({ score: null, numb: false, at: Date.now(), source: 'precheck' });
+    if (k !== null) { e.altIndex = k; e.autoPain = 'swap'; out.push({ idx: i, name: def.name, to: def.alternatives[k].name, reasons }); }
+    else { e.status = 'skipped'; e.skipReason = 'pain'; e.autoPain = 'skip'; out.push({ idx: i, name: def.name, to: null, reasons }); }
+  });
+  return out;
+}
+
 /* ---------- 開始前身體狀況確認 ---------- */
 function precheckHTML() {
   const p = ui.pre, d = DAY[p.dayId];
@@ -4333,7 +4510,7 @@ function precheckHTML() {
     ${check ? `<div class="alert mid">上次訓練（${fmtDate(check.date)}）的隔天檢查還沒做：肩膀、下背在 24 小時內回到原本狀態了嗎？
       <div class="btn-row mt"><button class="btn sm green" data-act="nextDayCheck" data-id="${check.id}" data-r="ok" data-from="pre">✓ 回到原本</button><button class="btn sm orange" data-act="nextDayCheck" data-id="${check.id}" data-r="worse" data-from="pre">✗ 變更糟</button></div></div>` : ''}
     ${!check && worse ? '<div class="alert mid">上次隔天檢查「變更糟」：依課表守則，這次少做一組。開始後可以在動作卡片上選擇要少做的動作（只影響這次紀錄）。</div>' : ''}
-    ${slider('shoulder', '肩膀疼痛')}${slider('back', '下背疼痛')}${slider('wrist', '手腕疼痛')}
+    ${slider('shoulder', '肩膀疼痛')}${slider('back', '下背疼痛')}${slider('wrist', '手腕疼痛')}${slider('knee', '膝蓋疼痛')}
     <label class="f mt">手麻（大拇指、食指）<select data-pre="numb">
       <option value="none" ${p.numb === 'none' ? 'selected' : ''}>沒有</option>
       <option value="same" ${p.numb === 'same' ? 'selected' : ''}>和平常一樣</option>
@@ -4348,10 +4525,10 @@ function precheckAlertHTML() {
   const watchList = d.exercises.map(def => ({ def, r: painWatchReasons(p, def) })).filter(x => x.r.length && !painStopReasons(p, def).length);
   let h = '';
   if (stopList.length) {
-    h += `<div class="alert stop">⚠ 以下動作請停止，改做原始課表的替代動作；沒有替代動作就跳過：
-      <ul class="rules">${stopList.map(x => `<li>${esc(x.def.name)}（${x.r.map(esc).join('、')}）${x.def.alternative ? `<br><span class="small">替代：${esc(x.def.alternative)}</span>` : '<br><span class="small">沒有替代動作 → 跳過</span>'}</li>`).join('')}</ul>
-      不受影響的動作可以照常做。今天也可以選擇休息，不會影響任何紀錄。</div>`;
-  } else if (Math.max(p.shoulder, p.back, p.wrist) >= 4 || p.numb === 'worse') {
+    h += `<div class="alert stop">⚠ 按下「開始訓練」後，以下動作會自動處理：
+      <ul class="rules">${stopList.map(x => { const k = pickPainAlt(p, x.def); return `<li>${esc(x.def.name)}（${x.r.map(esc).join('、')}）<br><span class="small">${k !== null ? `→ 自動換成：${esc(x.def.alternatives[k].name)}` : '→ 沒有安全的替代動作，自動「疼痛安全跳過」（照樣有 EXP）'}</span></li>`; }).join('')}</ul>
+      不受影響的動作照常做。今天也可以選擇休息，不會影響任何紀錄。</div>`;
+  } else if (Math.max(p.shoulder, p.back, p.wrist, p.knee || 0) >= 4 || p.numb === 'worse') {
     h += `<div class="alert mid">有 4 分以上的疼痛或手麻變明顯，但今天的動作沒有對應部位的 ⚠ 標記。訓練中只要引起疼痛，就用「回報疼痛」停下。</div>`;
   }
   if (watchList.length) h += `<div class="alert mid">3 分以下可以繼續，以下動作請特別留意：${watchList.map(x => esc(x.def.name)).join('、')}。升到 4 分以上或手麻變明顯就停下。</div>`;
@@ -4816,13 +4993,15 @@ const ACTIONS = {
       if (goResume) ACTIONS.resumeSession();
       return;
     }
-    ui.pre = { dayId, shoulder: 0, back: 0, wrist: 0, numb: 'none' };
+    ui.pre = { dayId, shoulder: 0, back: 0, wrist: 0, knee: 0, numb: 'none' };
     openModal('身體狀況確認', precheckHTML());
   },
   confirmStart() {
     const p = ui.pre;
-    training.active = createSession(p.dayId, { shoulder: p.shoulder, back: p.back, wrist: p.wrist, numb: p.numb });
+    training.active = createSession(p.dayId, { shoulder: p.shoulder, back: p.back, wrist: p.wrist, knee: p.knee || 0, numb: p.numb });
+    const auto = applyPainAuto(training.active);   // V10.0 疼痛自動替換
     saveTraining(); closeModal();
+    if (auto.length) toast(`已依開始前評分自動處理 ${auto.length} 個動作（換成替代動作或疼痛安全跳過）`);
     ui.tab = 'workout'; ui.inSession = true; ui.open = {}; ui.focus = {}; ui.info = {};
     requestWakeLock(); render(); window.scrollTo(0, 0);
   },
@@ -4969,9 +5148,11 @@ const ACTIONS = {
   },
   painSwap(el) {
     const i = +el.dataset.i, e = training.active.exercises[i], def = EX[e.exerciseId];
+    const k = pickPainAlt(training.active.precheck, def);   // V10.0：只換成安全的替代動作
     e.painReports.push({ score: null, numb: false, at: Date.now(), source: 'precheck' });
-    e.altIndex = 0; ui.open[i] = true; saveTraining(); render();
-    toast(`已換成「${def.alternatives[0].name}」`);
+    if (k === null) { e.status = 'skipped'; e.skipReason = 'pain'; ui.open[i] = false; saveTraining(); render(); toast('沒有安全的替代動作，已疼痛安全跳過（照樣有 EXP）'); return; }
+    e.altIndex = k; ui.open[i] = true; saveTraining(); render();
+    toast(`已換成「${def.alternatives[k].name}」`);
   },
   painSkip(el) {
     const i = +el.dataset.i, e = training.active.exercises[i];
@@ -5235,6 +5416,7 @@ document.addEventListener('change', ev => {
   else if (t.dataset.pre && ui.pre) { ui.pre[t.dataset.pre] = t.dataset.pre === 'numb' ? t.value : +t.value; document.getElementById('preAlert').innerHTML = precheckAlertHTML(); }
   else if (t.dataset.painfield && ui.pain) { ui.pain[t.dataset.painfield] = t.type === 'checkbox' ? t.checked : +t.value; document.getElementById('painAlert').innerHTML = painAlertHTML(); }
   else if (t.dataset.cardio) cardioInput(t);
+  else if (t.dataset.freepain && ui.free && PAIN_AREAS[t.dataset.freepain]) { ui.free.pain[t.dataset.freepain] = +t.value || 0; ui.free.keys = null; ui.free.notices = []; render(); }   // V10.0
 });
 document.getElementById('importFile').addEventListener('change', ev => {
   const f = ev.target.files[0]; if (f) importJSONFile(f); ev.target.value = '';
