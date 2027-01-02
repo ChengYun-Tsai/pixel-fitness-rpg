@@ -1207,6 +1207,8 @@ body.on-achievements{background:#271b15 repeating-linear-gradient(90deg,#2d2018 
 .v100-pain{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.v100-pain label{display:grid;gap:2px;font-size:13px;font-weight:800}.v100-pain select{min-height:40px;font-size:16px}
 .v98-back{margin:0 0 8px}.v98-h{margin:12px 0 6px;font-size:14px}.v98-chips{display:flex;flex-wrap:wrap;gap:6px}.v98-chip{min-height:40px;padding:6px 10px;border:2px solid var(--w-out,#6b4423);border-radius:8px;background:linear-gradient(#fff4d8,#ecd4a0);color:var(--w-ink,#3d2814);font-weight:800;font-size:14px;cursor:pointer}.v98-chip.on{background:linear-gradient(var(--w-wine-hi,#a04050),var(--w-wine,#7a2a3a));color:var(--w-cream,#fff3dc)}.v98-run{margin-top:14px;width:100%}.v98-item{border:2px solid var(--w-line,#c5a16a);border-radius:8px;padding:8px;margin:8px 0;background:#fff6df}.v98-item.v98-bad{border-color:#b0503a;background:#f8e0d0}.v98-ih{display:flex;gap:8px;align-items:flex-start}.v98-ih .wk-no{position:static;flex-shrink:0}.v98-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.v98-acts .wk-btn{flex:1;min-width:88px}.v98-choices{display:grid;gap:6px}.v98-choice{display:grid;gap:2px;text-align:left;padding:8px 10px;min-height:44px;border:2px solid #a77a43;border-radius:8px;background:linear-gradient(#f8e6bf,#dbb77e);color:#4c2f19;cursor:pointer}
 /* V10.0.1 打字時藏起底部選單與休息倒數欄（iPhone 鍵盤） */
+/* V10.0.2 頁面到頂／到底時不再彈性拉出空白 */
+html,body{overscroll-behavior-y:none}
 body.kb-open .tabbar,body.kb-open #timerBar{display:none !important}
 /* V9.7 每週有效訓練量 */
 .v97-vol .v97-vt{table-layout:fixed}.v97-vol .v97-vt th:first-child{width:30%}.v97-vol .v97-vt td{overflow-wrap:anywhere}.v97-vol .v97-zero td{opacity:.55}.v97-vol .v97-total td{font-weight:900;border-top-width:2px}
@@ -1241,7 +1243,7 @@ body.kb-open .tabbar,body.kb-open #timerBar{display:none !important}
 <script>
 'use strict';
 /* =====================================================================
-   Pixel Fitness RPG（V10.0.1：iPhone 鍵盤修正、側平舉替代選項；V10.0：課表調整、膝蓋評分與疼痛自動替換、自由訓練過頭動作；V9.9：自由訓練推薦的膝部／代償排除；V9.8：自由訓練推薦，見 5c；V9.7：每週有效訓練量，見 5b）
+   Pixel Fitness RPG（V10.0.2：長按欄位畫面下拉修正；V10.0.1：iPhone 鍵盤修正、側平舉替代選項；V10.0：課表調整、膝蓋評分與疼痛自動替換、自由訓練過頭動作；V9.9：自由訓練推薦的膝部／代償排除；V9.8：自由訓練推薦，見 5c；V9.7：每週有效訓練量，見 5b）
    ---------------------------------------------------------------------
    程式結構：
    1. 課表資料（唯一正式訓練資料來源：新版《居家健身課表.txt》）
@@ -5413,37 +5415,59 @@ function cardioInput(t) {
   }
   const er = document.getElementById('cdErr'); if (er) er.classList.add('hidden');
 }
-/* V10.0.1 iPhone 鍵盤：
+/* V10.0.1／V10.0.2 iPhone 鍵盤：
    - 打字（或開選單）時暫時藏起底部選單與休息倒數欄（body.kb-open），避免它們被推到鍵盤上方擋住欄位；倒數與音效照常進行
-   - 不再自己平滑捲動（原本會和 iOS 彈鍵盤的捲動搶在同一時間，把畫面多拉一段）；
-     改成鍵盤彈好後，只在「完成本組」被鍵盤擋住時往上捲剛好需要的距離
-   - 鍵盤收起時重新對齊畫面位置，清掉殘留的錯位 */
+   - V10.0.2：不再在每次可視區域變化時捲動。長按欄位時（放大鏡、選字、拷貝選單）iOS 會一直發出可視區域變化，
+     V10.0.1 每次都跟著捲一點，又和 iOS 自己的捲動互相追，畫面就一直往下拉。
+     改成每次點進欄位最多只調整一次：鍵盤彈好、手指已經離開螢幕時，才在「完成本組」被擋住時往上捲，
+     而且不會捲過頁面底部
+   - 鍵盤收起時把畫面拉回頁面範圍內，清掉殘留的錯位 */
 function kbField(el) {
   if (!el || !el.tagName) return false;
   if (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return true;
   return el.tagName === 'INPUT' && !/^(checkbox|radio|range|button|submit|reset|file|color|hidden)$/i.test(el.type || 'text');
 }
-function kbKeepVisible() {
-  const a = document.activeElement, vv = window.visualViewport;
-  const box = a && a.closest && a.closest('.set-edit');
-  if (!box || !vv) return;
-  const r = box.getBoundingClientRect(), top = vv.offsetTop + 8, bottom = vv.offsetTop + vv.height - 8;
-  if (r.bottom > bottom) window.scrollBy(0, Math.min(r.bottom - bottom, r.top - top));   // 只捲需要的距離，不超過讓這一組的頂端離開畫面
+const kb = { touching: false, timer: null };
+function kbMaxScroll() { const d = document.scrollingElement || document.documentElement; return Math.max(0, d.scrollHeight - window.innerHeight); }
+function kbClampScroll() {   // 畫面被拉到頁面底部以外時拉回來
+  const max = kbMaxScroll();
+  if (window.scrollY > max) window.scrollTo(window.scrollX, max);
+  else if (window.scrollY < 0) window.scrollTo(window.scrollX, 0);
 }
+function kbKeepVisibleOnce() {
+  const a = document.activeElement, vv = window.visualViewport;
+  if (!kbField(a) || kb.touching) return;               // 手指還按著（長按選字中）就不動
+  const box = a.closest && a.closest('.set-edit');
+  if (!box) return;
+  const viewTop = vv ? vv.offsetTop : 0, viewH = vv ? vv.height : window.innerHeight;
+  const r = box.getBoundingClientRect(), top = viewTop + 8, bottom = viewTop + viewH - 8;
+  if (r.bottom <= bottom) return;
+  const dy = Math.min(r.bottom - bottom, r.top - top, kbMaxScroll() - window.scrollY);   // 不讓這一組頂端離開畫面、不捲過頁面底部
+  if (dy > 0) window.scrollBy(0, dy);
+}
+document.addEventListener('touchstart', () => { kb.touching = true; }, { passive: true, capture: true });
+document.addEventListener('touchend', () => { kb.touching = false; }, { passive: true, capture: true });
+document.addEventListener('touchcancel', () => { kb.touching = false; }, { passive: true, capture: true });
 document.addEventListener('focusin', ev => {
   if (!kbField(ev.target)) return;
   document.body.classList.add('kb-open');
-  if (!window.visualViewport) setTimeout(kbKeepVisible, 350);
+  clearTimeout(kb.timer);
+  kb.timer = setTimeout(kbKeepVisibleOnce, 450);       // 鍵盤彈出動畫結束後檢查一次，之後不再自動捲
 });
 document.addEventListener('focusout', ev => {
   if (!kbField(ev.target)) return;
+  clearTimeout(kb.timer);
   setTimeout(() => {
     if (kbField(document.activeElement)) return;   // 直接跳到下一個欄位：鍵盤還開著
     document.body.classList.remove('kb-open');
+    kbClampScroll();
     window.scrollTo(window.scrollX, window.scrollY);   // 讓 iOS 重新對齊固定在底部的欄位
   }, 120);
 });
-if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { if (document.body.classList.contains('kb-open')) kbKeepVisible(); });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', () => {
+  // 只用來在鍵盤收起後做一次校正，不在打字中捲動
+  if (!document.body.classList.contains('kb-open')) kbClampScroll();
+});
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.dataset.change === 'statsMove') { ui.statsMove = t.value; render(); }
