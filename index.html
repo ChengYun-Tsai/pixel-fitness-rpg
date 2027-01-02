@@ -1206,6 +1206,8 @@ body.on-achievements{background:#271b15 repeating-linear-gradient(90deg,#2d2018 
 /* V9.8 自由訓練推薦 */
 .v100-pain{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.v100-pain label{display:grid;gap:2px;font-size:13px;font-weight:800}.v100-pain select{min-height:40px;font-size:16px}
 .v98-back{margin:0 0 8px}.v98-h{margin:12px 0 6px;font-size:14px}.v98-chips{display:flex;flex-wrap:wrap;gap:6px}.v98-chip{min-height:40px;padding:6px 10px;border:2px solid var(--w-out,#6b4423);border-radius:8px;background:linear-gradient(#fff4d8,#ecd4a0);color:var(--w-ink,#3d2814);font-weight:800;font-size:14px;cursor:pointer}.v98-chip.on{background:linear-gradient(var(--w-wine-hi,#a04050),var(--w-wine,#7a2a3a));color:var(--w-cream,#fff3dc)}.v98-run{margin-top:14px;width:100%}.v98-item{border:2px solid var(--w-line,#c5a16a);border-radius:8px;padding:8px;margin:8px 0;background:#fff6df}.v98-item.v98-bad{border-color:#b0503a;background:#f8e0d0}.v98-ih{display:flex;gap:8px;align-items:flex-start}.v98-ih .wk-no{position:static;flex-shrink:0}.v98-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.v98-acts .wk-btn{flex:1;min-width:88px}.v98-choices{display:grid;gap:6px}.v98-choice{display:grid;gap:2px;text-align:left;padding:8px 10px;min-height:44px;border:2px solid #a77a43;border-radius:8px;background:linear-gradient(#f8e6bf,#dbb77e);color:#4c2f19;cursor:pointer}
+/* V10.0.1 打字時藏起底部選單與休息倒數欄（iPhone 鍵盤） */
+body.kb-open .tabbar,body.kb-open #timerBar{display:none !important}
 /* V9.7 每週有效訓練量 */
 .v97-vol .v97-vt{table-layout:fixed}.v97-vol .v97-vt th:first-child{width:30%}.v97-vol .v97-vt td{overflow-wrap:anywhere}.v97-vol .v97-zero td{opacity:.55}.v97-vol .v97-total td{font-weight:900;border-top-width:2px}
 </style>
@@ -1239,7 +1241,7 @@ body.on-achievements{background:#271b15 repeating-linear-gradient(90deg,#2d2018 
 <script>
 'use strict';
 /* =====================================================================
-   Pixel Fitness RPG（V10.0：課表調整、膝蓋評分與疼痛自動替換、自由訓練過頭動作；V9.9：自由訓練推薦的膝部／代償排除；V9.8：自由訓練推薦，見 5c；V9.7：每週有效訓練量，見 5b）
+   Pixel Fitness RPG（V10.0.1：iPhone 鍵盤修正、側平舉替代選項；V10.0：課表調整、膝蓋評分與疼痛自動替換、自由訓練過頭動作；V9.9：自由訓練推薦的膝部／代償排除；V9.8：自由訓練推薦，見 5c；V9.7：每週有效訓練量，見 5b）
    ---------------------------------------------------------------------
    程式結構：
    1. 課表資料（唯一正式訓練資料來源：新版《居家健身課表.txt》）
@@ -1563,6 +1565,8 @@ const ALT_CHAIR_KICKBACK = { name: '扶椅站姿後踢腿', moveKey: 'band_chair
   note: '雙手扶椅背、身體微前傾，環狀彈力帶套在兩腳腳踝。支撐腳膝蓋微彎，另一腳伸直往後踢，用臀部出力，踢到腰不會拱起來的高度就停，慢慢收回。膝蓋不承重，膝蓋痛時的替代動作。' };
 const ALT_CLAMSHELL_KNEE = { name: '阻力帶蚌殼式', moveKey: 'alt_clamshell', presc: '12–15 下（每邊）', repMin: 12, repMax: 15, perSide: true, category: 'legs', warning: '', painSafe: ['knee'],
   note: '側躺、膝蓋彎曲併攏，帶子套在膝蓋上方，腳跟併攏，上面的膝蓋往上打開再慢慢合上，骨盆不要往後倒。膝蓋痛時的替代動作。' };
+const ALT_BAND_SINGLE_LATERAL = { name: '阻力帶單手側平舉', moveKey: 'band_single_lateral', presc: '12–15 下（每邊）', repMin: 12, repMax: 15, perSide: true, category: 'shoulders',
+  note: '站姿，帶子一端踩在左腳下，右手握住另一端，讓帶子從身體前面斜拉過去（做左手時反過來）。另一手可以扶牆或椅背站穩。手肘微彎、手腕打直、握輕一點，手往斜前方約 30 度抬，抬到和肩膀同高就停，上去 2 秒、下來 2 秒。不聳肩、身體不側傾、不甩。一開始抬就有阻力，比水瓶更像健身房的繩索側平舉。會痛就停。' };   // V10.0.1
 const ALT_RDL_KNEE = { name: '彈力帶羅馬尼亞硬舉', moveKey: 'band_rdl', ref: 'd4_08', presc: '10–12 下', repMin: 10, repMax: 12, painSafe: ['knee'] };
 const ALT_TABLE = {
   d1_01: { text: '跪姿伏地挺身（握拳）（8–12 下）、上斜伏地挺身（握拳）（8–12 下）', options: [
@@ -1576,7 +1580,9 @@ const ALT_TABLE = {
     { name: '跪姿伏地挺身（握拳）', moveKey: 'alt_knee_pushup', presc: '8–12 下', repMin: 8, repMax: 12, category: 'chest' }] },
   d1_04: { text: '阻力帶站姿划船（12–15 下）', options: [
     { name: '阻力帶站姿划船', moveKey: 'alt_standing_row', presc: '12–15 下', repMin: 12, repMax: 15, category: 'back' }] },
-  d1_05: { text: '阻力帶肩外旋（12–15 下）', options: [ALT_SHOULDER_ER] },
+  d1_05: { text: '阻力帶肩外旋（12–15 下）、彎臂側平舉（12–15 下）、阻力帶單手側平舉（12–15 下，每邊）', options: [ALT_SHOULDER_ER,
+    { name: '彎臂側平舉（模擬肩部飛鳥機）', moveKey: 'band_bent_lateral', ref: 'd3_11', presc: '12–15 下', repMin: 12, repMax: 15 },   // V10.0.1
+    ALT_BAND_SINGLE_LATERAL] },   // V10.0.1（新選項都往後追加，舊紀錄的編號不變）
   d1_11: { text: '阻力帶單邊擠胸（12–15 下，每邊）、跪姿伏地挺身（握拳）（8–12 下）', options: [
     { name: '阻力帶單邊擠胸', moveKey: 'band_chest_squeeze', ref: 'd1_03', presc: '12–15 下（每邊）', repMin: 12, repMax: 15, perSide: true },
     { name: '跪姿伏地挺身（握拳）', moveKey: 'alt_knee_pushup', presc: '8–12 下', repMin: 8, repMax: 12, category: 'chest' }] },
@@ -1609,9 +1615,9 @@ const ALT_TABLE = {
   d3_10: { text: '阻力帶跪姿下拉（12–15 下）、阻力帶直臂下壓（12–15 下）', options: [
     { name: '阻力帶跪姿下拉', moveKey: 'band_lat_pulldown', ref: 'd3_02', presc: '12–15 下', repMin: 12, repMax: 15 },
     { name: '阻力帶直臂下壓', moveKey: 'alt_straight_arm_pulldown', presc: '12–15 下', repMin: 12, repMax: 15, category: 'back' }] },
-  d3_11: { text: '側平舉（水瓶或阻力帶）（12–15 下）、阻力帶肩外旋（12–15 下）', options: [
+  d3_11: { text: '側平舉（水瓶或阻力帶）（12–15 下）、阻力帶肩外旋（12–15 下）、阻力帶單手側平舉（12–15 下，每邊）', options: [
     { name: '側平舉（水瓶或阻力帶）', moveKey: 'lateral_raise', ref: 'd1_05', presc: '12–15 下', repMin: 12, repMax: 15 },
-    ALT_SHOULDER_ER] },
+    ALT_SHOULDER_ER, ALT_BAND_SINGLE_LATERAL] },   // V10.0.1 追加單手側平舉
   d3_12: { text: '阻力帶三頭下壓（12–15 下）', options: [
     { name: '阻力帶三頭下壓', moveKey: 'band_triceps', ref: 'd1_07', presc: '12–15 下', repMin: 12, repMax: 15 }] },
   d3_06: { text: '阻力帶肩外旋（12–15 下）', options: [ALT_SHOULDER_ER] },
@@ -1714,6 +1720,7 @@ const MOVEMENT_META = {
   band_door_chest_fly:{primary:['胸大肌'],secondary:['前三角肌'],pattern:'水平內收',stability:'medium',compensation:'肩膀前捲、手臂後開過深、軀幹前傾借力',shoulder:'只開到手臂與身體同一平面',knee:'低至中（分腿站）',equipment:['阻力帶','門錨']},
   band_seated_face_pull:{primary:['後三角肌','中斜方肌','菱形肌'],secondary:['旋轉肌群'],pattern:'水平拉／肩外旋',stability:'high',compensation:'聳肩、手肘過高',shoulder:'坐姿避免後仰晃動；手肘不高過肩',knee:'低',equipment:['阻力帶','門錨','椅子']},
   band_seated_pulldown:{primary:['背闊肌'],secondary:['大圓肌','肱二頭肌','菱形肌'],pattern:'垂直拉',stability:'high',compensation:'後仰過多、聳肩、拉到頸後',shoulder:'拉到前方（下巴到上胸），不做頸後下拉',knee:'低',equipment:['阻力帶','單槓／高位門錨','椅子']},
+  band_single_lateral:{primary:['三角肌中束'],secondary:['棘上肌'],pattern:'肩外展',stability:'medium',compensation:'聳肩、軀幹側傾、甩動',shoulder:'只抬到肩高',knee:'低',equipment:['阻力帶']},
   band_bent_lateral:{primary:['三角肌中束'],secondary:['棘上肌'],pattern:'肩外展',stability:'high',compensation:'聳肩、手高過手肘、甩動',shoulder:'只抬到肩高',knee:'低',equipment:['阻力帶','椅子']},
   band_triceps_kickback:{primary:['肱三頭肌'],secondary:['肘肌'],pattern:'肘伸',stability:'high',compensation:'上臂擺動、下背拱起',shoulder:'上臂固定貼身',knee:'低',equipment:['阻力帶','椅子']},
   band_rdl:{primary:['臀大肌','腘繩肌'],secondary:['豎脊肌','內收大肌'],pattern:'髖鉸鏈',stability:'medium',compensation:'彎腰駝背、膝蓋過度彎曲變深蹲、站起時往後仰',shoulder:'低',knee:'低',equipment:['阻力帶']},
@@ -2235,6 +2242,7 @@ const VOLUME_WEIGHTS = {
   band_seated_face_pull: { p: { delt_rear: 1 },    s: { back: 0.5 } },
   band_seated_pulldown:  { p: { back: 1 },         s: { biceps: 0.5, delt_rear: 0.25 } },
   band_bent_lateral:     { p: { delt_side: 1 },    s: {} },
+  band_single_lateral:   { p: { delt_side: 1 },    s: {} },   // V10.0.1
   band_triceps_kickback: { p: { triceps: 1 },      s: {} },
   band_rdl:              { p: { hamstrings: 1, glutes: 0.75 }, s: { back: 0.25, core: 0.25 } },
   slider_reverse_lunge:  { p: { quads: 1, glutes: 1 },         s: { hamstrings: 0.25 } },
@@ -2355,7 +2363,7 @@ const FREE_EQUIP_REQ = {
   alt_knee_side_plank: [], alt_dead_bug_easy: [],
   // V10.0
   band_door_chest_fly: ['band', 'anchor'], band_seated_face_pull: ['band', 'anchor', 'chair'],
-  band_seated_pulldown: [['band', 'bar', 'chair'], ['band', 'anchor', 'chair']], band_bent_lateral: ['band', 'chair'],
+  band_seated_pulldown: [['band', 'bar', 'chair'], ['band', 'anchor', 'chair']], band_bent_lateral: ['band', 'chair'], band_single_lateral: ['band'],
   band_triceps_kickback: ['band', 'chair'], band_rdl: ['band'], slider_reverse_lunge: [], band_chair_kickback: ['band', 'chair'],
   band_seated_ohp: ['band', 'chair'], bottle_ohp: ['bottle'], bottle_overhead_lateral: ['bottle'], seated_oh_triceps: [['band', 'chair'], ['bottle', 'chair']]
 };
@@ -2365,7 +2373,8 @@ const FREE_ALT_PATTERN = {
   alt_chest_squeeze_short: '水平推／水平內收', alt_standing_row: '水平拉', alt_straight_arm_pulldown: '垂直拉',
   alt_ext_rotation: '肩外旋', alt_sofa_squat: '蹲', alt_split_squat: '單腳蹲／分腿蹲', alt_clamshell: '髖外展',
   alt_knee_side_plank: '側向核心抗屈曲', alt_dead_bug_easy: '核心抗伸展',
-  band_chair_kickback: '髖伸'   // V10.0
+  band_chair_kickback: '髖伸',   // V10.0
+  band_single_lateral: '肩外展'   // V10.0.1
 };
 /** 每週有效組數的「排序參考值」（只用來判斷哪個部位比較不足，不是處方）。
  *  前束較低：伏地挺身、胸推已經大量帶到前束（課表也因此拿掉前平舉）。 */
@@ -5404,11 +5413,37 @@ function cardioInput(t) {
   }
   const er = document.getElementById('cdErr'); if (er) er.classList.add('hidden');
 }
-/* iPhone 鍵盤彈出時：把正在輸入的那一組（含「完成本組」按鈕）捲到畫面中間 */
+/* V10.0.1 iPhone 鍵盤：
+   - 打字（或開選單）時暫時藏起底部選單與休息倒數欄（body.kb-open），避免它們被推到鍵盤上方擋住欄位；倒數與音效照常進行
+   - 不再自己平滑捲動（原本會和 iOS 彈鍵盤的捲動搶在同一時間，把畫面多拉一段）；
+     改成鍵盤彈好後，只在「完成本組」被鍵盤擋住時往上捲剛好需要的距離
+   - 鍵盤收起時重新對齊畫面位置，清掉殘留的錯位 */
+function kbField(el) {
+  if (!el || !el.tagName) return false;
+  if (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return true;
+  return el.tagName === 'INPUT' && !/^(checkbox|radio|range|button|submit|reset|file|color|hidden)$/i.test(el.type || 'text');
+}
+function kbKeepVisible() {
+  const a = document.activeElement, vv = window.visualViewport;
+  const box = a && a.closest && a.closest('.set-edit');
+  if (!box || !vv) return;
+  const r = box.getBoundingClientRect(), top = vv.offsetTop + 8, bottom = vv.offsetTop + vv.height - 8;
+  if (r.bottom > bottom) window.scrollBy(0, Math.min(r.bottom - bottom, r.top - top));   // 只捲需要的距離，不超過讓這一組的頂端離開畫面
+}
 document.addEventListener('focusin', ev => {
-  const box = ev.target.closest && ev.target.closest('.set-edit');
-  if (box && /^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName)) setTimeout(() => box.scrollIntoView({ block: 'center', behavior: 'smooth' }), 320);
+  if (!kbField(ev.target)) return;
+  document.body.classList.add('kb-open');
+  if (!window.visualViewport) setTimeout(kbKeepVisible, 350);
 });
+document.addEventListener('focusout', ev => {
+  if (!kbField(ev.target)) return;
+  setTimeout(() => {
+    if (kbField(document.activeElement)) return;   // 直接跳到下一個欄位：鍵盤還開著
+    document.body.classList.remove('kb-open');
+    window.scrollTo(window.scrollX, window.scrollY);   // 讓 iOS 重新對齊固定在底部的欄位
+  }, 120);
+});
+if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { if (document.body.classList.contains('kb-open')) kbKeepVisible(); });
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.dataset.change === 'statsMove') { ui.statsMove = t.value; render(); }
